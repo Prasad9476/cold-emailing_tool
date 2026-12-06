@@ -1,10 +1,10 @@
 ======================================================================
-EMAIL DOMAIN CHECK REPORT  2026-12-06 12:34:33
+EMAIL DOMAIN CHECK REPORT  2026-12-06 15:19:40
 Domains: 30. MX lookup + catch-all probe only. No mail is sent. No mailbox is verified.
 ======================================================================
 razorpay.com           mx=True  rejected     rejected fake address (550)
 meesho.com             mx=True  rejected     rejected fake address (550)
-groww.in               mx=False no-mx        no MX records found
+groww.in               mx=True  rejected     rejected fake address (550)
 browserstack.com       mx=True  catch-all    accepted fake address (250)
 postman.com            mx=True  catch-all    accepted fake address (250)
 zeptonow.com           mx=True  rejected     rejected fake address (550)
@@ -35,9 +35,9 @@ zoho.com               mx=True  rejected     rejected fake address (550)
 
 SUMMARY
 Total domains: 30
-MX found: 29   No MX: 1
+MX found: 30   No MX: 0
 Catch-all (accepted fake address): 15
-Rejected fake address: 14
+Rejected fake address: 15
 Blocked / timed out on all tried MX hosts: 0
 Inconclusive: 0
 Interpretation: a rejection is a signal, not proof; catch-all domains cannot be verified this way.

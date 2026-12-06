@@ -138,6 +138,7 @@ def main():
     ap.add_argument("--json", help="write machine-readable results to this file")
     args = ap.parse_args()
 
+    started = datetime.now()   # one timestamp for both the report and the JSON
     lines = []
 
     def say(s=""):
@@ -145,7 +146,7 @@ def main():
         lines.append(s)
 
     say("=" * 70)
-    say("EMAIL DOMAIN CHECK REPORT  " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    say("EMAIL DOMAIN CHECK REPORT  " + started.strftime("%Y-%m-%d %H:%M:%S"))
     say("Domains: %d. MX lookup + catch-all probe only. No mail is sent. No mailbox is verified." % len(DOMAINS))
     say("=" * 70)
     results = []
@@ -170,7 +171,7 @@ def main():
             f.write("\n".join(lines) + "\n")
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
-            json.dump({"run_at": datetime.now().isoformat(timespec="seconds"), "results": results}, f, indent=1)
+            json.dump({"run_at": started.isoformat(timespec="seconds"), "results": results}, f, indent=1)
 
 
 if __name__ == "__main__":

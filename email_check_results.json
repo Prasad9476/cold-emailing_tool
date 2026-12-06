@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-06T12:36:22",
+ "run_at": "2026-12-06T15:22:24",
  "results": [
   {
    "domain": "razorpay.com",
@@ -27,10 +27,15 @@
   },
   {
    "domain": "groww.in",
-   "mx": false,
-   "mx_hosts": [],
-   "status": "no-mx",
-   "detail": "no MX records found"
+   "mx": true,
+   "mx_hosts": [
+    "smtp.google.com",
+    "mailstream-bom.mxrecord.mx",
+    "mailstream-eu1.mxrecord.io"
+   ],
+   "probed": "smtp.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
   },
   {
    "domain": "browserstack.com",

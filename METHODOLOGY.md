@@ -40,10 +40,10 @@ To respect the rule against contacting real founders while still demonstrating r
 1. **Pattern generation:** From each founder's name and company domain, the UI displays three standard patterns (`first@domain`, `first.last@domain`, `flast@domain`), explicitly tagged `unverified`.
 2. **Domain MX & Catch-All Script (`email_check.py`):** Using Python's standard library (`nslookup` + `smtplib` on port 25), the script checks each domain's MX records and sends an SMTP `RCPT TO` probe for a deliberately non-existent address (`this-address-should-not-exist-12345@domain`) without sending any email.
 
-### Real sample results (`2026-12-06 12:34:33`, `email_check_output.txt`)
-- **29 / 30 domains** returned MX records (`1 / 30`, `groww.in`, returned no MX in this `nslookup` run; in earlier runs it returned MX and tested as catch-all or timed out, showing how DNS/`nslookup` and SMTP behavior vary across runs).
+### Real sample results (`2026-12-06 15:19:40`, `email_check_output.txt`)
+- **30 / 30 domains** returned MX records (including `groww.in`, which returned no MX in an earlier run, showing how DNS/`nslookup` and SMTP behavior vary across runs).
 - **15 / 30 domains** (`browserstack.com`, `postman.com`, `nykaa.com`, `druva.com`, `freshworks.com`, `healthifyme.com`, `olaelectric.com`, `gupshup.io`, `zomato.com`, `swiggy.com`, `atherenergy.com`, `khatabook.com`, `clear.in`, `urbancompany.com`, `sprinto.com`) returned **250 Accepted (catch-all)** for the fake address — meaning mailbox-level SMTP checks cannot distinguish real addresses on these domains.
-- **14 / 30 domains** (`razorpay.com`, `meesho.com`, `zeptonow.com`, `zerodha.com`, `sharechat.com`, `udaan.com`, `innovaccer.com`, `chargebee.com`, `unacademy.com`, `cred.club`, `phonepe.com`, `sarvam.ai`, `smallcase.com`, `zoho.com`) returned **550 Rejected (not catch-all)**.
+- **15 / 30 domains** (`razorpay.com`, `meesho.com`, `groww.in`, `zeptonow.com`, `zerodha.com`, `sharechat.com`, `udaan.com`, `innovaccer.com`, `chargebee.com`, `unacademy.com`, `cred.club`, `phonepe.com`, `sarvam.ai`, `smallcase.com`, `zoho.com`) returned **550 Rejected (not catch-all)**.
 - **0 / 30 domains** were blocked across all tried MX hosts (`MAX_MX=3`, `RETRIES=2`).
 - **0 founder mailboxes** were probed or emailed.
 

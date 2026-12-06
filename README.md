@@ -29,10 +29,11 @@ No installation or API keys required to run the app.
 
 - `index.html` — Single-file 5-screen web application
 - `email_check.py` — Python stdlib script for DNS MX lookup and SMTP `RCPT TO` catch-all probing on port 25 (tries up to 3 MX hosts per domain with retries)
-- `email_check_output.txt` — Real recorded UTF-8 output from running `email_check.py` across all 30 domains (`2026-12-06 12:34:33`)
+- `email_check_output.txt` — Real recorded UTF-8 output from running `email_check.py` across all 30 domains (`2026-12-06 15:19:40`)
 - `email_check_results.json` — Machine-readable JSON output from the same run
 - `SOURCE_CHECK.csv` — Manual verification checklist (39 rows, one per founder)
 - `tools/make_source_checklist.py` — Generates `SOURCE_CHECK.csv` from `index.html`
+- `tools/apply_source_check.py` — Marks a founder as source-checked only when all three `SOURCE_CHECK.csv` review columns are `Y`
 - `tests/smoke.test.js` — 13 automated app/dataset checks using `jsdom`
 - `tests/test_email_check.py` — 7 mocked Python unit tests for `email_check.py`
 - `package.json` — Test script configuration (`npm test`)
@@ -41,10 +42,10 @@ No installation or API keys required to run the app.
 
 ## Email Domain Check (Real Sample)
 
-**Recorded run (`2026-12-06 12:34:33`, 30 domains in `email_check_output.txt`):**
-- **29 / 30** domains returned MX records (`1 / 30`, `groww.in`, returned no MX in this `nslookup` run; note results can vary across runs)
+**Recorded run (`2026-12-06 15:19:40`, 30 domains in `email_check_output.txt`):**
+- **30 / 30** domains returned MX records (including `groww.in`, which returned no MX in an earlier run; DNS results vary between runs)
 - **15 / 30** are catch-all (accepted a random non-existent address with SMTP `250`)
-- **14 / 30** rejected the fake address with SMTP `550` (domain signal only, not proof of individual mailboxes)
+- **15 / 30** rejected the fake address with SMTP `550` (domain signal only, not proof of individual mailboxes)
 - **0 / 30** blocked/timed out across all tried MX hosts
 - **0** individual founder mailboxes were probed or emailed; all email guesses remain labeled `unverified`
 
@@ -54,10 +55,11 @@ No installation or API keys required to run the app.
 npm install            # only needed for the browser-less smoke tests (jsdom)
 npm test               # 13 app checks + 7 mocked script tests
 python tools/make_source_checklist.py   # writes SOURCE_CHECK.csv: tick each founder fact you opened
+python tools/apply_source_check.py      # after filling the CSV, flag verified founders in the app
 python email_check.py --out email_check_output.txt --json email_check_results.json   # re-run the domain check (UTF-8 output)
 ```
 
-`email_check.py` tries up to 3 MX hosts per domain and retries on timeout, so a single timeout (e.g. `groww.in` earlier) is less likely to show as "blocked". Results can still vary between runs and networks.
+`email_check.py` tries up to 3 MX hosts per domain and retries on timeout, so a single timeout is less likely to show as "blocked". Results can still vary between runs and networks.
 
 ## Honest Limitations
 
