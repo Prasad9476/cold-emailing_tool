@@ -15,7 +15,7 @@ A lightweight, browser-only cold-outreach tool for Indian startup founders. Zero
 No installation or API keys required to run the app.
 
 1. Clone this repository
-2. Open `index.html` in any modern browser (or visit the GitHub Pages URL)
+2. Open `index.html` in any modern browser, or serve the folder locally: `python -m http.server 8000` then open `http://localhost:8000/`
 3. Enter your background (or click **Load sample CV**), rank founders, inspect a profile, review the draft, and test-send to yourself
 
 ## Files

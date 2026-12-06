@@ -70,7 +70,7 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 ## Tools and AI used
 
-- **AI Coding Assistants:** [Specify the AI tools you used — e.g., Claude / Antigravity / OpenCode — and what you used them for: UI scaffolding, drafting `email_check.py`, verifying founder source URLs via web search, and reviewing edge cases.]
+- **AI Coding Assistants:** Gemini 4 (Antigravity) for the initial single-file app scaffold, compiling the startup/founder dataset, and a QA/security/performance audit pass; OpenCode for independent verification of the dataset, founder source URLs, the automated tests, and the documentation. All AI output was reviewed, corrected, and re-tested locally; the shipped app contains no AI-generated runtime code paths and makes no model calls.
 - **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services so it works reliably offline or on static hosting without credentials.
 
 ---
@@ -80,14 +80,14 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 - **Frontend:** Single-file static web application (`index.html`) using semantic HTML, CSS custom properties (with automatic dark mode), and vanilla JavaScript.
 - **Persistence:** Browser `localStorage` (`rch_v2` key) — no backend database, ensuring user CV text (PII) never leaves the user's device.
 - **Verification Script:** Python 3 standard library (`subprocess`, `smtplib`, `socket`, `datetime`) in `email_check.py`.
-- **Hosting:** Static hosting on GitHub Pages (zero server cost).
+- **Hosting:** None required — the app runs from a single local `index.html`; it is equally deployable to GitHub Pages or any static host at zero server cost.
 - **Safety Architecture:** Test sending uses a `mailto:` URI hard-bound to `st.p.email` (the user's own address), making accidental outreach to founders impossible in the demo.
 
 ---
 
 ## Costs
 
-- **Current build & hosting cost:** **\$0** (static GitHub Pages + Python stdlib script run locally).
+- **Current build & hosting cost:** **\$0** (static file or free GitHub Pages + Python stdlib script run locally).
 - **Estimated cost to verify 1,000 founders (extrapolated):** **~\$1–3 per 1,000 founders** (estimate).
   - *Assumptions:* Open-source SMTP verification software (e.g., self-hosted Reacher) is free. Testing 5–8 email patterns per non-catch-all founder across 1,000 founders requires ~5,000–8,000 throttled SMTP probes, which takes a few hours on a basic ~\$5/month VPS with outbound port 25 open (a small fraction of one month's compute, plus ~\$0 for DNS MX lookups).
   - *Comparison:* Commercial enrichment/verification APIs (e.g., Hunter, Apollo, ZeroBounce) typically cost \$30–100+ per 1,000 verified lookups. Self-hosted MX + catch-all filtering before probing drops probe volume by ~40–50% (since catch-all domains can be skipped immediately).
