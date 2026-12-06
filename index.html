@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reachout: Cold Outreach to Indian Startup Founders</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#e3e3dc;--ac:#1f6f5c;--ac2:#e6f3ef;--wr:#b45309;--wrbg:#fef3c7;--ok:#166534;--okbg:#dcfce7}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecece6;--mut:#9a9a92;--card:#1d1d1b;--bd:#33332f;--ac:#4fc3a1;--ac2:#163029;--wr:#f0a04b;--wrbg:#3a2710;--ok:#6ee7b7;--okbg:#132f22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:960px;margin:0 auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+h1{font-size:22px;margin:4px 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+nav button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;transition:border-color .15s}
+nav button:hover,.btn:hover{border-color:var(--ac)}
+nav button.on,.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin:14px 0}
+input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
+.chip.hit{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+.mut{color:var(--mut);font-size:13px}
+.wr{color:var(--wr)}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sc{font-weight:600;color:var(--ac);font-size:12px;white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left;font-size:13px;vertical-align:top}
+.badge{display:inline-block;padding:2px 7px;font-size:11px;border-radius:4px;margin-left:4px;background:var(--wrbg);color:var(--wr);font-weight:500}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+@media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:18px}
+a{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Reachout</h1>
+    <span class="mut">30 Indian startups · 39 founders (public sources) · Browser-only</span>
+  </header>
+  <div class="mut">Assignment demo: zero backend, zero API keys, user data stays in localStorage. Founder email patterns are unverified guesses and are never contacted by this tool.</div>
+  <nav id="nav"></nav>
+  <div id="v"></div>
+</main>
+<script>
+/* Curated dataset: 30 Indian startups, 39 founders.
+   Founder roles, colleges, and source URLs are drawn from public pages (Wikipedia, YC directory, company/founder pages). */
+const S = [
+  {id:1,n:"Razorpay",d:"razorpay.com",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"Payments and banking APIs for businesses",tags:["payments","api","python","java","fintech"],sc:9,why:"Strong product and engineering culture, YC S15",src:"https://www.ycombinator.com/companies/razorpay",founders:[
+    {n:"Harshil Mathur",r:"CEO",col:"IIT Roorkee",source:"https://www.ycombinator.com/companies/razorpay"},
+    {n:"Shashank Kumar",r:"CTO",col:"IIT Roorkee",source:"https://www.ycombinator.com/companies/razorpay"}]},
+  {id:2,n:"Meesho",d:"meesho.com",sec:"E-commerce",city:"Bengaluru",stage:"Late stage",desc:"Marketplace for small sellers and value commerce",tags:["ecommerce","ml","data","android"],sc:8,why:"Large scale, YC S16, strong tech hiring",src:"https://en.wikipedia.org/wiki/Meesho",founders:[
+    {n:"Vidit Aatrey",r:"CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Meesho"},
+    {n:"Sanjeev Barnwal",r:"CTO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Meesho"}]},
+  {id:3,n:"Groww",d:"groww.in",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"Investing platform for retail users",tags:["fintech","react","java","data"],sc:8,why:"Product-led, engineering-heavy, YC W18",src:"https://groww.in/about",founders:[
+    {n:"Lalit Keshre",r:"CEO",col:"IIT Bombay",source:"https://groww.in/about"}]},
+  {id:4,n:"BrowserStack",d:"browserstack.com",sec:"Developer tools",city:"Mumbai",stage:"Late stage",desc:"Cloud testing infrastructure for web and mobile apps",tags:["testing","cloud","devtools","javascript"],sc:9,why:"Bootstrapped start, global dev-tool focus",src:"https://en.wikipedia.org/wiki/Ritesh_Arora",founders:[
+    {n:"Ritesh Arora",r:"CEO",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Ritesh_Arora"},
+    {n:"Nakul Aggarwal",r:"CTO",col:"IIT Bombay",source:"https://www.browserstack.com/company"}]},
+  {id:5,n:"Postman",d:"postman.com",sec:"Developer tools",city:"Bengaluru",stage:"Late stage",desc:"API platform used by developers worldwide",tags:["api","devtools","javascript","node"],sc:9,why:"Global developer tool with strong engineering blog",src:"https://en.wikipedia.org/wiki/Postman_(software)",founders:[
+    {n:"Abhinav Asthana",r:"CEO",col:"BITS Pilani",source:"https://en.wikipedia.org/wiki/Postman_(software)"}]},
+  {id:6,n:"Zepto",d:"zeptonow.com",sec:"Quick commerce",city:"Mumbai",stage:"Late stage",desc:"10-minute grocery and essentials delivery",tags:["logistics","ml","data","mobile"],sc:7,why:"Fast execution, data and ops heavy",src:"https://en.wikipedia.org/wiki/Zepto_(company)",founders:[
+    {n:"Aadit Palicha",r:"CEO",col:"Stanford University",source:"https://en.wikipedia.org/wiki/Zepto_(company)"},
+    {n:"Kaivalya Vohra",r:"CTO",col:"Stanford University",source:"https://en.wikipedia.org/wiki/Zepto_(company)"}]},
+  {id:7,n:"Zerodha",d:"zerodha.com",sec:"Fintech",city:"Bengaluru",stage:"Bootstrapped",desc:"Stock broking platform, profitable and bootstrapped",tags:["fintech","go","python","open source"],sc:9,why:"Profitable, open-source engineering culture",src:"https://en.wikipedia.org/wiki/Nithin_Kamath",founders:[
+    {n:"Nithin Kamath",r:"Founder & CEO",col:"Bangalore Institute of Technology",source:"https://en.wikipedia.org/wiki/Nithin_Kamath"}]},
+  {id:8,n:"ShareChat",d:"sharechat.com",sec:"Social media",city:"Bengaluru",stage:"Late stage",desc:"Indian language social media and content platform",tags:["social","ml","video","mobile"],sc:7,why:"Large-scale ML feeds and regional language tech",src:"https://en.wikipedia.org/wiki/ShareChat",founders:[
+    {n:"Ankush Sachdeva",r:"CEO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/ShareChat"},
+    {n:"Bhanu Pratap Singh",r:"CTO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/ShareChat"}]},
+  {id:9,n:"Nykaa",d:"nykaa.com",sec:"E-commerce",city:"Mumbai",stage:"Public",desc:"Beauty and personal care omnichannel e-commerce",tags:["beauty","ecommerce","retail","data"],sc:8,why:"Profitable consumer brand with omnichannel tech",src:"https://en.wikipedia.org/wiki/Falguni_Nayar",founders:[
+    {n:"Falguni Nayar",r:"Founder & CEO",col:"IIM Ahmedabad",source:"https://en.wikipedia.org/wiki/Falguni_Nayar"}]},
+  {id:10,n:"Druva",d:"druva.com",sec:"Cloud data",city:"Pune",stage:"Late stage",desc:"Cloud data protection and backup for enterprises",tags:["cloud","data","backup","security"],sc:7,why:"Enterprise cloud systems and security engineering",src:"https://en.wikipedia.org/wiki/Druva",founders:[
+    {n:"Jaspreet Singh",r:"CEO",col:"IIT Guwahati",source:"https://en.wikipedia.org/wiki/Druva"}]},
+  {id:11,n:"Freshworks",d:"freshworks.com",sec:"SaaS",city:"Chennai",stage:"Public",desc:"Customer and IT engagement SaaS products",tags:["saas","crm","support","ai"],sc:9,why:"Global SaaS pioneer from India, strong product craft",src:"https://en.wikipedia.org/wiki/Girish_Mathrubootham",founders:[
+    {n:"Girish Mathrubootham",r:"Co-founder & Executive Chairman",col:"SASTRA University",source:"https://en.wikipedia.org/wiki/Girish_Mathrubootham"}]},
+  {id:12,n:"Udaan",d:"udaan.com",sec:"B2B commerce",city:"Bengaluru",stage:"Late stage",desc:"B2B trade marketplace for small retailers",tags:["ecommerce","ml","data","mobile"],sc:7,why:"Complex supply chain and B2B marketplace systems",src:"https://amodm.com/",founders:[
+    {n:"Amod Malviya",r:"Co-founder",col:"IIT Kharagpur",source:"https://amodm.com/"}]},
+  {id:13,n:"HealthifyMe",d:"healthifyme.com",sec:"Health tech",city:"Bengaluru",stage:"Growth stage",desc:"AI-powered nutrition and fitness coaching",tags:["ai","health","react","data"],sc:7,why:"Applied AI in consumer health and coaching",src:"https://en.wikipedia.org/wiki/Tushar_Vashisht",founders:[
+    {n:"Tushar Vashisht",r:"CEO",col:"University of Pennsylvania",source:"https://en.wikipedia.org/wiki/Tushar_Vashisht"}]},
+  {id:14,n:"Ola Electric",d:"olaelectric.com",sec:"Mobility & EV",city:"Bengaluru",stage:"Public",desc:"Electric two-wheelers, battery tech, and software",tags:["iot","hardware","manufacturing","data"],sc:8,why:"Vertical EV engineering and embedded software",src:"https://en.wikipedia.org/wiki/Bhavish_Aggarwal",founders:[
+    {n:"Bhavish Aggarwal",r:"Founder & CEO",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Bhavish_Aggarwal"}]},
+  {id:15,n:"Gupshup",d:"gupshup.io",sec:"Conversational AI",city:"Mumbai",stage:"Late stage",desc:"Conversational AI and business messaging platform",tags:["ai","chatbots","messaging","api"],sc:7,why:"High-throughput messaging APIs and conversational AI",src:"https://www.gupshup.io/about-us",founders:[
+    {n:"Beerud Sheth",r:"CEO",col:"IIT Bombay",source:"https://www.gupshup.io/about-us"}]},
+  {id:16,n:"Innovaccer",d:"innovaccer.com",sec:"Health tech",city:"Noida",stage:"Late stage",desc:"Healthcare data activation and analytics platform",tags:["healthcare","data","analytics","cloud"],sc:7,why:"Healthcare data pipelines and enterprise AI",src:"https://innovaccer.com/about-us",founders:[
+    {n:"Abhinav Shashank",r:"CEO",col:"IIT Kharagpur",source:"https://innovaccer.com/about-us"}]},
+  {id:17,n:"Chargebee",d:"chargebee.com",sec:"SaaS",city:"Chennai",stage:"Late stage",desc:"Subscription billing and revenue operations SaaS",tags:["saas","billing","payments","api"],sc:8,why:"Mature B2B SaaS engineering with global users",src:"https://www.chargebee.com/company/about/",founders:[
+    {n:"Krish Subramanian",r:"CEO",col:"Bharathidasan University",source:"https://www.chargebee.com/company/about/"}]},
+  {id:18,n:"Unacademy",d:"unacademy.com",sec:"Edtech",city:"Bengaluru",stage:"Late stage",desc:"Online learning platform for competitive exams",tags:["edtech","video","data","mobile"],sc:7,why:"Large-scale live streaming and mobile learning",src:"https://en.wikipedia.org/wiki/Unacademy",founders:[
+    {n:"Gaurav Munjal",r:"CEO",col:"NMIMS Mumbai",source:"https://en.wikipedia.org/wiki/Unacademy"}]},
+  {id:19,n:"CRED",d:"cred.club",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"Credit card payments and financial products for members",tags:["fintech","mobile","react","node"],sc:8,why:"Design-led product craft and consumer fintech",src:"https://en.wikipedia.org/wiki/Kunal_Shah",founders:[
+    {n:"Kunal Shah",r:"Founder",col:"Wilson College, Mumbai",source:"https://en.wikipedia.org/wiki/Kunal_Shah"}]},
+  {id:20,n:"Zomato",d:"zomato.com",sec:"Food & Quick Commerce",city:"Gurugram",stage:"Public",desc:"Food delivery, dining out, and quick commerce platform",tags:["logistics","ml","mobile","data"],sc:8,why:"Real-time dispatch systems and large consumer scale",src:"https://en.wikipedia.org/wiki/Deepinder_Goyal",founders:[
+    {n:"Deepinder Goyal",r:"Founder & CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Deepinder_Goyal"}]},
+  {id:21,n:"Swiggy",d:"swiggy.com",sec:"Food & Quick Commerce",city:"Bengaluru",stage:"Public",desc:"On-demand food and Instamart quick delivery platform",tags:["logistics","ml","python","java"],sc:8,why:"Strong routing optimization and ML systems",src:"https://en.wikipedia.org/wiki/Swiggy",founders:[
+    {n:"Sriharsha Majety",r:"Co-founder & CEO",col:"BITS Pilani",source:"https://en.wikipedia.org/wiki/Swiggy"}]},
+  {id:22,n:"Ather Energy",d:"atherenergy.com",sec:"Mobility & EV",city:"Bengaluru",stage:"Growth stage",desc:"Smart electric scooters and charging network",tags:["iot","hardware","embedded","data"],sc:8,why:"Strong R&D culture started out of IIT Madras",src:"https://en.wikipedia.org/wiki/Ather_Energy",founders:[
+    {n:"Tarun Mehta",r:"CEO",col:"IIT Madras",source:"https://en.wikipedia.org/wiki/Ather_Energy"},
+    {n:"Swapnil Jain",r:"CTO",col:"IIT Madras",source:"https://en.wikipedia.org/wiki/Ather_Energy"}]},
+  {id:23,n:"PhonePe",d:"phonepe.com",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"UPI payments, financial services, and merchant platform",tags:["fintech","payments","java","data"],sc:8,why:"Massive UPI transaction scale and reliability engineering",src:"https://en.wikipedia.org/wiki/PhonePe",founders:[
+    {n:"Sameer Nigam",r:"CEO",col:"University of Mumbai",source:"https://en.wikipedia.org/wiki/PhonePe"}]},
+  {id:24,n:"Sarvam AI",d:"sarvam.ai",sec:"AI & LLMs",city:"Bengaluru",stage:"Series A",desc:"Sovereign full-stack generative AI and Indic language models",tags:["ai","ml","llm","python","open source"],sc:9,why:"Frontier Indic LLM research and voice AI engineering",src:"https://en.wikipedia.org/wiki/Sarvam_AI",founders:[
+    {n:"Vivek Raghavan",r:"Co-founder",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Sarvam_AI"},
+    {n:"Pratyush Kumar",r:"Co-founder",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Sarvam_AI"}]},
+  {id:25,n:"Khatabook",d:"khatabook.com",sec:"Fintech",city:"Bengaluru",stage:"Growth stage",desc:"Digital ledger and business finance app for MSMEs",tags:["fintech","android","mobile","data"],sc:7,why:"YC S19, deep MSME distribution across India",src:"https://www.ycombinator.com/companies/khatabook",founders:[
+    {n:"Ravish Naresh",r:"CEO",col:"IIT Bombay",source:"https://www.ycombinator.com/companies/khatabook"}]},
+  {id:26,n:"Clear",d:"clear.in",sec:"Fintech SaaS",city:"Bengaluru",stage:"Late stage",desc:"Tax filing, GST compliance, and e-invoicing software",tags:["fintech","saas","api","python"],sc:8,why:"YC S14, critical financial compliance infrastructure",src:"https://www.ycombinator.com/companies/clear",founders:[
+    {n:"Archit Gupta",r:"CEO",col:"IIT Guwahati",source:"https://www.ycombinator.com/companies/clear"}]},
+  {id:27,n:"Smallcase",d:"smallcase.com",sec:"Fintech",city:"Bengaluru",stage:"Growth stage",desc:"Thematic stock and ETF investment baskets platform",tags:["fintech","react","node","api"],sc:8,why:"Clean product design and developer-friendly wealth APIs",src:"https://www.smallcase.com/about/",founders:[
+    {n:"Vasanth Kamath",r:"CEO",col:"IIT Kharagpur",source:"https://www.smallcase.com/about/"}]},
+  {id:28,n:"Urban Company",d:"urbancompany.com",sec:"Consumer services",city:"Gurugram",stage:"Late stage",desc:"Tech-enabled home services marketplace",tags:["marketplace","mobile","data","ml"],sc:8,why:"Operational tech and high-trust service marketplace",src:"https://en.wikipedia.org/wiki/Urban_Company",founders:[
+    {n:"Abhiraj Singh Bhal",r:"CEO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/Urban_Company"},
+    {n:"Varun Khaitan",r:"COO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/Urban_Company"}]},
+  {id:29,n:"Sprinto",d:"sprinto.com",sec:"Security SaaS",city:"Bengaluru",stage:"Series B",desc:"Automated security compliance platform for cloud companies",tags:["security","saas","cloud","api"],sc:8,why:"Fast-growing global B2B SaaS from experienced founders",src:"https://www.sprinto.com/about-us/",founders:[
+    {n:"Girish Redekar",r:"CEO",col:"IIT Madras",source:"https://www.sprinto.com/about-us/"},
+    {n:"Raghuveer Kancherla",r:"COO",col:"IIT Madras",source:"https://www.sprinto.com/about-us/"}]},
+  {id:30,n:"Zoho",d:"zoho.com",sec:"SaaS",city:"Chennai",stage:"Bootstrapped",desc:"Full-suite business productivity and cloud SaaS applications",tags:["saas","cloud","java","crm"],sc:9,why:"Bootstrapped global SaaS giant with strong R&D focus",src:"https://en.wikipedia.org/wiki/Sridhar_Vembu",founders:[
+    {n:"Sridhar Vembu",r:"Co-founder & Chief Scientist",col:"IIT Madras",source:"https://en.wikipedia.org/wiki/Sridhar_Vembu"}]}
+];
+
+/* Exact domain signals from email_check.py (run 2026-12-06 12:34:33, 30 domains).
+   Signal only, not mailbox verification. */
+const SIG = {
+  "razorpay.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "meesho.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "groww.in":{mx:0,ca:null,n:"No MX returned in latest nslookup run (varied across runs)"},
+  "browserstack.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "postman.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "zeptonow.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "zerodha.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "sharechat.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "nykaa.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "druva.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "freshworks.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "udaan.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "healthifyme.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "olaelectric.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "gupshup.io":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "innovaccer.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "chargebee.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "unacademy.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "cred.club":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "zomato.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "swiggy.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "atherenergy.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "phonepe.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "sarvam.ai":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "khatabook.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "clear.in":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "smallcase.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"},
+  "urbancompany.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "sprinto.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
+  "zoho.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"}
+};
+
+const ALIAS = {
+  "iitb":"iit bombay","iit bombay":"iit bombay","indian institute of technology bombay":"iit bombay",
+  "iitd":"iit delhi","iit delhi":"iit delhi","indian institute of technology delhi":"iit delhi",
+  "iitm":"iit madras","iit madras":"iit madras","indian institute of technology madras":"iit madras",
+  "iitk":"iit kanpur","iit kanpur":"iit kanpur","indian institute of technology kanpur":"iit kanpur",
+  "iitr":"iit roorkee","iit roorkee":"iit roorkee","indian institute of technology roorkee":"iit roorkee",
+  "iitkgp":"iit kharagpur","iit kharagpur":"iit kharagpur","indian institute of technology kharagpur":"iit kharagpur",
+  "iitg":"iit guwahati","iit guwahati":"iit guwahati","indian institute of technology guwahati":"iit guwahati",
+  "bits":"bits pilani","bits pilani":"bits pilani","birla institute of technology and science pilani":"bits pilani",
+  "iima":"iim ahmedabad","iim ahmedabad":"iim ahmedabad",
+  "upenn":"university of pennsylvania","penn":"university of pennsylvania","university of pennsylvania":"university of pennsylvania",
+  "stanford":"stanford university","stanford university":"stanford university",
+  "nmims":"nmims mumbai","nmims mumbai":"nmims mumbai",
+  "wilson college":"wilson college mumbai","wilson college mumbai":"wilson college mumbai",
+  "bit bangalore":"bangalore institute of technology","bangalore institute of technology":"bangalore institute of technology",
+  "sastra":"sastra university","sastra university":"sastra university",
+  "mumbai university":"university of mumbai","university of mumbai":"university of mumbai"
+};
+
+const SKILL_ALIAS = {
+  "node.js":"node","nodejs":"node",
+  "react.js":"react","reactjs":"react",
+  "js":"javascript","ts":"typescript",
+  "golang":"go","artificial intelligence":"ai",
+  "machine learning":"ml","llms":"llm","large language models":"llm",
+  "developer tools":"devtools","dev tools":"devtools",
+  "open-source":"open source","e-commerce":"ecommerce","healthtech":"health"
+};
+
+const SAMPLE_CV = `Aarav Sharma
+aarav.sharma@example.edu | Bengaluru, India
+Education: B.Tech in Computer Science, IIT Bombay (2023 - 2027)
+Skills: Python, TypeScript, React, Node, API, ML, Data, Cloud
+Interests: Fintech, AI, Developer Tools, Open Source
+Experience: Built a REST API testing CLI and an open-source UPI expense parser.`;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "#";
+const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normCol = s => { const n = norm(s); return ALIAS[n] || n; };
+S.forEach(s => {
+  s._tags = new Set(s.tags);
+  s._hay = (s.desc + " " + s.sec + " " + s.tags.join(" ")).toLowerCase();
+  s._city = norm(s.city);
+  s.founders.forEach(f => { f._col = normCol(f.col); });
+});
+const normSkill = s => { const t = String(s || "").trim().toLowerCase(); return SKILL_ALIAS[t] || t; };
+const L = s => [...new Set(String(s || "").split(",").map(normSkill).filter(Boolean))];
+const isValidEmail = e => /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(e || "").trim());
+const csvCell = v => {
+  const s = String(v ?? "");
+  const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+  return `"${safe.replace(/"/g, '""')}"`;
+};
+
+const defaultState = () => ({
+  p: {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:""},
+  sel: null,
+  draft: null,
+  angle: "auto",
+  query: "",
+  browseAll: false,
+  log: []
+});
+let st = defaultState();
+try {
+  const raw = localStorage.getItem("rch_v2");
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      if (parsed.p && typeof parsed.p === "object" && !Array.isArray(parsed.p)) {
+        for (const k of Object.keys(st.p)) {
+          if (typeof parsed.p[k] === "string") st.p[k] = parsed.p[k];
+        }
+      }
+      if (parsed.sel && typeof parsed.sel === "object" && typeof parsed.sel.id === "number" && typeof parsed.sel.name === "string") {
+        st.sel = {id: parsed.sel.id, name: parsed.sel.name};
+      }
+      if (parsed.draft && typeof parsed.draft === "object" && typeof parsed.draft.sub === "string" && typeof parsed.draft.body === "string") {
+        st.draft = {sub: parsed.draft.sub, body: parsed.draft.body};
+      }
+      if (parsed.angle === "auto" || parsed.angle === "college" || parsed.angle === "skills") st.angle = parsed.angle;
+      if (typeof parsed.query === "string") st.query = parsed.query;
+      if (typeof parsed.browseAll === "boolean") st.browseAll = parsed.browseAll;
+      if (Array.isArray(parsed.log)) {
+        st.log = parsed.log.filter(x => x && typeof x === "object" && typeof x.founder === "string" && typeof x.company === "string");
+      }
+    }
+  }
+} catch (e) {}
+const save = () => { try { localStorage.setItem("rch_v2", JSON.stringify(st)); } catch (e) {} };
+
+const tabs = ["Background", "People", "Profile", "Email", "Tracker"];
+let tab = 0;
+
+function nav() {
+  $("#nav").innerHTML = tabs.map((t, i) => `<button class="${i === tab ? "on" : ""}" data-tab="${i}" ${i === tab ? 'aria-current="page"' : ""}>${i + 1}. ${t}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b => b.onclick = () => go(+b.dataset.tab));
+}
+function go(i) { tab = i; nav(); [bg, ppl, prof, mail, trk][i](); }
+
+function extract(t) {
+  const p = st.p, raw = String(t || ""), T = norm(raw);
+  const cols = [
+    ["iit bombay","IIT Bombay"],["iitb","IIT Bombay"],
+    ["iit delhi","IIT Delhi"],["iitd","IIT Delhi"],
+    ["iit madras","IIT Madras"],["iitm","IIT Madras"],
+    ["iit kanpur","IIT Kanpur"],["iitk","IIT Kanpur"],
+    ["iit roorkee","IIT Roorkee"],["iitr","IIT Roorkee"],
+    ["iit kharagpur","IIT Kharagpur"],["iitkgp","IIT Kharagpur"],
+    ["iit guwahati","IIT Guwahati"],["iitg","IIT Guwahati"],
+    ["bits pilani","BITS Pilani"],["iim ahmedabad","IIM Ahmedabad"],
+    ["stanford","Stanford University"],["university of pennsylvania","University of Pennsylvania"],
+    ["nmims","NMIMS Mumbai"],["wilson college","Wilson College, Mumbai"],
+    ["bangalore institute of technology","Bangalore Institute of Technology"],
+    ["sastra","SASTRA University"],["university of mumbai","University of Mumbai"],
+    ["bharathidasan","Bharathidasan University"],["iiit","IIIT"],["nit","NIT"]
+  ];
+  const c = cols.find(([k]) => new RegExp("\\b" + k + "\\b", "i").test(T));
+  if (c) p.college = c[1];
+
+  const cities = ["Bengaluru","Bangalore","Mumbai","Pune","Chennai","Gurugram","Gurgaon","Noida","Delhi","Hyderabad"];
+  const cityHit = cities.find(ci => new RegExp("\\b" + ci + "\\b", "i").test(raw));
+  if (cityHit) p.city = cityHit === "Bangalore" ? "Bengaluru" : cityHit === "Gurgaon" ? "Gurugram" : cityHit;
+
+  const nm = raw.trim().split(/\r?\n/)[0] || "";
+  if (nm && nm.length < 40 && /^[A-Za-z .'-]+$/.test(nm)) p.name = nm.trim();
+
+  const sk = ["python","java","javascript","typescript","react","node","go","sql","ml","llm","data","api","android","mobile","cloud","docker","kubernetes","testing","devtools","embedded","iot","security"];
+  const normalizedSkills = new Set(L(raw.replace(/[\r\n|;/]+/g, ",")));
+  const f = sk.filter(x => normalizedSkills.has(x) || new RegExp("\\b" + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(raw));
+  if (f.length) p.skills = f.join(", ");
+
+  const em = raw.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+  if (em) p.email = em[0];
+
+  const ints = ["fintech","saas","devtools","developer tools","ai","ml","health","edtech","ecommerce","open source","security","mobility"];
+  const fi = ints.filter(x => new RegExp("\\b" + x + "\\b", "i").test(T)).map(x => x === "developer tools" ? "devtools" : x);
+  if (fi.length) p.interests = [...new Set(fi)].join(", ");
+}
+
+function collegeMatch(a, b) {
+  const A = normCol(a), B = normCol(b);
+  if (!A || !B) return false;
+  return A === B;
+}
+
+function makeProfileCtx() {
+  const p = st.p;
+  const rawCity = norm(p.city);
+  return {
+    col: normCol(p.college),
+    city: rawCity === "bangalore" ? "bengaluru" : rawCity === "gurgaon" ? "gurugram" : rawCity,
+    skills: L(p.skills),
+    interests: L(p.interests)
+  };
+}
+
+function scoreWithCtx(startup, founder, pc) {
+  const why = [];
+  let x = startup.sc * 2;
+  if (pc.col && founder._col && pc.col === founder._col) {
+    x += 40;
+    why.push({t:`Both studied at ${founder.col}`, c:"exact"});
+  }
+  if (pc.city && startup._city === pc.city) {
+    x += 15;
+    why.push({t:`Both based in ${startup.city}`, c:"exact"});
+  }
+  if (pc.skills.length) {
+    const ov = [];
+    for (let i = 0; i < pc.skills.length; i++) if (startup._tags.has(pc.skills[i])) ov.push(pc.skills[i]);
+    if (ov.length) {
+      x += Math.min(24, ov.length * 8);
+      why.push({t:`Skill overlap: ${ov.join(", ")}`, c:"exact"});
+    }
+  }
+  if (pc.interests.length) {
+    const io = [];
+    for (let i = 0; i < pc.interests.length; i++) if (startup._hay.includes(pc.interests[i])) io.push(pc.interests[i]);
+    if (io.length) {
+      x += 6 * io.length;
+      why.push({t:`Interest match: ${io.join(", ")}`, c:"estimated"});
+    }
+  }
+  if (!why.length) {
+    why.push({t:`No direct overlap yet; ranked by rubric (${startup.sc}/10: ${startup.why})`, c:"fallback"});
+  }
+  return {s:startup, f:founder, x, why};
+}
+
+function score(startup, founder) {
+  return scoreWithCtx(startup, founder, makeProfileCtx());
+}
+
+function rank() {
+  const pc = makeProfileCtx();
+  const r = [];
+  for (let i = 0; i < S.length; i++) {
+    const s = S[i];
+    for (let j = 0; j < s.founders.length; j++) {
+      r.push(scoreWithCtx(s, s.founders[j], pc));
+    }
+  }
+  return r.sort((a, b) => b.x - a.x);
+}
+
+function bg() {
+  const p = st.p;
+  $("#v").innerHTML = `
+  <div class="card">
+    <b>Add your background</b>
+    <div class="mut">Paste CV text, upload a <code>.txt</code> resume, or load a sample CV to test the full flow in one click.</div>
+    <label for="cv">CV text</label>
+    <textarea id="cv" rows="7" placeholder="Paste your resume or short bio here...">${esc(p.cv)}</textarea>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="file" id="fl" accept=".txt" aria-label="Upload plain text resume" style="max-width:240px">
+      <button class="btn" id="ex">Extract facts</button>
+      <button class="btn" id="sample">Load sample CV</button>
+      <button class="btn" id="reset">Reset profile</button>
+    </div>
+  </div>
+  <div class="card">
+    <b>What was read (editable)</b>
+    <div class="mut">Only these verified/edited facts are allowed in email drafts.</div>
+    <div class="row">
+      ${[
+        ["name","Your name"],
+        ["email","Your email (test send goes here only)"],
+        ["college","College (e.g. IIT Bombay, BITS Pilani)"],
+        ["city","City (e.g. Bengaluru, Mumbai)"],
+        ["skills","Skills (comma separated)"],
+        ["interests","Interests (comma separated)"]
+      ].map(([k, l]) => `<div><label for="f_${k}">${l}</label><input id="f_${k}" value="${esc(p[k])}"></div>`).join("")}
+    </div>
+    <button class="btn p" style="margin-top:12px" id="saveNext">Save and rank founders</button>
+  </div>`;
+
+  $("#fl").onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (file.size > 512 * 1024) {
+      alert("Please choose a plain-text file under 512 KB.");
+      e.target.value = "";
+      return;
+    }
+    const r = new FileReader();
+    r.onload = () => {
+      const text = String(r.result || "");
+      if (text.startsWith("%PDF-") || text.includes("\u0000")) {
+        alert("Binary or PDF files cannot be parsed in this demo. Please upload a .txt file or paste CV text.");
+        e.target.value = "";
+        return;
+      }
+      $("#cv").value = text;
+    };
+    r.readAsText(file);
+  };
+  $("#ex").onclick = () => { st.p.cv = $("#cv").value; extract(st.p.cv); save(); bg(); };
+  $("#sample").onclick = () => {
+    st.p = {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:SAMPLE_CV};
+    extract(SAMPLE_CV);
+    save();
+    bg();
+  };
+  $("#reset").onclick = () => {
+    st.p = {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:""};
+    st.sel = null;
+    st.draft = null;
+    st.browseAll = false;
+    save();
+    bg();
+  };
+  $("#saveNext").onclick = () => {
+    ["name","email","college","city","skills","interests"].forEach(k => st.p[k] = $("#f_" + k).value.trim());
+    st.p.cv = $("#cv").value;
+    st.browseAll = false;
+    save();
+    go(1);
+  };
+}
+
+function ppl() {
+  const hasProfile = !!(st.p.college || st.p.city || st.p.skills || st.p.interests);
+  if (!hasProfile && !st.browseAll) {
+    $("#v").innerHTML = `
+    <div class="card">
+      <b>Add your background first to rank founders</b>
+      <p class="mut">Personalized ranking scores 39 founders across 30 startups using your college, city, skills, and interests. Nothing is filled in yet.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn p" id="goBg">Go to Background</button>
+        <button class="btn" id="sampleRank">Load sample CV & rank</button>
+        <button class="btn" id="browseRaw">Browse all 39 founders by rubric</button>
+      </div>
+    </div>`;
+    $("#goBg").onclick = () => go(0);
+    $("#sampleRank").onclick = () => {
+      st.p = {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:SAMPLE_CV};
+      extract(SAMPLE_CV);
+      save();
+      ppl();
+    };
+    $("#browseRaw").onclick = () => { st.browseAll = true; save(); ppl(); };
+    return;
+  }
+
+  const all = rank();
+  const q = norm(st.query);
+  const r = q ? all.filter(o => norm(`${o.f.n} ${o.f.col} ${o.s.n} ${o.s.city} ${o.s.sec} ${o.s.tags.join(" ")}`).includes(q)) : all;
+
+  $("#v").innerHTML = `
+  <div class="card">
+    <b>${r.length} founders ${q ? "matching filter" : hasProfile ? "ranked for your background" : "listed by rubric"}</b>
+    <span class="mut">(${S.length} startups · ${all.length} founders from public sources)</span>
+    ${!hasProfile ? `<div class="wr" style="margin-top:6px">Viewing unpersonalized rubric order because no profile details are entered. <button class="btn" id="addBgInline" style="padding:3px 10px;margin-left:6px">Add background</button></div>` : ""}
+    <label>Filter by founder, startup, college, city, or skill</label>
+    <input id="qbox" value="${esc(st.query)}" placeholder="e.g. IIT Bombay, Bengaluru, fintech, ai...">
+  </div>` +
+  (r.length ? r.map((o, i) => `
+  <div class="card">
+    <div class="card-head">
+      <div><b>${i + 1}. ${esc(o.f.n)}</b> <span class="mut">· ${esc(o.f.r)}, ${esc(o.s.n)} (${esc(o.s.city)})</span></div>
+      <span class="sc">${hasProfile ? `match ${o.x} · ` : ""}rubric ${o.s.sc}/10</span>
+    </div>
+    <div class="mut">${esc(o.f.col)} ${o.f.checked ? '<span class="badge ok">source-checked</span>' : '<span class="badge">public source</span>'}</div>
+    <div style="margin-top:6px">${o.why.map(w => `<span class="chip ${w.c !== "fallback" ? "hit" : ""}">${esc(w.t)} · ${w.c}</span>`).join("")}</div>
+    <button class="btn" style="margin-top:10px" data-s="${o.s.id}" data-f="${esc(o.f.n)}">View profile</button>
+  </div>`).join("") : `<div class="card mut">No founders matched "${esc(st.query)}". Clear the filter to see all ${all.length} founders.</div>`);
+
+  if ($("#addBgInline")) $("#addBgInline").onclick = () => go(0);
+  $("#qbox").oninput = e => { st.query = e.target.value; save(); ppl(); $("#qbox").focus(); const len = $("#qbox").value.length; $("#qbox").setSelectionRange(len, len); };
+  $("#v").querySelectorAll("button[data-s]").forEach(b => b.onclick = () => pick(+b.dataset.s, b.dataset.f));
+}
+
+function pick(id, name) {
+  const s = S.find(x => x.id === id);
+  if (!s) return;
+  st.sel = {id, name};
+  st.draft = null;
+  save();
+  go(2);
+}
+
+function cur() {
+  if (!st.sel) return null;
+  const s = S.find(x => x.id === st.sel.id);
+  if (!s) return null;
+  const f = s.founders.find(x => x.n === st.sel.name);
+  if (!f) return null;
+  return score(s, f);
+}
+
+function prof() {
+  const o = cur();
+  if (!o) {
+    $("#v").innerHTML = `<div class="card"><b>No founder selected yet.</b><p class="mut">Pick a founder from Step 2 (People) to inspect their verified background, shared points, and domain signal.</p><button class="btn p" id="backPpl">Go to People</button></div>`;
+    $("#backPpl").onclick = () => go(1);
+    return;
+  }
+  const {s, f} = o;
+  const sig = SIG[s.d] || {n:"No domain check recorded.", mx:null, ca:null};
+  const parts = f.n.trim().split(/\s+/);
+  const first = (parts[0] || "first").toLowerCase();
+  const last = (parts[parts.length - 1] || first).toLowerCase();
+  const guesses = [`${first}@${s.d}`, `${first}.${last}@${s.d}`, `${first[0]}${last}@${s.d}`];
+
+  $("#v").innerHTML = `
+  <div class="card">
+    <b>${esc(f.n)}</b> · ${esc(f.r)} at ${esc(s.n)}
+    <div class="mut">${esc(f.col)} · ${esc(s.city)} · ${esc(s.stage)} ${f.checked ? '<span class="badge ok">source-checked</span>' : '<span class="badge">public source</span>'}</div>
+    <p>${esc(s.desc)}</p>
+    <div>${s.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+    <p class="mut"><b>Why on my list (rubric ${s.sc}/10):</b> ${esc(s.why)}</p>
+    <p class="mut"><b>Startup source:</b> <a href="${esc(safeUrl(s.src))}" target="_blank" rel="noopener">${esc(s.src)}</a><br>
+    <b>Founder source:</b> <a href="${esc(safeUrl(f.source))}" target="_blank" rel="noopener">${esc(f.source)}</a></p>
+    <hr style="border:none;border-top:1px solid var(--bd);margin:14px 0">
+    <b>Shared with you</b>
+    <div style="margin-top:8px">${o.why.map(w => `<span class="chip ${w.c !== "fallback" ? "hit" : ""}">${esc(w.t)}</span>`).join("")}</div>
+    <p style="margin-top:14px"><b>Email patterns (unverified guesses)</b> <span class="badge">unverified</span><br>
+    ${guesses.map(g => `<span class="chip">${esc(g)}</span>`).join(" ")}
+    <div class="mut" style="margin-top:6px">
+      <b>Domain signal (email_check.py, 2026-12-06):</b> ${esc(sig.n)}.
+      ${sig.ca === 1 ? '<span class="wr">Catch-all domain: SMTP RCPT cannot confirm individual mailboxes.</span>' : sig.ca === 0 ? '<span>Not catch-all is a domain signal only, not mailbox proof.</span>' : '<span class="wr">No MX / inconclusive in latest run; mailbox status unknown.</span>'}
+    </div></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" id="backList">Back to People</button>
+      <button class="btn p" id="toMail">Draft email</button>
+    </div>
+  </div>`;
+
+  $("#backList").onclick = () => go(1);
+  $("#toMail").onclick = () => go(3);
+}
+
+function buildDraft(o, angle) {
+  const p = st.p;
+  const fn = o.f.n.split(/\s+/)[0] || "there";
+  const colHit = o.why.find(w => /studied at/i.test(w.t));
+  const skillHit = o.why.find(w => /Skill overlap/i.test(w.t));
+  const cityHit = o.why.find(w => /Both based in/i.test(w.t));
+  const chosen = angle === "auto" ? (colHit || skillHit || cityHit || o.why[0]) : angle === "college" ? (colHit || cityHit || o.why[0]) : (skillHit || o.why[0]);
+
+  let hook = `I've been following ${o.s.n} and your work on ${o.s.desc.toLowerCase()}.`;
+  if (chosen && /studied at/i.test(chosen.t)) hook = `I noticed we both studied at ${o.f.col}, and I've been following what you're building at ${o.s.n}.`;
+  else if (chosen && /Skill overlap/i.test(chosen.t)) hook = `I work with ${chosen.t.replace("Skill overlap: ", "")}, which connects closely to ${o.s.n}'s work on ${o.s.desc.toLowerCase()}.`;
+  else if (chosen && /Both based in/i.test(chosen.t)) hook = `I'm also based in ${o.s.city} and have been following ${o.s.n}'s work on ${o.s.desc.toLowerCase()}.`;
+
+  const name = p.name || "[your name]";
+  const college = p.college ? `, a student at ${p.college}` : "";
+  return {
+    sub: `${p.college ? p.college + " student" : "Student"} interested in ${o.s.n}`,
+    body: `Hi ${fn},\n\nI'm ${name}${college}. ${hook}\n\nWould you be open to a 15-minute chat about your journey building ${o.s.n}? No pressure at all.\n\nThanks,\n${name}`
+  };
+}
+
+function checkDraft(txt, o) {
+  const p = st.p;
+  const allow = new Set(norm([p.name, p.college, p.city, o.f.n, o.f.r, o.f.col, o.s.n, o.s.city, o.s.desc, o.s.sec, ...o.s.tags, ...L(p.skills), ...L(p.interests)].join(" ")).split(" ").filter(Boolean));
+  const common = new Set(["hi","i","i m","i ve","i ll","i d","im","ive","would","you","be","open","to","a","minute","chat","about","your","journey","experience","building","no","pressure","at","all","thanks","and","the","in","for","with","on","of","student","interested","noticed","we","both","studied","also","based","been","following","work","which","connects","closely","what","re","just","keen","learn","dear","hello"]);
+  const words = (txt.match(/\b[A-Za-z][A-Za-z']+\b/g) || []);
+  const bad = [];
+  for (const w of words) {
+    const nw = norm(w);
+    if (!nw || common.has(nw) || allow.has(nw)) continue;
+    if (/^[A-Z]/.test(w) && w.length > 2) bad.push(w);
+  }
+  const nums = (txt.match(/\b\d+\b/g) || []).filter(n => n !== "15");
+  return [...new Set([...bad, ...nums])];
+}
+
+function mail() {
+  const o = cur();
+  if (!o) {
+    $("#v").innerHTML = `<div class="card"><b>No founder selected yet.</b><p class="mut">Choose a founder in Step 2 first before drafting an email.</p><button class="btn p" id="goPpl">Go to People</button></div>`;
+    $("#goPpl").onclick = () => go(1);
+    return;
+  }
+  if (!st.draft) st.draft = buildDraft(o, st.angle);
+  const bad = checkDraft(st.draft.sub + "\n" + st.draft.body, o);
+  const sig = SIG[o.s.d];
+
+  $("#v").innerHTML = `
+  <div class="card">
+    <b>Review email to ${esc(o.f.n)}</b> <span class="mut">(${esc(o.s.n)})</span>
+    <div class="mut" style="margin:6px 0">Generated from verified facts only. Edit freely, then click Re-check.</div>
+    <label for="ang">Draft angle</label>
+    <select id="ang" style="max-width:280px">
+      <option value="auto" ${st.angle === "auto" ? "selected" : ""}>Auto (strongest shared signal)</option>
+      <option value="college" ${st.angle === "college" ? "selected" : ""}>Shared college / city</option>
+      <option value="skills" ${st.angle === "skills" ? "selected" : ""}>Product & skill overlap</option>
+    </select>
+    ${bad.length ? `<div class="wr" style="margin:10px 0">Heuristic fact-check flagged: <b>${esc(bad.join(", "))}</b>. Verify these exist or remove them.</div>` : `<div class="mut" style="margin:10px 0"><span class="badge ok">Heuristic pass</span> No unknown proper nouns or unverified numbers detected (still review manually).</div>`}
+    <label for="sb">Subject</label>
+    <input id="sb" value="${esc(st.draft.sub)}">
+    <label for="bd">Body</label>
+    <textarea id="bd" rows="9">${esc(st.draft.body)}</textarea>
+    <div class="mut" style="margin-top:8px"><b>Allowed facts used:</b> ${o.why.map(w => esc(w.t)).join(" · ")}</div>
+    <p class="mut wr">Safety lock: "Test send to myself" opens your mail app addressed to YOUR email (${esc(st.p.email || "not set yet")}) only. Founder addresses remain unverified (${sig ? esc(sig.n) : "not checked"}) and are never contacted.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="regen">Regenerate</button>
+      <button class="btn" id="reval">Re-check</button>
+      <button class="btn" id="saveDraft">Save as drafted</button>
+      <button class="btn p" id="sendTest">Test send to myself</button>
+    </div>
+  </div>`;
+
+  $("#ang").onchange = e => { st.angle = e.target.value; st.draft = buildDraft(o, st.angle); save(); mail(); };
+  $("#regen").onclick = () => { st.draft = buildDraft(o, st.angle); save(); mail(); };
+  $("#reval").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); mail(); };
+  $("#saveDraft").onclick = () => {
+    st.draft = {sub:$("#sb").value, body:$("#bd").value};
+    logEntry(o, "drafted");
+    go(4);
+  };
+  $("#sendTest").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); sendTest(o); };
+}
+
+function logEntry(o, status) {
+  const entry = {
+    id: Date.now(),
+    founder: o.f.n,
+    company: o.s.n,
+    status,
+    sent: status === "drafted" ? "" : new Date().toISOString().slice(0, 10),
+    followup: new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10),
+    note: ""
+  };
+  st.log.unshift(entry);
+  save();
+}
+
+function sendTest(o) {
+  const email = String(st.p.email || "").replace(/[\r\n]/g, "").trim();
+  if (!isValidEmail(email)) {
+    alert("Enter a valid personal email address in Step 1 first so the test email goes only to you.");
+    go(0);
+    return;
+  }
+  const sub = String(st.draft.sub || "").replace(/[\r\n]+/g, " ").trim();
+  const body = String(st.draft.body || "");
+  logEntry(o, "sent (test)");
+  const href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
+  window.location.href = href;
+  go(4);
+}
+
+function trk() {
+  const statuses = ["drafted", "sent (test)", "replied", "call booked", "closed"];
+  const counts = Object.fromEntries(statuses.map(s => [s, st.log.filter(l => l.status === s).length]));
+
+  $("#v").innerHTML = `
+  <div class="card">
+    <b>Outreach tracker</b> <span class="mut">${st.log.length} total entries</span>
+    <div class="kpi-grid">
+      ${statuses.map(s => `<div class="kpi"><b>${counts[s]}</b><span class="mut">${s}</span></div>`).join("")}
+    </div>
+    <div style="overflow:auto">
+      <table>
+        <tr><th>Founder</th><th>Startup</th><th>Status</th><th>Sent</th><th>Follow up</th><th>Notes</th></tr>
+        ${st.log.map((l, i) => `
+        <tr>
+          <td>${esc(l.founder)}</td>
+          <td>${esc(l.company)}</td>
+          <td><select data-i="${i}">${statuses.map(s => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+          <td>${esc(l.sent || "")}</td>
+          <td>${esc(l.followup || "")}</td>
+          <td><input data-note="${i}" value="${esc(l.note || "")}" placeholder="Add note..."></td>
+        </tr>`).join("") || '<tr><td colspan="6" class="mut">No outreach logged yet. Open a founder in Step 2, draft an email in Step 4, and click "Test send to myself".</td></tr>'}
+      </table>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" id="csv">Export CSV</button>
+      ${st.log.length ? '<button class="btn" id="clrLog">Clear tracker</button>' : ""}
+    </div>
+  </div>`;
+
+  $("#v").querySelectorAll("select[data-i]").forEach(sel => sel.onchange = e => { st.log[+sel.dataset.i].status = e.target.value; save(); trk(); });
+  $("#v").querySelectorAll("input[data-note]").forEach(inp => inp.oninput = e => { st.log[+inp.dataset.note].note = e.target.value; save(); });
+  $("#csv").onclick = () => {
+    const rows = [["founder","startup","status","sent","followup","note"]].concat(st.log.map(l => [l.founder, l.company, l.status, l.sent, l.followup, l.note]));
+    const csv = rows.map(r => r.map(csvCell).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+    a.download = "outreach.csv";
+    a.click();
+  };
+  if ($("#clrLog")) $("#clrLog").onclick = () => { st.log = []; save(); trk(); };
+}
+
+nav();
+go(0);
+</script>
+</body>
+</html>

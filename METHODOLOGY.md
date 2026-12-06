@@ -1,0 +1,114 @@
+# Reachout — Methodology Document
+
+## Approach
+
+This tool is built around two constraints: **end-to-end reliability with zero paid APIs** and **fact-grounded personalization**. Instead of building a fragile backend or calling paid LLM APIs that fail without keys, the entire application runs client-side in a single static `index.html` file using browser `localStorage`.
+
+The workflow mirrors five clear steps:
+1. **Background ingestion:** The user pastes CV text, uploads a `.txt` resume, or loads a sample CV. Rule-based extractors pull name, email, college, city, skills, and interests into an editable "What was read" panel so the user controls every fact entering the matcher.
+2. **Founder ranking:** All 39 founders across 30 Indian startups are scored deterministically against the user's profile and ranked with explicit "why relevant" chips.
+3. **Profile inspection:** Displays the startup summary, founder background, exact public source links, shared points, unverified email pattern guesses, and real domain-level MX/catch-all signals.
+4. **Fact-constrained drafting:** Generates concise (<100 words) outreach drafts from verified shared facts only, validates drafts with a heuristic proper-noun/number checker, and locks test sending via `mailto:` to the user's own email address.
+5. **Outreach tracking:** Tracks statuses (`drafted`, `sent (test)`, `replied`, `call booked`, `closed`), +5 day follow-up dates, notes, and CSV export.
+
+---
+
+## Data sourcing
+
+I curated **30 Indian startups and 39 founders** from public, Terms-of-Service-safe pages (mostly Wikipedia — 26 of 39 founder entries — plus the public Y Combinator company directory and official company/founder pages):
+- **Public encyclopedic & accelerator directories:** Wikipedia company/founder pages and the public Y Combinator company directory (`ycombinator.com/companies/...`).
+- **Company & founder pages:** Official company About/Team pages (`groww.in/about`, `browserstack.com/company`, `gupshup.io/about-us`, `innovaccer.com/about-us`, `chargebee.com/company/about/`, `smallcase.com/about/`, `sprinto.com/about-us/`) and founder personal sites (`amodm.com`).
+
+No LinkedIn scraping, Crunchbase, or gated databases were used. Every startup and founder entry stores an explicit public `source` URL, with `SOURCE_CHECK.csv` generated to track manual spot-checking of each founder's role and college. Note that public roles and college affiliations can occasionally be ambiguous or out of date.
+
+### "Startups I'd want to work at" rubric (scored 0–10)
+Each startup was evaluated on five criteria (0–2 points each):
+1. **Stage & durability (0–2):** Bootstrapped profitability, public maturity, or strong institutional backing.
+2. **Product & traction (0–2):** Clear product-market fit and everyday developer or consumer adoption.
+3. **Engineering culture (0–2):** Public engineering blogs, open-source contributions, or deep systems/AI challenges.
+4. **Founder track record (0–2):** Technical depth or repeat execution.
+5. **Early-career & intern learning value (0–2):** High ownership, fast-shipping teams, or strong mentorship density.
+
+All 30 kept startups scored **7–9 / 10**, with a concise one-line rationale stored per startup.
+
+---
+
+## Email-finding method
+
+To respect the rule against contacting real founders while still demonstrating real technical verification, I separated **pattern generation** from **domain-level verification**:
+
+1. **Pattern generation:** From each founder's name and company domain, the UI displays three standard patterns (`first@domain`, `first.last@domain`, `flast@domain`), explicitly tagged `unverified`.
+2. **Domain MX & Catch-All Script (`email_check.py`):** Using Python's standard library (`nslookup` + `smtplib` on port 25), the script checks each domain's MX records and sends an SMTP `RCPT TO` probe for a deliberately non-existent address (`this-address-should-not-exist-12345@domain`) without sending any email.
+
+### Real sample results (`2026-12-06 12:34:33`, `email_check_output.txt`)
+- **29 / 30 domains** returned MX records (`1 / 30`, `groww.in`, returned no MX in this `nslookup` run; in earlier runs it returned MX and tested as catch-all or timed out, showing how DNS/`nslookup` and SMTP behavior vary across runs).
+- **15 / 30 domains** (`browserstack.com`, `postman.com`, `nykaa.com`, `druva.com`, `freshworks.com`, `healthifyme.com`, `olaelectric.com`, `gupshup.io`, `zomato.com`, `swiggy.com`, `atherenergy.com`, `khatabook.com`, `clear.in`, `urbancompany.com`, `sprinto.com`) returned **250 Accepted (catch-all)** for the fake address — meaning mailbox-level SMTP checks cannot distinguish real addresses on these domains.
+- **14 / 30 domains** (`razorpay.com`, `meesho.com`, `zeptonow.com`, `zerodha.com`, `sharechat.com`, `udaan.com`, `innovaccer.com`, `chargebee.com`, `unacademy.com`, `cred.club`, `phonepe.com`, `sarvam.ai`, `smallcase.com`, `zoho.com`) returned **550 Rejected (not catch-all)**.
+- **0 / 30 domains** were blocked across all tried MX hosts (`MAX_MX=3`, `RETRIES=2`).
+- **0 founder mailboxes** were probed or emailed.
+
+**Important caveats:**
+- A `550` response on a fake address is a useful **signal**, not proof: some servers reject based on `MAIL FROM:<test@example.com>` policy or sender IP reputation, and `email_check.py` only probes the first MX host.
+- Catch-all domains require alternative signals (published addresses on press/blog/GitHub pages) rather than SMTP guessing.
+
+---
+
+## Matching and personalisation
+
+Ranking uses a transparent, deterministic weighted score so every match is explainable:
+- **Base quality:** `startup.sc * 2` (14–18 points)
+- **Shared college (+40, exact):** Highest signal, normalized via an alias dictionary (`ALIAS` map + `normCol`, so `IITB` matches `IIT Bombay`, `IITD` matches `IIT Delhi`, `UPenn` matches `University of Pennsylvania`, `BITS` matches `BITS Pilani`).
+- **Shared city (+15, exact):** Normalizes common city variants (`Bangalore` -> `Bengaluru`, `Gurgaon` -> `Gurugram`).
+- **Skill overlap (+8 per matching tag, capped at +24, exact):** Compares user skills against startup `tags[]`.
+- **Interest overlap (+6 per match, estimated):** Substring match against startup description, sector, and tags.
+- **Fallback:** If nothing overlaps, the founder is still ranked by startup rubric score and labeled honestly as a fallback match.
+
+### Personalisation & Hallucination Guard
+Drafts are assembled strictly from stored facts in `st.p` and the selected startup/founder object across selectable angles (Auto, Shared college/city, Product & skills). Before sending, `checkDraft()` scans the subject and body for capitalized proper nouns and numbers (allowing `15` for the 15-minute chat ask) that do not appear in the allowed fact set from both profiles, flagging any potential unverified claims for manual review.
+
+---
+
+## Tools and AI used
+
+- **AI Coding Assistants:** [Specify the AI tools you used — e.g., Claude / Antigravity / OpenCode — and what you used them for: UI scaffolding, drafting `email_check.py`, verifying founder source URLs via web search, and reviewing edge cases.]
+- **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services so it works reliably offline or on static hosting without credentials.
+
+---
+
+## Tech stack and architecture
+
+- **Frontend:** Single-file static web application (`index.html`) using semantic HTML, CSS custom properties (with automatic dark mode), and vanilla JavaScript.
+- **Persistence:** Browser `localStorage` (`rch_v2` key) — no backend database, ensuring user CV text (PII) never leaves the user's device.
+- **Verification Script:** Python 3 standard library (`subprocess`, `smtplib`, `socket`, `datetime`) in `email_check.py`.
+- **Hosting:** Static hosting on GitHub Pages (zero server cost).
+- **Safety Architecture:** Test sending uses a `mailto:` URI hard-bound to `st.p.email` (the user's own address), making accidental outreach to founders impossible in the demo.
+
+---
+
+## Costs
+
+- **Current build & hosting cost:** **\$0** (static GitHub Pages + Python stdlib script run locally).
+- **Estimated cost to verify 1,000 founders (extrapolated):** **~\$1–3 per 1,000 founders** (estimate).
+  - *Assumptions:* Open-source SMTP verification software (e.g., self-hosted Reacher) is free. Testing 5–8 email patterns per non-catch-all founder across 1,000 founders requires ~5,000–8,000 throttled SMTP probes, which takes a few hours on a basic ~\$5/month VPS with outbound port 25 open (a small fraction of one month's compute, plus ~\$0 for DNS MX lookups).
+  - *Comparison:* Commercial enrichment/verification APIs (e.g., Hunter, Apollo, ZeroBounce) typically cost \$30–100+ per 1,000 verified lookups. Self-hosted MX + catch-all filtering before probing drops probe volume by ~40–50% (since catch-all domains can be skipped immediately).
+
+---
+
+## Limitations and trade-offs
+
+1. **Small dataset & Wikipedia-heavy sourcing (30 startups, 39 founders):** Curated from public pages (26 of 39 founder links are Wikipedia, with YC and company pages for the rest), and public roles/colleges may be out of date. Scaling to 200+ startups requires automated ingestion plus manual verification (`SOURCE_CHECK.csv`).
+2. **No PDF parsing or semantic embeddings in the live app:** Intentionally omitted `pdf.js` and `all-MiniLM-L6-v2` (via `transformers.js`) to keep the app zero-dependency, fast, and free of CDN/WebGPU failures. Users paste CV text, upload `.txt`, or test with a sample CV.
+3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified.
+4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.
+5. **Manual outreach tracking:** `mailto:` opens the local email client rather than sending via SMTP/API, so reply tracking is updated manually in the Tracker.
+
+---
+
+## Beyond the product
+
+If taking this from an assignment demo to a production founder-outreach product:
+1. **PDF parsing & local/WebGPU LLM polish:** Add `pdf.js` for client-side PDF resume parsing, `transformers.js` (`all-MiniLM-L6-v2`) for semantic similarity when keyword overlap is sparse, and optional WebLLM/Ollama rewriting constrained by a strict fact-diff validator.
+2. **Reply-rate feedback loop:** Track which shared hooks (alumni vs. skill overlap vs. project) earn replies and adjust ranking weights dynamically using simple multi-armed bandit / logistic weighting.
+3. **Warm-intro path discovery:** Surface second-degree connections (e.g., shared college clubs, alumni networks, open-source repo contributors, or mutual mentors) before resorting to cold email.
+4. **Deliverability & follow-up sequencing:** Add automated SPF/DKIM/DMARC domain health checks, per-inbox daily send caps, jittered sending windows, and automated +5/+10 day follow-up bumps that cancel immediately when an IMAP/Gmail API reply is detected.
+5. **Privacy & DPDP compliance:** Store founder records with explicit public provenance URLs, honour opt-out/deletion requests, keep candidate resume PII strictly client-side or encrypted with minimal retention, and enforce one-click unsubscribe headers on any real outreach.

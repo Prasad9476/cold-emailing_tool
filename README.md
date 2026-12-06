@@ -1,0 +1,64 @@
+# Reachout — Cold-Emailing Tool (Proofr Assignment)
+
+A lightweight, browser-only cold-outreach tool for Indian startup founders. Zero paid API keys, zero backend, and all user data stays in browser `localStorage`.
+
+## What It Does
+
+1. **Background** — Paste CV text, upload a `.txt` resume, or click **Load sample CV**. Rule-based extraction pulls name, email, college (with alias normalization like `IITB` -> `IIT Bombay`), city, skills, and interests into an editable panel.
+2. **People** — Ranks **30 Indian startups and 39 founders** (drawn from public pages: mostly Wikipedia, plus the Y Combinator directory and official company pages) using deterministic overlap weights (college, city, skills, interests) plus a startup rubric score, with search/filtering and clear "why relevant" chips.
+3. **Profile** — Displays founder background, startup description, public source links, shared points, unverified email pattern guesses, and real MX / catch-all domain signals from `email_check.py`.
+4. **Email** — Generates a short (<100 words) draft strictly from verified/shared facts across selectable angles (Auto, Shared college/city, Product & skills), runs a heuristic fact-checker for unknown proper nouns/numbers, saves `"drafted"` entries, and locks **Test send to myself** via `mailto:` to **your own email only**.
+5. **Tracker** — Tracks outreach stages (`drafted`, `sent (test)`, `replied`, `call booked`, `closed`) with a funnel counter, +5 day follow-up dates, editable notes, and formula-safe CSV export.
+
+## Setup
+
+No installation or API keys required to run the app.
+
+1. Clone this repository
+2. Open `index.html` in any modern browser (or visit the GitHub Pages URL)
+3. Enter your background (or click **Load sample CV**), rank founders, inspect a profile, review the draft, and test-send to yourself
+
+## Files
+
+- `index.html` — Single-file 5-screen web application
+- `email_check.py` — Python stdlib script for DNS MX lookup and SMTP `RCPT TO` catch-all probing on port 25 (tries up to 3 MX hosts per domain with retries)
+- `email_check_output.txt` — Real recorded UTF-8 output from running `email_check.py` across all 30 domains (`2026-12-06 12:34:33`)
+- `email_check_results.json` — Machine-readable JSON output from the same run
+- `SOURCE_CHECK.csv` — Manual verification checklist (39 rows, one per founder)
+- `tools/make_source_checklist.py` — Generates `SOURCE_CHECK.csv` from `index.html`
+- `tests/smoke.test.js` — 13 automated app/dataset checks using `jsdom`
+- `tests/test_email_check.py` — 7 mocked Python unit tests for `email_check.py`
+- `package.json` — Test script configuration (`npm test`)
+- `METHODOLOGY.md` — 9-section methodology document (ready to copy into Google Docs)
+- `Tally_Answers.md` — Local template for submission answers (gitignored so personal info is not pushed)
+
+## Email Domain Check (Real Sample)
+
+**Recorded run (`2026-12-06 12:34:33`, 30 domains in `email_check_output.txt`):**
+- **29 / 30** domains returned MX records (`1 / 30`, `groww.in`, returned no MX in this `nslookup` run; note results can vary across runs)
+- **15 / 30** are catch-all (accepted a random non-existent address with SMTP `250`)
+- **14 / 30** rejected the fake address with SMTP `550` (domain signal only, not proof of individual mailboxes)
+- **0 / 30** blocked/timed out across all tried MX hosts
+- **0** individual founder mailboxes were probed or emailed; all email guesses remain labeled `unverified`
+
+## Verify It Yourself
+
+```bash
+npm install            # only needed for the browser-less smoke tests (jsdom)
+npm test               # 13 app checks + 7 mocked script tests
+python tools/make_source_checklist.py   # writes SOURCE_CHECK.csv: tick each founder fact you opened
+python email_check.py --out email_check_output.txt --json email_check_results.json   # re-run the domain check (UTF-8 output)
+```
+
+`email_check.py` tries up to 3 MX hosts per domain and retries on timeout, so a single timeout (e.g. `groww.in` earlier) is less likely to show as "blocked". Results can still vary between runs and networks.
+
+## Honest Limitations
+
+- Small curated dataset (30 startups, 39 founders); most founder sources (26 of 39) are Wikipedia pages, and college/role facts can be ambiguous or out of date without manual verification (`SOURCE_CHECK.csv`).
+- No mailbox-level SMTP verification or email sending to founders; patterns are unverified guesses.
+- Heuristic fact-checker catches capitalized unknown words and unverified numbers, not lowercase hallucinations.
+- `pdf.js`, embeddings (`all-MiniLM-L6-v2`), and local/in-browser LLM polishing are intentionally omitted in this static build to ensure zero-key reliability and are documented in `METHODOLOGY.md`.
+
+## Tech Stack
+
+Static HTML, CSS, vanilla JavaScript (`localStorage`), and Python 3 standard library (`subprocess`, `smtplib`, `socket`, `argparse`, `json`) for domain signal verification.

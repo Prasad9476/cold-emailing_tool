@@ -1,0 +1,347 @@
+{
+ "run_at": "2026-12-06T12:36:22",
+ "results": [
+  {
+   "domain": "razorpay.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "meesho.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "groww.in",
+   "mx": false,
+   "mx_hosts": [],
+   "status": "no-mx",
+   "detail": "no MX records found"
+  },
+  {
+   "domain": "browserstack.com",
+   "mx": true,
+   "mx_hosts": [
+    "smtp.google.com",
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com"
+   ],
+   "probed": "smtp.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "postman.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "zeptonow.com",
+   "mx": true,
+   "mx_hosts": [
+    "smtp.google.com"
+   ],
+   "probed": "smtp.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "zerodha.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "sharechat.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "nykaa.com",
+   "mx": true,
+   "mx_hosts": [
+    "mxa-00a39001.gslb.pphosted.com",
+    "mxb-00a39001.gslb.pphosted.com"
+   ],
+   "probed": "mxa-00a39001.gslb.pphosted.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "druva.com",
+   "mx": true,
+   "mx_hosts": [
+    "smtp.google.com"
+   ],
+   "probed": "smtp.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "freshworks.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "udaan.com",
+   "mx": true,
+   "mx_hosts": [
+    "udaan-com.mail.protection.outlook.com"
+   ],
+   "probed": "udaan-com.mail.protection.outlook.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "healthifyme.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "olaelectric.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "gupshup.io",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "innovaccer.com",
+   "mx": true,
+   "mx_hosts": [
+    "us-smtp-inbound-1.mimecast.com",
+    "us-smtp-inbound-2.mimecast.com"
+   ],
+   "probed": "us-smtp-inbound-1.mimecast.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "chargebee.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "unacademy.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "cred.club",
+   "mx": true,
+   "mx_hosts": [
+    "smtp.google.com"
+   ],
+   "probed": "smtp.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "zomato.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "swiggy.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "atherenergy.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "phonepe.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "sarvam.ai",
+   "mx": true,
+   "mx_hosts": [
+    "smtp.google.com"
+   ],
+   "probed": "smtp.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "khatabook.com",
+   "mx": true,
+   "mx_hosts": [
+    "d366665a.ess.barracudanetworks.com",
+    "d366665b.ess.barracudanetworks.com"
+   ],
+   "probed": "d366665a.ess.barracudanetworks.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "clear.in",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "smallcase.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  },
+  {
+   "domain": "urbancompany.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "sprinto.com",
+   "mx": true,
+   "mx_hosts": [
+    "aspmx.l.google.com",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com"
+   ],
+   "probed": "aspmx.l.google.com",
+   "status": "catch-all",
+   "detail": "accepted fake address (250)"
+  },
+  {
+   "domain": "zoho.com",
+   "mx": true,
+   "mx_hosts": [
+    "smtpin.zoho.com",
+    "smtpin2.zoho.com",
+    "smtpin3.zoho.com"
+   ],
+   "probed": "smtpin.zoho.com",
+   "status": "rejected",
+   "detail": "rejected fake address (550)"
+  }
+ ]
+}

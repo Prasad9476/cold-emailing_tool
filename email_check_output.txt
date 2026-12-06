@@ -1,0 +1,43 @@
+======================================================================
+EMAIL DOMAIN CHECK REPORT  2026-12-06 12:34:33
+Domains: 30. MX lookup + catch-all probe only. No mail is sent. No mailbox is verified.
+======================================================================
+razorpay.com           mx=True  rejected     rejected fake address (550)
+meesho.com             mx=True  rejected     rejected fake address (550)
+groww.in               mx=False no-mx        no MX records found
+browserstack.com       mx=True  catch-all    accepted fake address (250)
+postman.com            mx=True  catch-all    accepted fake address (250)
+zeptonow.com           mx=True  rejected     rejected fake address (550)
+zerodha.com            mx=True  rejected     rejected fake address (550)
+sharechat.com          mx=True  rejected     rejected fake address (550)
+nykaa.com              mx=True  catch-all    accepted fake address (250)
+druva.com              mx=True  catch-all    accepted fake address (250)
+freshworks.com         mx=True  catch-all    accepted fake address (250)
+udaan.com              mx=True  rejected     rejected fake address (550)
+healthifyme.com        mx=True  catch-all    accepted fake address (250)
+olaelectric.com        mx=True  catch-all    accepted fake address (250)
+gupshup.io             mx=True  catch-all    accepted fake address (250)
+innovaccer.com         mx=True  rejected     rejected fake address (550)
+chargebee.com          mx=True  rejected     rejected fake address (550)
+unacademy.com          mx=True  rejected     rejected fake address (550)
+cred.club              mx=True  rejected     rejected fake address (550)
+zomato.com             mx=True  catch-all    accepted fake address (250)
+swiggy.com             mx=True  catch-all    accepted fake address (250)
+atherenergy.com        mx=True  catch-all    accepted fake address (250)
+phonepe.com            mx=True  rejected     rejected fake address (550)
+sarvam.ai              mx=True  rejected     rejected fake address (550)
+khatabook.com          mx=True  catch-all    accepted fake address (250)
+clear.in               mx=True  catch-all    accepted fake address (250)
+smallcase.com          mx=True  rejected     rejected fake address (550)
+urbancompany.com       mx=True  catch-all    accepted fake address (250)
+sprinto.com            mx=True  catch-all    accepted fake address (250)
+zoho.com               mx=True  rejected     rejected fake address (550)
+
+SUMMARY
+Total domains: 30
+MX found: 29   No MX: 1
+Catch-all (accepted fake address): 15
+Rejected fake address: 14
+Blocked / timed out on all tried MX hosts: 0
+Inconclusive: 0
+Interpretation: a rejection is a signal, not proof; catch-all domains cannot be verified this way.
