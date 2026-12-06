@@ -18,6 +18,13 @@ No installation or API keys required to run the app.
 2. Open `index.html` in any modern browser, or serve the folder locally: `python -m http.server 8000` then open `http://localhost:8000/`
 3. Enter your background (or click **Load sample CV**), rank founders, inspect a profile, review the draft, and test-send to yourself
 
+### Host on GitHub Pages (optional, free)
+
+1. Create a new **public** repository on GitHub (leave it empty).
+2. From this folder: `git remote add origin https://github.com/<you>/<repo>.git` then `git push -u origin main`.
+3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → **Save**.
+4. The app goes live at `https://<you>.github.io/<repo>/` within about a minute.
+
 ## Files
 
 - `index.html` — Single-file 5-screen web application
@@ -54,7 +61,7 @@ python email_check.py --out email_check_output.txt --json email_check_results.js
 
 ## Honest Limitations
 
-- Small curated dataset (30 startups, 39 founders); most founder sources (26 of 39) are Wikipedia pages, and college/role facts can be ambiguous or out of date without manual verification (`SOURCE_CHECK.csv`).
+- Small curated dataset (30 startups, 39 founders); most founder sources (25 of 39) are Wikipedia pages, and college/role facts can be ambiguous or out of date without manual verification (`SOURCE_CHECK.csv`).
 - No mailbox-level SMTP verification or email sending to founders; patterns are unverified guesses.
 - Heuristic fact-checker catches capitalized unknown words and unverified numbers, not lowercase hallucinations.
 - `pdf.js`, embeddings (`all-MiniLM-L6-v2`), and local/in-browser LLM polishing are intentionally omitted in this static build to ensure zero-key reliability and are documented in `METHODOLOGY.md`.

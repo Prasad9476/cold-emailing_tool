@@ -15,7 +15,7 @@ The workflow mirrors five clear steps:
 
 ## Data sourcing
 
-I curated **30 Indian startups and 39 founders** from public, Terms-of-Service-safe pages (mostly Wikipedia — 26 of 39 founder entries — plus the public Y Combinator company directory and official company/founder pages):
+I curated **30 Indian startups and 39 founders** from public, Terms-of-Service-safe pages (mostly Wikipedia — 25 of 39 founder entries — plus the public Y Combinator company directory and official company/founder pages):
 - **Public encyclopedic & accelerator directories:** Wikipedia company/founder pages and the public Y Combinator company directory (`ycombinator.com/companies/...`).
 - **Company & founder pages:** Official company About/Team pages (`groww.in/about`, `browserstack.com/company`, `gupshup.io/about-us`, `innovaccer.com/about-us`, `chargebee.com/company/about/`, `smallcase.com/about/`, `sprinto.com/about-us/`) and founder personal sites (`amodm.com`).
 
@@ -96,7 +96,7 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 ## Limitations and trade-offs
 
-1. **Small dataset & Wikipedia-heavy sourcing (30 startups, 39 founders):** Curated from public pages (26 of 39 founder links are Wikipedia, with YC and company pages for the rest), and public roles/colleges may be out of date. Scaling to 200+ startups requires automated ingestion plus manual verification (`SOURCE_CHECK.csv`).
+1. **Small dataset & Wikipedia-heavy sourcing (30 startups, 39 founders):** Curated from public pages (25 of 39 founder links are Wikipedia, with YC and company pages for the rest), and public roles/colleges may be out of date. Scaling to 200+ startups requires automated ingestion plus manual verification (`SOURCE_CHECK.csv`).
 2. **No PDF parsing or semantic embeddings in the live app:** Intentionally omitted `pdf.js` and `all-MiniLM-L6-v2` (via `transformers.js`) to keep the app zero-dependency, fast, and free of CDN/WebGPU failures. Users paste CV text, upload `.txt`, or test with a sample CV.
 3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified.
 4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.
