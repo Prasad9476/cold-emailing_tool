@@ -19,7 +19,7 @@ I curated **30 Indian startups and 39 founders** from public, Terms-of-Service-s
 - **Public encyclopedic & accelerator directories:** Wikipedia company/founder pages and the public Y Combinator company directory (`ycombinator.com/companies/...`).
 - **Company & founder pages:** Official company About/Team pages (`acr.iitbombay.org` alumni profile, `innovaccer.com/about`, `chargebee.com/company/`, `smallcase.com/about/`, `sprinto.com/about-us/`), founder personal sites (`amodm.com`), and alumni pages (SASTRA alumni network).
 
-No LinkedIn scraping, Crunchbase, or gated databases were used. Every startup and founder entry stores an explicit public `source` URL, with `SOURCE_CHECK.csv` generated to track manual spot-checking of each founder's role and college. Note that public roles and college affiliations can occasionally be ambiguous or out of date.
+No LinkedIn scraping, Crunchbase, or gated databases were used. Every startup and founder entry stores an explicit public `source` URL. I opened the cited page for **16 of 39 founders** and confirmed name, college, and role; the evidence (quoted text + date) is in `SOURCE_CHECK.csv`, and `tools/apply_source_check.py` only turns on the "source-checked" badge when all three review columns are `Y`. The remaining **23 founders stay labelled "public source"** and are not claimed as verified. Public roles and college affiliations can occasionally be ambiguous or out of date; two roles were corrected during checking (Shashank Kumar and Kaivalya Vohra are co-founders, not CTOs).
 
 ### "Startups I'd want to work at" rubric (scored 0–10)
 Each startup was evaluated on five criteria (0–2 points each):
@@ -96,7 +96,7 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 ## Limitations and trade-offs
 
-1. **Small dataset & Wikipedia-heavy sourcing (30 startups, 39 founders):** Curated from public pages (25 of 39 founder links are Wikipedia, with YC and company pages for the rest), and public roles/colleges may be out of date. Scaling to 200+ startups requires automated ingestion plus manual verification (`SOURCE_CHECK.csv`).
+1. **Small dataset & partial verification (30 startups, 39 founders):** Curated from public pages (25 of 39 founder links are Wikipedia, with YC and company pages for the rest). **16 of 39** founders are checked against their cited page; the other 23 are public-source only and may be out of date. Scaling to 200+ startups requires automated ingestion plus the same manual verification workflow (`SOURCE_CHECK.csv` + `tools/apply_source_check.py`).
 2. **No PDF parsing or semantic embeddings in the live app:** Intentionally omitted `pdf.js` and `all-MiniLM-L6-v2` (via `transformers.js`) to keep the app zero-dependency, fast, and free of CDN/WebGPU failures. Users paste CV text, upload `.txt`, or test with a sample CV.
 3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified.
 4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.

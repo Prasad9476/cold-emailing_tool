@@ -53,38 +53,38 @@ a{color:var(--ac)}
    Founder roles, colleges, and source URLs are drawn from public pages (Wikipedia, YC directory, company/founder pages). */
 const S = [
   {id:1,n:"Razorpay",d:"razorpay.com",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"Payments and banking APIs for businesses",tags:["payments","api","python","java","fintech"],sc:9,why:"Strong product and engineering culture, YC S15",src:"https://www.ycombinator.com/companies/razorpay",founders:[
-    {n:"Harshil Mathur",r:"CEO",col:"IIT Roorkee",source:"https://www.ycombinator.com/companies/razorpay"},
-    {n:"Shashank Kumar",r:"CTO",col:"IIT Roorkee",source:"https://www.ycombinator.com/companies/razorpay"}]},
+    {n:"Harshil Mathur",r:"CEO",col:"IIT Roorkee",source:"https://www.ycombinator.com/companies/razorpay",checked:true},
+    {n:"Shashank Kumar",r:"Co-founder",col:"IIT Roorkee",source:"https://www.ycombinator.com/companies/razorpay",checked:true}]},
   {id:2,n:"Meesho",d:"meesho.com",sec:"E-commerce",city:"Bengaluru",stage:"Late stage",desc:"Marketplace for small sellers and value commerce",tags:["ecommerce","ml","data","android"],sc:8,why:"Large scale, YC S16, strong tech hiring",src:"https://en.wikipedia.org/wiki/Meesho",founders:[
-    {n:"Vidit Aatrey",r:"CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Meesho"},
-    {n:"Sanjeev Barnwal",r:"CTO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Meesho"}]},
+    {n:"Vidit Aatrey",r:"CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Meesho",checked:true},
+    {n:"Sanjeev Barnwal",r:"CTO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Meesho",checked:true}]},
   {id:3,n:"Groww",d:"groww.in",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"Investing platform for retail users",tags:["fintech","react","java","data"],sc:8,why:"Product-led, engineering-heavy, YC W18",src:"https://groww.in/about",founders:[
-    {n:"Lalit Keshre",r:"CEO",col:"IIT Bombay",source:"https://acr.iitbombay.org/awards/mr-lalit-keshre/"}]},
+    {n:"Lalit Keshre",r:"CEO",col:"IIT Bombay",source:"https://acr.iitbombay.org/awards/mr-lalit-keshre/",checked:true}]},
   {id:4,n:"BrowserStack",d:"browserstack.com",sec:"Developer tools",city:"Mumbai",stage:"Late stage",desc:"Cloud testing infrastructure for web and mobile apps",tags:["testing","cloud","devtools","javascript"],sc:9,why:"Bootstrapped start, global dev-tool focus",src:"https://en.wikipedia.org/wiki/Ritesh_Arora",founders:[
-    {n:"Ritesh Arora",r:"CEO",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Ritesh_Arora"},
+    {n:"Ritesh Arora",r:"CEO",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Ritesh_Arora",checked:true},
     {n:"Nakul Aggarwal",r:"CTO",col:"IIT Bombay",source:"https://www.browserstack.com/company"}]},
   {id:5,n:"Postman",d:"postman.com",sec:"Developer tools",city:"Bengaluru",stage:"Late stage",desc:"API platform used by developers worldwide",tags:["api","devtools","javascript","node"],sc:9,why:"Global developer tool with strong engineering blog",src:"https://en.wikipedia.org/wiki/Postman_(software)",founders:[
     {n:"Abhinav Asthana",r:"CEO",col:"BITS Pilani",source:"https://en.wikipedia.org/wiki/Postman_(software)"}]},
   {id:6,n:"Zepto",d:"zeptonow.com",sec:"Quick commerce",city:"Mumbai",stage:"Late stage",desc:"10-minute grocery and essentials delivery",tags:["logistics","ml","data","mobile"],sc:7,why:"Fast execution, data and ops heavy",src:"https://en.wikipedia.org/wiki/Zepto_(company)",founders:[
-    {n:"Aadit Palicha",r:"CEO",col:"Stanford University",source:"https://en.wikipedia.org/wiki/Zepto_(company)"},
-    {n:"Kaivalya Vohra",r:"CTO",col:"Stanford University",source:"https://en.wikipedia.org/wiki/Zepto_(company)"}]},
+    {n:"Aadit Palicha",r:"CEO",col:"Stanford University",source:"https://en.wikipedia.org/wiki/Zepto_(company)",checked:true},
+    {n:"Kaivalya Vohra",r:"Co-founder",col:"Stanford University",source:"https://en.wikipedia.org/wiki/Zepto_(company)",checked:true}]},
   {id:7,n:"Zerodha",d:"zerodha.com",sec:"Fintech",city:"Bengaluru",stage:"Bootstrapped",desc:"Stock broking platform, profitable and bootstrapped",tags:["fintech","go","python","open source"],sc:9,why:"Profitable, open-source engineering culture",src:"https://en.wikipedia.org/wiki/Nithin_Kamath",founders:[
-    {n:"Nithin Kamath",r:"Founder & CEO",col:"Bangalore Institute of Technology",source:"https://en.wikipedia.org/wiki/Nithin_Kamath"}]},
+    {n:"Nithin Kamath",r:"Founder & CEO",col:"Bangalore Institute of Technology",source:"https://en.wikipedia.org/wiki/Nithin_Kamath",checked:true}]},
   {id:8,n:"ShareChat",d:"sharechat.com",sec:"Social media",city:"Bengaluru",stage:"Late stage",desc:"Indian language social media and content platform",tags:["social","ml","video","mobile"],sc:7,why:"Large-scale ML feeds and regional language tech",src:"https://en.wikipedia.org/wiki/ShareChat",founders:[
     {n:"Ankush Sachdeva",r:"CEO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/ShareChat"},
     {n:"Bhanu Pratap Singh",r:"CTO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/ShareChat"}]},
   {id:9,n:"Nykaa",d:"nykaa.com",sec:"E-commerce",city:"Mumbai",stage:"Public",desc:"Beauty and personal care omnichannel e-commerce",tags:["beauty","ecommerce","retail","data"],sc:8,why:"Profitable consumer brand with omnichannel tech",src:"https://en.wikipedia.org/wiki/Falguni_Nayar",founders:[
-    {n:"Falguni Nayar",r:"Founder & CEO",col:"IIM Ahmedabad",source:"https://en.wikipedia.org/wiki/Falguni_Nayar"}]},
+    {n:"Falguni Nayar",r:"Founder & CEO",col:"IIM Ahmedabad",source:"https://en.wikipedia.org/wiki/Falguni_Nayar",checked:true}]},
   {id:10,n:"Druva",d:"druva.com",sec:"Cloud data",city:"Pune",stage:"Late stage",desc:"Cloud data protection and backup for enterprises",tags:["cloud","data","backup","security"],sc:7,why:"Enterprise cloud systems and security engineering",src:"https://en.wikipedia.org/wiki/Druva",founders:[
     {n:"Jaspreet Singh",r:"CEO",col:"IIT Guwahati",source:"https://en.wikipedia.org/wiki/Druva"}]},
   {id:11,n:"Freshworks",d:"freshworks.com",sec:"SaaS",city:"Chennai",stage:"Public",desc:"Customer and IT engagement SaaS products",tags:["saas","crm","support","ai"],sc:9,why:"Global SaaS pioneer from India, strong product craft",src:"https://en.wikipedia.org/wiki/Girish_Mathrubootham",founders:[
     {n:"Girish Mathrubootham",r:"Co-founder & Executive Chairman",col:"SASTRA University",source:"https://alumni.sastra.edu/newsroom/news/Congratulations-Girish-Mathrubootham.dz"}]},
   {id:12,n:"Udaan",d:"udaan.com",sec:"B2B commerce",city:"Bengaluru",stage:"Late stage",desc:"B2B trade marketplace for small retailers",tags:["ecommerce","ml","data","mobile"],sc:7,why:"Complex supply chain and B2B marketplace systems",src:"https://amodm.com/",founders:[
-    {n:"Amod Malviya",r:"Co-founder",col:"IIT Kharagpur",source:"https://amodm.com/"}]},
+    {n:"Amod Malviya",r:"Co-founder",col:"IIT Kharagpur",source:"https://amodm.com/",checked:true}]},
   {id:13,n:"HealthifyMe",d:"healthifyme.com",sec:"Health tech",city:"Bengaluru",stage:"Growth stage",desc:"AI-powered nutrition and fitness coaching",tags:["ai","health","react","data"],sc:7,why:"Applied AI in consumer health and coaching",src:"https://en.wikipedia.org/wiki/Tushar_Vashisht",founders:[
-    {n:"Tushar Vashisht",r:"CEO",col:"University of Pennsylvania",source:"https://en.wikipedia.org/wiki/Tushar_Vashisht"}]},
+    {n:"Tushar Vashisht",r:"CEO",col:"University of Pennsylvania",source:"https://en.wikipedia.org/wiki/Tushar_Vashisht",checked:true}]},
   {id:14,n:"Ola Electric",d:"olaelectric.com",sec:"Mobility & EV",city:"Bengaluru",stage:"Public",desc:"Electric two-wheelers, battery tech, and software",tags:["iot","hardware","manufacturing","data"],sc:8,why:"Vertical EV engineering and embedded software",src:"https://en.wikipedia.org/wiki/Bhavish_Aggarwal",founders:[
-    {n:"Bhavish Aggarwal",r:"Founder & CEO",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Bhavish_Aggarwal"}]},
+    {n:"Bhavish Aggarwal",r:"Founder & CEO",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Bhavish_Aggarwal",checked:true}]},
   {id:15,n:"Gupshup",d:"gupshup.io",sec:"Conversational AI",city:"Mumbai",stage:"Late stage",desc:"Conversational AI and business messaging platform",tags:["ai","chatbots","messaging","api"],sc:7,why:"High-throughput messaging APIs and conversational AI",src:"https://www.gupshup.io/about-us",founders:[
     {n:"Beerud Sheth",r:"CEO",col:"IIT Bombay",source:"https://www.gupshup.io/about-us"}]},
   {id:16,n:"Innovaccer",d:"innovaccer.com",sec:"Health tech",city:"Noida",stage:"Late stage",desc:"Healthcare data activation and analytics platform",tags:["healthcare","data","analytics","cloud"],sc:7,why:"Healthcare data pipelines and enterprise AI",src:"https://innovaccer.com/about-us",founders:[
@@ -94,9 +94,9 @@ const S = [
   {id:18,n:"Unacademy",d:"unacademy.com",sec:"Edtech",city:"Bengaluru",stage:"Late stage",desc:"Online learning platform for competitive exams",tags:["edtech","video","data","mobile"],sc:7,why:"Large-scale live streaming and mobile learning",src:"https://en.wikipedia.org/wiki/Unacademy",founders:[
     {n:"Gaurav Munjal",r:"CEO",col:"NMIMS Mumbai",source:"https://en.wikipedia.org/wiki/Unacademy"}]},
   {id:19,n:"CRED",d:"cred.club",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"Credit card payments and financial products for members",tags:["fintech","mobile","react","node"],sc:8,why:"Design-led product craft and consumer fintech",src:"https://en.wikipedia.org/wiki/Kunal_Shah",founders:[
-    {n:"Kunal Shah",r:"Founder",col:"Wilson College, Mumbai",source:"https://en.wikipedia.org/wiki/Kunal_Shah"}]},
+    {n:"Kunal Shah",r:"Founder",col:"Wilson College, Mumbai",source:"https://en.wikipedia.org/wiki/Kunal_Shah",checked:true}]},
   {id:20,n:"Zomato",d:"zomato.com",sec:"Food & Quick Commerce",city:"Gurugram",stage:"Public",desc:"Food delivery, dining out, and quick commerce platform",tags:["logistics","ml","mobile","data"],sc:8,why:"Real-time dispatch systems and large consumer scale",src:"https://en.wikipedia.org/wiki/Deepinder_Goyal",founders:[
-    {n:"Deepinder Goyal",r:"Founder & CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Deepinder_Goyal"}]},
+    {n:"Deepinder Goyal",r:"Founder & CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Deepinder_Goyal",checked:true}]},
   {id:21,n:"Swiggy",d:"swiggy.com",sec:"Food & Quick Commerce",city:"Bengaluru",stage:"Public",desc:"On-demand food and Instamart quick delivery platform",tags:["logistics","ml","python","java"],sc:8,why:"Strong routing optimization and ML systems",src:"https://en.wikipedia.org/wiki/Swiggy",founders:[
     {n:"Sriharsha Majety",r:"Co-founder & CEO",col:"BITS Pilani",source:"https://en.wikipedia.org/wiki/Swiggy"}]},
   {id:22,n:"Ather Energy",d:"atherenergy.com",sec:"Mobility & EV",city:"Bengaluru",stage:"Growth stage",desc:"Smart electric scooters and charging network",tags:["iot","hardware","embedded","data"],sc:8,why:"Strong R&D culture started out of IIT Madras",src:"https://en.wikipedia.org/wiki/Ather_Energy",founders:[
@@ -120,7 +120,7 @@ const S = [
     {n:"Girish Redekar",r:"CEO",col:"IIT Madras",source:"https://www.sprinto.com/about-us/"},
     {n:"Raghuveer Kancherla",r:"COO",col:"IIT Madras",source:"https://www.sprinto.com/about-us/"}]},
   {id:30,n:"Zoho",d:"zoho.com",sec:"SaaS",city:"Chennai",stage:"Bootstrapped",desc:"Full-suite business productivity and cloud SaaS applications",tags:["saas","cloud","java","crm"],sc:9,why:"Bootstrapped global SaaS giant with strong R&D focus",src:"https://en.wikipedia.org/wiki/Sridhar_Vembu",founders:[
-    {n:"Sridhar Vembu",r:"Co-founder & Chief Scientist",col:"IIT Madras",source:"https://en.wikipedia.org/wiki/Sridhar_Vembu"}]}
+    {n:"Sridhar Vembu",r:"Co-founder & Chief Scientist",col:"IIT Madras",source:"https://en.wikipedia.org/wiki/Sridhar_Vembu",checked:true}]}
 ];
 
 /* Exact domain signals from email_check.py (run 2026-12-06 15:19:40, 30 domains).

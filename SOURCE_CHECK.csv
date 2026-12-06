@@ -1,29 +1,29 @@
 startup,founder,role_in_app,college_in_app,source_url,I_opened_it (Y/N),college_matches (Y/N),role_matches (Y/N),notes
-Razorpay,Harshil Mathur,CEO,IIT Roorkee,https://www.ycombinator.com/companies/razorpay,,,,
-Razorpay,Shashank Kumar,CTO,IIT Roorkee,https://www.ycombinator.com/companies/razorpay,,,,
-Meesho,Vidit Aatrey,CEO,IIT Delhi,https://en.wikipedia.org/wiki/Meesho,,,,
-Meesho,Sanjeev Barnwal,CTO,IIT Delhi,https://en.wikipedia.org/wiki/Meesho,,,,
-Groww,Lalit Keshre,CEO,IIT Bombay,https://acr.iitbombay.org/awards/mr-lalit-keshre/,,,,
-BrowserStack,Ritesh Arora,CEO,IIT Bombay,https://en.wikipedia.org/wiki/Ritesh_Arora,,,,
+Razorpay,Harshil Mathur,CEO,IIT Roorkee,https://www.ycombinator.com/companies/razorpay,Y,Y,Y,YC page: 'Harshil Mathur (CEO & Co-Founder)' and 'met Shashank during our time at IIT Roorkee'. Checked 2026-12-06.
+Razorpay,Shashank Kumar,Co-founder,IIT Roorkee,https://www.ycombinator.com/companies/razorpay,Y,Y,Y,YC page: 'Shashank Kumar (MD & Co-Founder)' and IIT Roorkee quote. Role changed from CTO to Co-founder to match the source. Checked 2026-12-06.
+Meesho,Vidit Aatrey,CEO,IIT Delhi,https://en.wikipedia.org/wiki/Meesho,Y,Y,Y,Wikipedia Meesho: 'established by IIT Delhi graduates Vidit Aatrey and Sanjeev Barnwal'; infobox lists 'Vidit Aatrey (CEO)'. Checked 2026-12-06.
+Meesho,Sanjeev Barnwal,CTO,IIT Delhi,https://en.wikipedia.org/wiki/Meesho,Y,Y,Y,Wikipedia Meesho: 'established by IIT Delhi graduates Vidit Aatrey and Sanjeev Barnwal'; infobox lists 'Sanjeev Barnwal (CTO)'. Checked 2026-12-06.
+Groww,Lalit Keshre,CEO,IIT Bombay,https://acr.iitbombay.org/awards/mr-lalit-keshre/,Y,Y,Y,"IIT Bombay alumni award page: 'B.Tech. + M.Tech. - (Dual Degree) Electrical Engineering, 2004' and 'Co-Founder and CEO of Groww'. Checked 2026-12-06."
+BrowserStack,Ritesh Arora,CEO,IIT Bombay,https://en.wikipedia.org/wiki/Ritesh_Arora,Y,Y,Y,"Wikipedia: Education 'Indian Institute of Technology Bombay (B.Tech, 2006)'; Title 'Co-Founder and CEO', BrowserStack. Checked 2026-12-06."
 BrowserStack,Nakul Aggarwal,CTO,IIT Bombay,https://www.browserstack.com/company,,,,
 Postman,Abhinav Asthana,CEO,BITS Pilani,https://en.wikipedia.org/wiki/Postman_(software),,,,
-Zepto,Aadit Palicha,CEO,Stanford University,https://en.wikipedia.org/wiki/Zepto_(company),,,,
-Zepto,Kaivalya Vohra,CTO,Stanford University,https://en.wikipedia.org/wiki/Zepto_(company),,,,
-Zerodha,Nithin Kamath,Founder & CEO,Bangalore Institute of Technology,https://en.wikipedia.org/wiki/Nithin_Kamath,,,,
+Zepto,Aadit Palicha,CEO,Stanford University,https://en.wikipedia.org/wiki/Zepto_(company),Y,Y,Y,Wikipedia Zepto: founded by 'Aadit Palicha and Kaivalya Vohra'; key people 'Aadit Palicha (CEO)'; both attended Stanford (dropped out). Checked 2026-12-06.
+Zepto,Kaivalya Vohra,Co-founder,Stanford University,https://en.wikipedia.org/wiki/Zepto_(company),Y,Y,Y,Wikipedia Zepto: co-founder; 'Palicha and Vohra ... dropped out of Stanford University'. Role changed from CTO to Co-founder because the page lists Nikhil Mittal as CTO. Checked 2026-12-06.
+Zerodha,Nithin Kamath,Founder & CEO,Bangalore Institute of Technology,https://en.wikipedia.org/wiki/Nithin_Kamath,Y,Y,Y,Wikipedia: Education 'Bangalore Institute of Technology'; 'the founder and chief executive officer (CEO) of Zerodha'. Checked 2026-12-06.
 ShareChat,Ankush Sachdeva,CEO,IIT Kanpur,https://en.wikipedia.org/wiki/ShareChat,,,,
 ShareChat,Bhanu Pratap Singh,CTO,IIT Kanpur,https://en.wikipedia.org/wiki/ShareChat,,,,
-Nykaa,Falguni Nayar,Founder & CEO,IIM Ahmedabad,https://en.wikipedia.org/wiki/Falguni_Nayar,,,,
+Nykaa,Falguni Nayar,Founder & CEO,IIM Ahmedabad,https://en.wikipedia.org/wiki/Falguni_Nayar,Y,Y,Y,Wikipedia: Education includes 'Indian Institute of Management Ahmedabad'; 'the founder and CEO of ... Nykaa'. Checked 2026-12-06.
 Druva,Jaspreet Singh,CEO,IIT Guwahati,https://en.wikipedia.org/wiki/Druva,,,,
 Freshworks,Girish Mathrubootham,Co-founder & Executive Chairman,SASTRA University,https://alumni.sastra.edu/newsroom/news/Congratulations-Girish-Mathrubootham.dz,,,,
-Udaan,Amod Malviya,Co-founder,IIT Kharagpur,https://amodm.com/,,,,
-HealthifyMe,Tushar Vashisht,CEO,University of Pennsylvania,https://en.wikipedia.org/wiki/Tushar_Vashisht,,,,
-Ola Electric,Bhavish Aggarwal,Founder & CEO,IIT Bombay,https://en.wikipedia.org/wiki/Bhavish_Aggarwal,,,,
+Udaan,Amod Malviya,Co-founder,IIT Kharagpur,https://amodm.com/,Y,Y,Y,amodm.com: 'I'm also the co-founder of udaan'. College confirmed on https://amodm.com/about/ ('B.Tech ... from IIT Kharagpur'). Checked 2026-12-06.
+HealthifyMe,Tushar Vashisht,CEO,University of Pennsylvania,https://en.wikipedia.org/wiki/Tushar_Vashisht,Y,Y,Y,Wikipedia: Education 'University of Pennsylvania'; 'the co-founder and CEO of ... HealthifyMe'. Checked 2026-12-06.
+Ola Electric,Bhavish Aggarwal,Founder & CEO,IIT Bombay,https://en.wikipedia.org/wiki/Bhavish_Aggarwal,Y,Y,Y,Wikipedia: Education 'IIT Bombay (B.Tech)'; 'Founder and CEO of Ola Electric'. Checked 2026-12-06.
 Gupshup,Beerud Sheth,CEO,IIT Bombay,https://www.gupshup.io/about-us,,,,
 Innovaccer,Abhinav Shashank,CEO,IIT Kharagpur,https://innovaccer.com/about,,,,
 Chargebee,Krish Subramanian,CEO,Bharathidasan University,https://www.chargebee.com/company/,,,,
 Unacademy,Gaurav Munjal,CEO,NMIMS Mumbai,https://en.wikipedia.org/wiki/Unacademy,,,,
-CRED,Kunal Shah,Founder,"Wilson College, Mumbai",https://en.wikipedia.org/wiki/Kunal_Shah,,,,
-Zomato,Deepinder Goyal,Founder & CEO,IIT Delhi,https://en.wikipedia.org/wiki/Deepinder_Goyal,,,,
+CRED,Kunal Shah,Founder,"Wilson College, Mumbai",https://en.wikipedia.org/wiki/Kunal_Shah,Y,Y,Y,"Wikipedia: Education 'Wilson College, Mumbai (BA)'; 'founding CRED' and 'co-founding Freecharge'. Checked 2026-12-06."
+Zomato,Deepinder Goyal,Founder & CEO,IIT Delhi,https://en.wikipedia.org/wiki/Deepinder_Goyal,Y,Y,Y,"Zomato page: Founders include Deepinder Goyal, key people 'Deepinder Goyal (CEO & MD)'. College confirmed separately on https://en.wikipedia.org/wiki/IIT_Delhi ('Deepinder Goyal, co-founder, Zomato'). Checked 2026-12-06."
 Swiggy,Sriharsha Majety,Co-founder & CEO,BITS Pilani,https://en.wikipedia.org/wiki/Swiggy,,,,
 Ather Energy,Tarun Mehta,CEO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,,,,
 Ather Energy,Swapnil Jain,CTO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,,,,
@@ -37,4 +37,4 @@ Urban Company,Abhiraj Singh Bhal,CEO,IIT Kanpur,https://en.wikipedia.org/wiki/Ur
 Urban Company,Varun Khaitan,COO,IIT Kanpur,https://en.wikipedia.org/wiki/Urban_Company,,,,
 Sprinto,Girish Redekar,CEO,IIT Madras,https://www.sprinto.com/about-us/,,,,
 Sprinto,Raghuveer Kancherla,COO,IIT Madras,https://www.sprinto.com/about-us/,,,,
-Zoho,Sridhar Vembu,Co-founder & Chief Scientist,IIT Madras,https://en.wikipedia.org/wiki/Sridhar_Vembu,,,,
+Zoho,Sridhar Vembu,Co-founder & Chief Scientist,IIT Madras,https://en.wikipedia.org/wiki/Sridhar_Vembu,Y,Y,Y,Wikipedia: Education 'IIT Madras (BTech)'; Title 'Co-founder and chief scientist of Zoho Corporation'. Checked 2026-12-06.

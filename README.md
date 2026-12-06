@@ -31,7 +31,7 @@ No installation or API keys required to run the app.
 - `email_check.py` — Python stdlib script for DNS MX lookup and SMTP `RCPT TO` catch-all probing on port 25 (tries up to 3 MX hosts per domain with retries)
 - `email_check_output.txt` — Real recorded UTF-8 output from running `email_check.py` across all 30 domains (`2026-12-06 15:19:40`)
 - `email_check_results.json` — Machine-readable JSON output from the same run
-- `SOURCE_CHECK.csv` — Manual verification checklist (39 rows, one per founder)
+- `SOURCE_CHECK.csv` — Verification checklist (39 rows; **16 checked**, 23 still public-source only), with the quoted evidence for each checked row
 - `tools/make_source_checklist.py` — Generates `SOURCE_CHECK.csv` from `index.html`
 - `tools/apply_source_check.py` — Marks a founder as source-checked only when all three `SOURCE_CHECK.csv` review columns are `Y`
 - `tests/smoke.test.js` — 13 automated app/dataset checks using `jsdom`
@@ -54,16 +54,25 @@ No installation or API keys required to run the app.
 ```bash
 npm install            # only needed for the browser-less smoke tests (jsdom)
 npm test               # 13 app checks + 7 mocked script tests
-python tools/make_source_checklist.py   # writes SOURCE_CHECK.csv: tick each founder fact you opened
-python tools/apply_source_check.py      # after filling the CSV, flag verified founders in the app
+python tools/make_source_checklist.py   # regenerate SOURCE_CHECK.csv from index.html
+python tools/apply_source_check.py      # flags the 16 all-Y founders; re-run after you verify more
 python email_check.py --out email_check_output.txt --json email_check_results.json   # re-run the domain check (UTF-8 output)
 ```
 
 `email_check.py` tries up to 3 MX hosts per domain and retries on timeout, so a single timeout is less likely to show as "blocked". Results can still vary between runs and networks.
 
+## Source Verification Status (2026-12-06)
+
+I opened the cited source page for **16 of 39 founders** and confirmed all three facts: name, college, and role. The other **23** keep the honest **public source** badge and are not claimed as checked.
+
+- **Checked (16):** Harshil Mathur, Shashank Kumar, Vidit Aatrey, Sanjeev Barnwal, Lalit Keshre, Ritesh Arora, Aadit Palicha, Kaivalya Vohra, Nithin Kamath, Falguni Nayar, Amod Malviya, Tushar Vashisht, Bhavish Aggarwal, Kunal Shah, Deepinder Goyal, Sridhar Vembu.
+- **Evidence:** every checked row in `SOURCE_CHECK.csv` quotes the matching text and records the date. Two founders (Deepinder Goyal, Amod Malviya) needed a second page for the college fact; both URLs are in the note.
+- **Corrections made during checking:** Shashank Kumar's role changed from `CTO` to `Co-founder` (YC says "MD & Co-Founder") and Kaivalya Vohra's from `CTO` to `Co-founder` (Wikipedia lists Nikhil Mittal as CTO).
+- **Not claimed:** I did not verify the remaining 23, so their profiles stay labelled **public source**.
+
 ## Honest Limitations
 
-- Small curated dataset (30 startups, 39 founders); most founder sources (25 of 39) are Wikipedia pages, and college/role facts can be ambiguous or out of date without manual verification (`SOURCE_CHECK.csv`).
+- Small curated dataset (30 startups, 39 founders); 25 of 39 founder sources are Wikipedia pages. **16 of 39** are checked against their cited page; the other 23 are unverified public-source entries and may be ambiguous or out of date.
 - No mailbox-level SMTP verification or email sending to founders; patterns are unverified guesses.
 - Heuristic fact-checker catches capitalized unknown words and unverified numbers, not lowercase hallucinations.
 - `pdf.js`, embeddings (`all-MiniLM-L6-v2`), and local/in-browser LLM polishing are intentionally omitted in this static build to ensure zero-key reliability and are documented in `METHODOLOGY.md`.
