@@ -2,5 +2,6 @@
 __pycache__/
 *.pyc
 .env
+test_email_attempts.json
 node_modules/
 Tally_Answers.md

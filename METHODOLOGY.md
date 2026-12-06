@@ -6,20 +6,20 @@ This tool is built around two constraints: **end-to-end reliability with zero pa
 
 The workflow mirrors five clear steps:
 1. **Background ingestion:** The user pastes CV text, uploads a `.txt` resume, or loads a sample CV. Rule-based extractors pull name, email, college, city, skills, and interests into an editable "What was read" panel so the user controls every fact entering the matcher.
-2. **Founder ranking:** All 39 founders across 30 Indian startups are scored deterministically against the user's profile and ranked with explicit "why relevant" chips.
+2. **Founder ranking:** Linked founders across 50 Indian startups are scored deterministically against the user's profile and ranked with explicit "why relevant" chips.
 3. **Profile inspection:** Displays the startup summary, founder background, exact public source links, shared points, unverified email pattern guesses, and real domain-level MX/catch-all signals.
-4. **Fact-constrained drafting:** Generates concise (<100 words) outreach drafts from verified shared facts only, validates drafts with a heuristic proper-noun/number checker, and locks test sending via `mailto:` to the user's own email address.
-5. **Outreach tracking:** Tracks statuses (`drafted`, `sent (test)`, `replied`, `call booked`, `closed`), +5 day follow-up dates, notes, and CSV export.
+4. **Fact-constrained drafting:** Generates concise drafts from stored shared facts, validates drafts with a heuristic proper-noun/number checker, and routes test sending through the backend safety lock.
+5. **Outreach tracking:** Tracks statuses (`Draft`, `Test Sent`, `Sent`, `Failed`, `Follow-up`), timestamps, notes, and CSV export.
 
 ---
 
 ## Data sourcing
 
-I curated **30 Indian startups and 39 founders** from public, Terms-of-Service-safe pages (mostly Wikipedia — 25 of 39 founder entries — plus the public Y Combinator company directory and official company/founder pages):
+I curated **50 Indian startups with linked founder records** from public, Terms-of-Service-safe pages and official company/founder pages:
 - **Public encyclopedic & accelerator directories:** Wikipedia company/founder pages and the public Y Combinator company directory (`ycombinator.com/companies/...`).
 - **Company & founder pages:** Official company About/Team pages (`acr.iitbombay.org` alumni profile, `innovaccer.com/about`, `chargebee.com/company/`, `smallcase.com/about/`, `sprinto.com/about-us/`), founder personal sites (`amodm.com`), and alumni pages (SASTRA alumni network).
 
-No LinkedIn scraping, Crunchbase, or gated databases were used. Every startup and founder entry stores an explicit public `source` URL. I opened the cited page for **16 of 39 founders** and confirmed name, college, and role; the evidence (quoted text + date) is in `SOURCE_CHECK.csv`, and `tools/apply_source_check.py` only turns on the "source-checked" badge when all three review columns are `Y`. The remaining **23 founders stay labelled "public source"** and are not claimed as verified. Public roles and college affiliations can occasionally be ambiguous or out of date; two roles were corrected during checking (Shashank Kumar and Kaivalya Vohra are co-founders, not CTOs).
+No LinkedIn scraping, Crunchbase, or gated databases were used. Every startup and founder entry stores an explicit public `source` URL. Source-checked records are labelled separately from public-source records; public roles and affiliations can be out of date and must be reviewed before production use.
 
 ### "Startups I'd want to work at" rubric (scored 0–10)
 Each startup was evaluated on five criteria (0–2 points each):
@@ -81,7 +81,7 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 - **Persistence:** Browser `localStorage` (`rch_v2` key) — no backend database, ensuring user CV text (PII) never leaves the user's device.
 - **Verification Script:** Python 3 standard library (`subprocess`, `smtplib`, `socket`, `datetime`) in `email_check.py`.
 - **Hosting:** None required — the app runs from a single local `index.html`; it is equally deployable to GitHub Pages or any static host at zero server cost.
-- **Safety Architecture:** Test sending uses a `mailto:` URI hard-bound to `st.p.email` (the user's own address), making accidental outreach to founders impossible in the demo.
+- **Safety Architecture:** Test sending uses `server.py`; the backend allows only `REACHOUT_TEST_RECIPIENT` and never accepts a founder address.
 
 ---
 
@@ -96,11 +96,15 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 ## Limitations and trade-offs
 
-1. **Small dataset & partial verification (30 startups, 39 founders):** Curated from public pages (25 of 39 founder links are Wikipedia, with YC and company pages for the rest). **16 of 39** founders are checked against their cited page; the other 23 are public-source only and may be out of date. Scaling to 200+ startups requires automated ingestion plus the same manual verification workflow (`SOURCE_CHECK.csv` + `tools/apply_source_check.py`).
+1. **Curated dataset & partial verification (50 startups, 50 linked founder records):** Records use public source links and official company domains. Founder fields remain public-source or source-checked as labelled; absence of a checked badge is not a claim of verification. Scaling requires the same manual verification workflow (`SOURCE_CHECK.csv` + `tools/apply_source_check.py`).
 2. **No PDF parsing or semantic embeddings in the live app:** Intentionally omitted `pdf.js` and `all-MiniLM-L6-v2` (via `transformers.js`) to keep the app zero-dependency, fast, and free of CDN/WebGPU failures. Users paste CV text, upload `.txt`, or test with a sample CV.
-3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified.
+3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified. The app stores founder email as `Not Available` unless legitimately sourced.
 4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.
-5. **Manual outreach tracking:** `mailto:` opens the local email client rather than sending via SMTP/API, so reply tracking is updated manually in the Tracker.
+5. **Test-only outreach tracking:** `server.py` sends only to `REACHOUT_TEST_RECIPIENT`; successful provider confirmation is recorded as `Test Sent`, failures as `Failed`, and drafts as `Draft`. Real founder sending is intentionally not implemented.
+
+## Test-email deployment and cost
+
+The local backend is Python standard library only. Set SMTP host, port, username, app password/token, sender, and the user's own test recipient as environment variables. Estimated discovery/verification cost for 1,000 founders is $0 for DNS MX checks plus approximately $1–3 of low-cost self-hosted compute for throttled domain-level checks; this is an estimate and not mailbox proof. Paid enrichment APIs are optional and not required.
 
 ---
 

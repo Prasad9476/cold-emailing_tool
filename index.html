@@ -42,14 +42,14 @@ a{color:var(--ac)}
 <main>
   <header>
     <h1>Reachout</h1>
-    <span class="mut">30 Indian startups · 39 founders (public sources) · Browser-only</span>
+    <span class="mut"><span id="countline">50 Indian startups</span> · source-backed sample · test mode</span>
   </header>
-  <div class="mut">Assignment demo: zero backend, zero API keys, user data stays in localStorage. Founder email patterns are unverified guesses and are never contacted by this tool.</div>
+  <div class="mut">Test mode: founder emails are never contacted. Source links and confidence labels are shown for every record; only your configured test recipient can receive a test message.</div>
   <nav id="nav"></nav>
   <div id="v"></div>
 </main>
 <script>
-/* Curated dataset: 30 Indian startups, 39 founders.
+/* Curated dataset: 50 Indian startups with linked public-source founder records.
    Founder roles, colleges, and source URLs are drawn from public pages (Wikipedia, YC directory, company/founder pages). */
 const S = [
   {id:1,n:"Razorpay",d:"razorpay.com",sec:"Fintech",city:"Bengaluru",stage:"Late stage",desc:"Payments and banking APIs for businesses",tags:["payments","api","python","java","fintech"],sc:9,why:"Strong product and engineering culture, YC S15",src:"https://www.ycombinator.com/companies/razorpay",founders:[
@@ -120,7 +120,27 @@ const S = [
     {n:"Girish Redekar",r:"CEO",col:"IIT Madras",source:"https://www.sprinto.com/about-us/"},
     {n:"Raghuveer Kancherla",r:"COO",col:"IIT Madras",source:"https://www.sprinto.com/about-us/"}]},
   {id:30,n:"Zoho",d:"zoho.com",sec:"SaaS",city:"Chennai",stage:"Bootstrapped",desc:"Full-suite business productivity and cloud SaaS applications",tags:["saas","cloud","java","crm"],sc:9,why:"Bootstrapped global SaaS giant with strong R&D focus",src:"https://en.wikipedia.org/wiki/Sridhar_Vembu",founders:[
-    {n:"Sridhar Vembu",r:"Co-founder & Chief Scientist",col:"IIT Madras",source:"https://en.wikipedia.org/wiki/Sridhar_Vembu",checked:true}]}
+    {n:"Sridhar Vembu",r:"Co-founder & Chief Scientist",col:"IIT Madras",source:"https://en.wikipedia.org/wiki/Sridhar_Vembu",checked:true}]},
+  {id:31,n:"OYO",d:"oyorooms.com",sec:"Travel tech",city:"Gurugram",stage:"Late stage",desc:"Technology platform for hotels and homes",tags:["travel","marketplace","mobile","data"],sc:7,why:"Large marketplace and operations platform",src:"https://www.oyorooms.com/about/",founders:[{n:"Ritesh Agarwal",r:"Founder & CEO",col:"Indian School of Business",source:"https://en.wikipedia.org/wiki/Ritesh_Agarwal"}]},
+  {id:32,n:"Lenskart",d:"lenskart.com",sec:"E-commerce",city:"Gurugram",stage:"Late stage",desc:"Omnichannel eyewear retailer and manufacturer",tags:["ecommerce","retail","manufacturing","mobile"],sc:8,why:"Consumer commerce with supply-chain and retail technology",src:"https://www.lenskart.com/about-us",founders:[{n:"Peyush Bansal",r:"Founder & CEO",col:"McGill University",source:"https://en.wikipedia.org/wiki/Peyush_Bansal"}]},
+  {id:33,n:"Policybazaar",d:"policybazaar.com",sec:"Insurtech",city:"Gurugram",stage:"Public",desc:"Digital insurance comparison and distribution platform",tags:["fintech","insurance","saas","data"],sc:8,why:"Regulated fintech marketplace at public-company scale",src:"https://www.policybazaar.com/about-us/",founders:[{n:"Yashish Dahiya",r:"Co-founder & CEO",col:"IIM Ahmedabad",source:"https://en.wikipedia.org/wiki/Yashish_Dahiya"}]},
+  {id:34,n:"Dream11",d:"dream11.com",sec:"Gaming",city:"Mumbai",stage:"Late stage",desc:"Fantasy sports platform",tags:["gaming","mobile","data","payments"],sc:7,why:"High-scale consumer product and real-time data systems",src:"https://www.dreamsports.group/about-us/",founders:[{n:"Harsh Jain",r:"Co-founder & CEO",col:"University of Pennsylvania",source:"https://en.wikipedia.org/wiki/Harsh_Jain_(entrepreneur)"}]},
+  {id:35,n:"InMobi",d:"inmobi.com",sec:"Adtech",city:"Bengaluru",stage:"Late stage",desc:"Mobile advertising and marketing technology platform",tags:["adtech","ml","data","mobile"],sc:8,why:"Global advertising infrastructure and machine learning",src:"https://www.inmobi.com/company/",founders:[{n:"Naveen Tewari",r:"Founder & CEO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/Naveen_Tewari"}]},
+  {id:36,n:"Mindtickle",d:"mindtickle.com",sec:"SaaS",city:"Pune",stage:"Late stage",desc:"Sales readiness and enablement SaaS platform",tags:["saas","ai","data","cloud"],sc:8,why:"Global B2B SaaS product with applied data systems",src:"https://www.mindtickle.com/about-us/",founders:[{n:"Krishna Depura",r:"Co-founder & CEO",col:"IIT Bombay",source:"https://www.mindtickle.com/about-us/"}]},
+  {id:37,n:"Moglix",d:"moglix.com",sec:"B2B commerce",city:"Singapore",stage:"Late stage",desc:"B2B commerce and supply-chain platform for industrial products",tags:["ecommerce","logistics","supply chain","data"],sc:7,why:"Complex B2B commerce and fulfillment workflows",src:"https://www.moglix.com/about-us",founders:[{n:"Rahul Garg",r:"Founder & CEO",col:"IIT Delhi",source:"https://www.moglix.com/about-us"}]},
+  {id:38,n:"Pepperfry",d:"pepperfry.com",sec:"E-commerce",city:"Mumbai",stage:"Growth stage",desc:"Online furniture and home marketplace",tags:["ecommerce","retail","marketplace","mobile"],sc:7,why:"Marketplace and omnichannel consumer commerce",src:"https://www.pepperfry.com/about-us",founders:[{n:"Ambareesh Murty",r:"Co-founder",col:"IIM Calcutta",source:"https://en.wikipedia.org/wiki/Ambareesh_Murty"}]},
+  {id:39,n:"IndiaMART",d:"indiamart.com",sec:"B2B commerce",city:"Noida",stage:"Public",desc:"B2B online marketplace connecting buyers and suppliers",tags:["marketplace","ecommerce","saas","data"],sc:8,why:"Public B2B marketplace with broad Indian business coverage",src:"https://www.indiamart.com/about-us.html",founders:[{n:"Dinesh Agarwal",r:"Founder & CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Dinesh_Agarwal"}]},
+  {id:40,n:"Ola",d:"olacabs.com",sec:"Mobility",city:"Bengaluru",stage:"Late stage",desc:"Mobility and transportation platform",tags:["mobility","logistics","mobile","data"],sc:7,why:"Large-scale dispatch, payments, and mobility systems",src:"https://www.olacabs.com/about",founders:[{n:"Bhavish Aggarwal",r:"Co-founder",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Bhavish_Aggarwal"}]},
+  {id:41,n:"Vedantu",d:"vedantu.com",sec:"Edtech",city:"Bengaluru",stage:"Late stage",desc:"Live online tutoring and learning platform",tags:["edtech","video","mobile","data"],sc:7,why:"Interactive learning and video delivery at scale",src:"https://www.vedantu.com/about-us",founders:[{n:"Vamsi Krishna",r:"Co-founder & CEO",col:"IIT Bombay",source:"https://en.wikipedia.org/wiki/Vamsi_Krishna_(entrepreneur)"}]},
+  {id:42,n:"Licious",d:"licious.in",sec:"Food tech",city:"Bengaluru",stage:"Late stage",desc:"Fresh meat and seafood commerce and delivery platform",tags:["ecommerce","logistics","food","mobile"],sc:7,why:"Cold-chain, fulfillment, and consumer commerce technology",src:"https://www.licious.in/about-us",founders:[{n:"Vivek Gupta",r:"Co-founder",col:"IIM Ahmedabad",source:"https://en.wikipedia.org/wiki/Licious"}]},
+  {id:43,n:"Acko",d:"acko.com",sec:"Insurtech",city:"Bengaluru",stage:"Late stage",desc:"Digital general insurance platform",tags:["insurance","fintech","mobile","data"],sc:7,why:"Digital insurance product and underwriting technology",src:"https://www.acko.com/about-us/",founders:[{n:"Varun Dua",r:"Founder",col:"MICA Ahmedabad",source:"https://en.wikipedia.org/wiki/Varun_Dua"}]},
+  {id:44,n:"BharatPe",d:"bharatpe.com",sec:"Fintech",city:"New Delhi",stage:"Late stage",desc:"Merchant payments and financial services platform",tags:["fintech","payments","mobile","data"],sc:7,why:"Merchant payments and financial infrastructure",src:"https://www.bharatpe.com/about-us",founders:[{n:"Shashvat Nakrani",r:"Co-founder",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Shashvat_Nakrani"}]},
+  {id:45,n:"boAt",d:"boat-lifestyle.com",sec:"Consumer electronics",city:"Mumbai",stage:"Late stage",desc:"Consumer audio and wearable electronics brand",tags:["hardware","mobile","retail","manufacturing"],sc:7,why:"Consumer hardware, supply chain, and product operations",src:"https://www.boat-lifestyle.com/pages/about-us",founders:[{n:"Aman Gupta",r:"Co-founder & CMO",col:"IIM Ahmedabad",source:"https://en.wikipedia.org/wiki/Aman_Gupta_(businessman)"}]},
+  {id:46,n:"Mamaearth",d:"mamaearth.in",sec:"Consumer goods",city:"Gurugram",stage:"Public",desc:"Personal care and beauty consumer brand",tags:["ecommerce","retail","consumer","data"],sc:7,why:"Digital-first consumer brand and omnichannel commerce",src:"https://mamaearth.in/about-us",founders:[{n:"Varun Alagh",r:"Co-founder & CEO",col:"IIT Delhi",source:"https://en.wikipedia.org/wiki/Varun_Alagh"}]},
+  {id:47,n:"Physics Wallah",d:"pw.live",sec:"Edtech",city:"Noida",stage:"Late stage",desc:"Affordable online and offline education platform",tags:["edtech","video","mobile","data"],sc:7,why:"Large-scale education delivery and content platform",src:"https://www.pw.live/about-us",founders:[{n:"Alakh Pandey",r:"Founder & CEO",col:"University of Allahabad",source:"https://en.wikipedia.org/wiki/Alakh_Pandey"}]},
+  {id:48,n:"MPL",d:"mpl.live",sec:"Gaming",city:"Bengaluru",stage:"Late stage",desc:"Mobile esports and gaming platform",tags:["gaming","mobile","data","payments"],sc:7,why:"Real-time multiplayer consumer product systems",src:"https://www.mpl.live/about-us",founders:[{n:"Sai Srinivas",r:"Co-founder & CEO",col:"IIT Kharagpur",source:"https://en.wikipedia.org/wiki/Mobile_Premier_League"}]},
+  {id:49,n:"NoBroker",d:"nobroker.in",sec:"Proptech",city:"Bengaluru",stage:"Late stage",desc:"Property search and transaction platform",tags:["marketplace","proptech","mobile","data"],sc:7,why:"Marketplace workflows and property technology",src:"https://www.nobroker.in/about-us",founders:[{n:"Amit Agarwal",r:"Co-founder & CEO",col:"IIT Kanpur",source:"https://en.wikipedia.org/wiki/NoBroker"}]},
+  {id:50,n:"Matrimony.com",d:"matrimony.com",sec:"Consumer internet",city:"Chennai",stage:"Public",desc:"Online matchmaking and relationship services",tags:["marketplace","mobile","data","consumer"],sc:7,why:"Long-running consumer internet product at public scale",src:"https://www.matrimony.com/about-us",founders:[{n:"Murugavel Janakiraman",r:"Founder & CEO",col:"Anna University",source:"https://en.wikipedia.org/wiki/Matrimony.com"}]}
 ];
 
 /* Exact domain signals from email_check.py (run 2026-12-06 15:19:40, 30 domains).
@@ -157,6 +177,7 @@ const SIG = {
   "sprinto.com":{mx:1,ca:1,n:"MX found; fake RCPT accepted (250 catch-all)"},
   "zoho.com":{mx:1,ca:0,n:"MX found; fake RCPT rejected (550)"}
 };
+S.forEach(s => { if (!SIG[s.d]) SIG[s.d] = {mx:null, ca:null, n:"No domain check recorded; mailbox status unknown"}; });
 
 const ALIAS = {
   "iitb":"iit bombay","iit bombay":"iit bombay","indian institute of technology bombay":"iit bombay",
@@ -203,7 +224,13 @@ S.forEach(s => {
   s._tags = new Set(s.tags);
   s._hay = (s.desc + " " + s.sec + " " + s.tags.join(" ")).toLowerCase();
   s._city = norm(s.city);
-  s.founders.forEach(f => { f._col = normCol(f.col); });
+  s.founders.forEach(f => {
+    f._col = normCol(f.col);
+    f.background = f.background || "Publicly documented founder information; review the linked source for details.";
+    f.emailStatus = f.emailStatus || "Not Available";
+    f.emailSource = f.emailSource || "No legitimate public founder email located";
+    f.confidence = f.checked ? "Verified against cited source" : "Public source; not independently checked";
+  });
 });
 const normSkill = s => { const t = String(s || "").trim().toLowerCase(); return SKILL_ALIAS[t] || t; };
 const L = s => [...new Set(String(s || "").split(",").map(normSkill).filter(Boolean))];
@@ -251,14 +278,14 @@ try {
 } catch (e) {}
 const save = () => { try { localStorage.setItem("rch_v2", JSON.stringify(st)); } catch (e) {} };
 
-const tabs = ["Background", "People", "Profile", "Email", "Tracker"];
+const tabs = ["Background", "Startups", "People", "Profile", "Email", "Tracker"];
 let tab = 0;
 
 function nav() {
   $("#nav").innerHTML = tabs.map((t, i) => `<button class="${i === tab ? "on" : ""}" data-tab="${i}" ${i === tab ? 'aria-current="page"' : ""}>${i + 1}. ${t}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b => b.onclick = () => go(+b.dataset.tab));
 }
-function go(i) { tab = i; nav(); [bg, ppl, prof, mail, trk][i](); }
+function go(i) { tab = i; nav(); [bg, startups, ppl, prof, mail, trk][i](); }
 
 function extract(t) {
   const p = st.p, raw = String(t || ""), T = norm(raw);
@@ -437,8 +464,25 @@ function bg() {
     st.p.cv = $("#cv").value;
     st.browseAll = false;
     save();
-    go(1);
+    go(2);
   };
+}
+
+function startups() {
+  const q = String(st.startupQuery || "").toLowerCase().trim();
+  const sec = st.startupIndustry || "";
+  const order = st.startupSort || "name";
+  const industries = [...new Set(S.map(s => s.sec))].sort();
+  let rows = S.filter(s => (!q || [s.n,s.sec,s.city,s.stage,s.desc,s.d].join(" ").toLowerCase().includes(q)) && (!sec || s.sec === sec));
+  rows.sort((a,b) => order === "stage" ? a.stage.localeCompare(b.stage) || a.n.localeCompare(b.n) : order === "score" ? b.sc-a.sc || a.n.localeCompare(b.n) : a.n.localeCompare(b.n));
+  $("#v").innerHTML = `<div class="card"><b>Startup discovery</b> <span class="mut">${rows.length} of ${S.length} source-backed startups</span>
+    <label>Search startups</label><input id="sq" value="${esc(st.startupQuery || "")}" placeholder="name, industry, city, stage, or keyword">
+    <div class="row"><div><label>Industry</label><select id="si"><option value="">All industries</option>${industries.map(x => `<option ${x === sec ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div>
+    <div><label>Sort</label><select id="ss"><option value="name" ${order === "name" ? "selected" : ""}>Name</option><option value="score" ${order === "score" ? "selected" : ""}>Rubric score</option><option value="stage" ${order === "stage" ? "selected" : ""}>Stage</option></select></div></div>
+  </div>${rows.map(s => `<div class="card"><div class="card-head"><b>${esc(s.n)}</b><span class="sc">rubric ${s.sc}/10</span></div><div class="mut">${esc(s.sec)} · ${esc(s.city)} · ${esc(s.stage)}</div><p>${esc(s.desc)}</p><div>${s.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div><p class="mut"><b>Website:</b> <a href="${esc(safeUrl("https://" + s.d))}" target="_blank" rel="noopener">${esc(s.d)}</a> · <b>Source:</b> <a href="${esc(safeUrl(s.src))}" target="_blank" rel="noopener">public source</a></p><p class="mut">${s.founders.length} linked founder${s.founders.length === 1 ? "" : "s"}; recommendations use this record.</p></div>`).join("") || `<div class="card mut">No startups matched.</div>`}`;
+  $("#sq").oninput = e => { st.startupQuery = e.target.value; startups(); };
+  $("#si").onchange = e => { st.startupIndustry = e.target.value; startups(); };
+  $("#ss").onchange = e => { st.startupSort = e.target.value; startups(); };
 }
 
 function ppl() {
@@ -447,11 +491,11 @@ function ppl() {
     $("#v").innerHTML = `
     <div class="card">
       <b>Add your background first to rank founders</b>
-      <p class="mut">Personalized ranking scores 39 founders across 30 startups using your college, city, skills, and interests. Nothing is filled in yet.</p>
+      <p class="mut">Personalized ranking scores linked founders across 50 Indian startups using your college, city, skills, and interests. Nothing is filled in yet.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="btn p" id="goBg">Go to Background</button>
         <button class="btn" id="sampleRank">Load sample CV & rank</button>
-        <button class="btn" id="browseRaw">Browse all 39 founders by rubric</button>
+        <button class="btn" id="browseRaw">Browse all founders by rubric</button>
       </div>
     </div>`;
     $("#goBg").onclick = () => go(0);
@@ -515,7 +559,7 @@ function prof() {
   const o = cur();
   if (!o) {
     $("#v").innerHTML = `<div class="card"><b>No founder selected yet.</b><p class="mut">Pick a founder from Step 2 (People) to inspect their verified background, shared points, and domain signal.</p><button class="btn p" id="backPpl">Go to People</button></div>`;
-    $("#backPpl").onclick = () => go(1);
+    $("#backPpl").onclick = () => go(2);
     return;
   }
   const {s, f} = o;
@@ -529,7 +573,7 @@ function prof() {
   <div class="card">
     <b>${esc(f.n)}</b> · ${esc(f.r)} at ${esc(s.n)}
     <div class="mut">${esc(f.col)} · ${esc(s.city)} · ${esc(s.stage)} ${f.checked ? '<span class="badge ok">source-checked</span>' : '<span class="badge">public source</span>'}</div>
-    <p>${esc(s.desc)}</p>
+    <p>${esc(f.background)}</p><p class="mut"><b>Field confidence:</b> ${esc(f.confidence)}. <b>Email status:</b> ${esc(f.emailStatus)}. <b>Email source:</b> ${esc(f.emailSource)}.</p><p>${esc(s.desc)}</p>
     <div>${s.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
     <p class="mut"><b>Why on my list (rubric ${s.sc}/10):</b> ${esc(s.why)}</p>
     <p class="mut"><b>Startup source:</b> <a href="${esc(safeUrl(s.src))}" target="_blank" rel="noopener">${esc(s.src)}</a><br>
@@ -537,8 +581,8 @@ function prof() {
     <hr style="border:none;border-top:1px solid var(--bd);margin:14px 0">
     <b>Shared with you</b>
     <div style="margin-top:8px">${o.why.map(w => `<span class="chip ${w.c !== "fallback" ? "hit" : ""}">${esc(w.t)}</span>`).join("")}</div>
-    <p style="margin-top:14px"><b>Email patterns (unverified guesses)</b> <span class="badge">unverified</span><br>
-    ${guesses.map(g => `<span class="chip">${esc(g)}</span>`).join(" ")}
+    <p style="margin-top:14px"><b>Founder email</b> <span class="badge">Not Available</span><br>
+    <span class="mut">No legitimate public founder email is stored. Guessed addresses are not generated or verified.</span>
     <div class="mut" style="margin-top:6px">
       <b>Domain signal (email_check.py, 2026-12-06):</b> ${esc(sig.n)}.
       ${sig.ca === 1 ? '<span class="wr">Catch-all domain: SMTP RCPT cannot confirm individual mailboxes.</span>' : sig.ca === 0 ? '<span>Not catch-all is a domain signal only, not mailbox proof.</span>' : '<span class="wr">No MX / inconclusive in latest run; mailbox status unknown.</span>'}
@@ -549,8 +593,8 @@ function prof() {
     </div>
   </div>`;
 
-  $("#backList").onclick = () => go(1);
-  $("#toMail").onclick = () => go(3);
+  $("#backList").onclick = () => go(2);
+  $("#toMail").onclick = () => go(4);
 }
 
 function buildDraft(o, angle) {
@@ -593,7 +637,7 @@ function mail() {
   const o = cur();
   if (!o) {
     $("#v").innerHTML = `<div class="card"><b>No founder selected yet.</b><p class="mut">Choose a founder in Step 2 first before drafting an email.</p><button class="btn p" id="goPpl">Go to People</button></div>`;
-    $("#goPpl").onclick = () => go(1);
+    $("#goPpl").onclick = () => go(2);
     return;
   }
   if (!st.draft) st.draft = buildDraft(o, st.angle);
@@ -616,7 +660,8 @@ function mail() {
     <label for="bd">Body</label>
     <textarea id="bd" rows="9">${esc(st.draft.body)}</textarea>
     <div class="mut" style="margin-top:8px"><b>Allowed facts used:</b> ${o.why.map(w => esc(w.t)).join(" · ")}</div>
-    <p class="mut wr">Safety lock: "Test send to myself" opens your mail app addressed to YOUR email (${esc(st.p.email || "not set yet")}) only. Founder addresses remain unverified (${sig ? esc(sig.n) : "not checked"}) and are never contacted.</p>
+    <p class="mut wr">TEST MODE: the backend rejects every recipient except your configured test recipient. Founder addresses are never contacted. Your current input is ${esc(st.p.email || "not set yet")}.</p>
+    <div class="card" style="margin:10px 0;background:var(--bg)"><b>SMTP test configuration</b><div id="smtpStatus" class="mut">Checking backend configuration…</div><div class="mut" style="margin-top:6px">Credentials stay in backend environment variables. Configure <code>REACHOUT_SMTP_HOST</code>, <code>REACHOUT_SMTP_PORT</code>, <code>REACHOUT_SMTP_USER</code>, <code>REACHOUT_SMTP_PASSWORD</code>, <code>REACHOUT_SMTP_FROM</code>, and <code>REACHOUT_TEST_RECIPIENT</code>; never put them in this HTML file.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn" id="regen">Regenerate</button>
       <button class="btn" id="reval">Re-check</button>
@@ -626,12 +671,13 @@ function mail() {
   </div>`;
 
   $("#ang").onchange = e => { st.angle = e.target.value; st.draft = buildDraft(o, st.angle); save(); mail(); };
+  fetch((window.REACHOUT_API || "http://localhost:8000") + "/api/email-config").then(r => r.json()).then(c => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = c.configured ? `<span class="badge ok">Configured</span> Test recipient: ${esc(c.recipient)}` : `<span class="badge">Not configured</span> Start server.py with SMTP environment variables to enable sending.`; }).catch(() => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = `<span class="badge">Backend unavailable</span> No email was sent.`; });
   $("#regen").onclick = () => { st.draft = buildDraft(o, st.angle); save(); mail(); };
   $("#reval").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); mail(); };
   $("#saveDraft").onclick = () => {
     st.draft = {sub:$("#sb").value, body:$("#bd").value};
-    logEntry(o, "drafted");
-    go(4);
+    logEntry(o, "Draft");
+    go(5);
   };
   $("#sendTest").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); sendTest(o); };
 }
@@ -642,7 +688,7 @@ function logEntry(o, status) {
     founder: o.f.n,
     company: o.s.n,
     status,
-    sent: status === "drafted" ? "" : new Date().toISOString().slice(0, 10),
+    sent: status === "Draft" ? "" : new Date().toISOString().slice(0, 10),
     followup: new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10),
     note: ""
   };
@@ -650,7 +696,7 @@ function logEntry(o, status) {
   save();
 }
 
-function sendTest(o) {
+async function sendTest(o) {
   const email = String(st.p.email || "").replace(/[\r\n]/g, "").trim();
   if (!isValidEmail(email)) {
     alert("Enter a valid personal email address in Step 1 first so the test email goes only to you.");
@@ -659,14 +705,23 @@ function sendTest(o) {
   }
   const sub = String(st.draft.sub || "").replace(/[\r\n]+/g, " ").trim();
   const body = String(st.draft.body || "");
-  logEntry(o, "sent (test)");
-  const href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
-  window.location.href = href;
-  go(4);
+  const button = $("#sendTest");
+  if (button) { button.disabled = true; button.textContent = "Sending test…"; }
+  try {
+    const r = await fetch((window.REACHOUT_API || "http://localhost:8000") + "/api/test-email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
+    const result = await r.json();
+    if (!r.ok || !result.ok) throw new Error(result.error || "SMTP send failed");
+    logEntry(o, "Test Sent");
+    alert("Test email sent successfully to your configured test recipient.");
+  } catch (e) {
+    logEntry(o, "Failed");
+    alert("Test email was not sent: " + e.message);
+  }
+  go(5);
 }
 
 function trk() {
-  const statuses = ["drafted", "sent (test)", "replied", "call booked", "closed"];
+  const statuses = ["Draft", "Test Sent", "Sent", "Failed", "Follow-up"];
   const counts = Object.fromEntries(statuses.map(s => [s, st.log.filter(l => l.status === s).length]));
 
   $("#v").innerHTML = `

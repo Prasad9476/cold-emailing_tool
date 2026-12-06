@@ -1,14 +1,18 @@
 # Reachout — Cold-Emailing Tool (Proofr Assignment)
 
-A lightweight, browser-only cold-outreach tool for Indian startup founders. Zero paid API keys, zero backend, and all user data stays in browser `localStorage`.
+A lightweight cold-outreach tool for Indian startup founders. Discovery remains static and uses `localStorage`; safe test sending is handled by the optional Python stdlib backend in `server.py`.
+
+**Live app:** [cold-emailingtool.vercel.app](https://cold-emailingtool.vercel.app)<br>
+**Repository:** [github.com/Prasad9476/cold-emailing_tool](https://github.com/Prasad9476/cold-emailing_tool)<br>
+**Project methodology:** [Google-Docs-ready methodology source](./METHODOLOGY_GOOGLE_DOC.md)
 
 ## What It Does
 
 1. **Background** — Paste CV text, upload a `.txt` resume, or click **Load sample CV**. Rule-based extraction pulls name, email, college (with alias normalization like `IITB` -> `IIT Bombay`), city, skills, and interests into an editable panel.
-2. **People** — Ranks **30 Indian startups and 39 founders** (drawn from public pages: mostly Wikipedia, plus the Y Combinator directory and official company pages) using deterministic overlap weights (college, city, skills, interests) plus a startup rubric score, with search/filtering and clear "why relevant" chips.
+2. **Startups / People** — Searches, filters and sorts **50 Indian startups with linked founder records** using public source links, official domains, industry, location and stage. Ranking uses deterministic overlap weights plus a startup rubric score.
 3. **Profile** — Displays founder background, startup description, public source links, shared points, unverified email pattern guesses, and real MX / catch-all domain signals from `email_check.py`.
-4. **Email** — Generates a short (<100 words) draft strictly from verified/shared facts across selectable angles (Auto, Shared college/city, Product & skills), runs a heuristic fact-checker for unknown proper nouns/numbers, saves `"drafted"` entries, and locks **Test send to myself** via `mailto:` to **your own email only**.
-5. **Tracker** — Tracks outreach stages (`drafted`, `sent (test)`, `replied`, `call booked`, `closed`) with a funnel counter, +5 day follow-up dates, editable notes, and formula-safe CSV export.
+4. **Email** — Generates a short draft from stored facts, labels founder email as **Not Available** unless legitimately sourced, and sends test mail only through the backend SMTP endpoint to `REACHOUT_TEST_RECIPIENT`.
+5. **Tracker** — Tracks `Draft`, `Test Sent`, `Sent`, `Failed`, and `Follow-up` with a funnel counter, +5 day follow-up dates, editable notes, and formula-safe CSV export.
 
 ## Setup
 
@@ -18,16 +22,33 @@ No installation or API keys required to run the app.
 2. Open `index.html` in any modern browser, or serve the folder locally: `python -m http.server 8000` then open `http://localhost:8000/`
 3. Enter your background (or click **Load sample CV**), rank founders, inspect a profile, review the draft, and test-send to yourself
 
-### Host on GitHub Pages (optional, free)
+### Static hosting (discovery only)
 
 1. Create a new **public** repository on GitHub (leave it empty).
 2. From this folder: `git remote add origin https://github.com/<you>/<repo>.git` then `git push -u origin main`.
 3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → **Save**.
-4. The app goes live at `https://<you>.github.io/<repo>/` within about a minute.
+4. The app goes live at `https://<you>.github.io/<repo>/`. GitHub Pages cannot run `server.py`; test sending requires a separate backend host.
+
+### Safe SMTP test mode
+
+Run the backend locally with Python 3.9+:
+
+```powershell
+$env:REACHOUT_SMTP_HOST="smtp.gmail.com"
+$env:REACHOUT_SMTP_PORT="587"
+$env:REACHOUT_SMTP_USER="your-account@example.com"
+$env:REACHOUT_SMTP_PASSWORD="your-app-password"
+$env:REACHOUT_SMTP_FROM="your-account@example.com"
+$env:REACHOUT_TEST_RECIPIENT="your-account@example.com"
+python server.py
+```
+
+Use an app password/provider token, never a normal account password. Credentials stay server-side. The endpoint rejects every recipient other than the configured test recipient and never sends to founder records.
 
 ## Files
 
-- `index.html` — Single-file 5-screen web application
+- `index.html` — Single-file discovery, ranking, drafting and tracker web application
+- `server.py` — Test-only SMTP backend; environment variables are required
 - `email_check.py` — Python stdlib script for DNS MX lookup and SMTP `RCPT TO` catch-all probing on port 25 (tries up to 3 MX hosts per domain with retries)
 - `email_check_output.txt` — Real recorded UTF-8 output from running `email_check.py` across all 30 domains (`2026-12-06 15:19:40`)
 - `email_check_results.json` — Machine-readable JSON output from the same run
@@ -63,7 +84,7 @@ python email_check.py --out email_check_output.txt --json email_check_results.js
 
 ## Source Verification Status (2026-12-06)
 
-I opened the cited source page for **16 of 39 founders** and confirmed all three facts: name, college, and role. The other **23** keep the honest **public source** badge and are not claimed as checked.
+The original 16 manually source-checked founder rows retain the `source-checked` badge. Expanded records are labelled `public source` unless independently checked; a URL is provenance, not identity or mailbox verification.
 
 - **Checked (16):** Harshil Mathur, Shashank Kumar, Vidit Aatrey, Sanjeev Barnwal, Lalit Keshre, Ritesh Arora, Aadit Palicha, Kaivalya Vohra, Nithin Kamath, Falguni Nayar, Amod Malviya, Tushar Vashisht, Bhavish Aggarwal, Kunal Shah, Deepinder Goyal, Sridhar Vembu.
 - **Evidence:** every checked row in `SOURCE_CHECK.csv` quotes the matching text and records the date. Two founders (Deepinder Goyal, Amod Malviya) needed a second page for the college fact; both URLs are in the note.
@@ -72,7 +93,7 @@ I opened the cited source page for **16 of 39 founders** and confirmed all three
 
 ## Honest Limitations
 
-- Small curated dataset (30 startups, 39 founders); 25 of 39 founder sources are Wikipedia pages. **16 of 39** are checked against their cited page; the other 23 are unverified public-source entries and may be ambiguous or out of date.
+- Curated dataset of 50 startups and linked founders. Source confidence is shown per founder; public-source records are not presented as independently verified.
 - No mailbox-level SMTP verification or email sending to founders; patterns are unverified guesses.
 - Heuristic fact-checker catches capitalized unknown words and unverified numbers, not lowercase hallucinations.
 - `pdf.js`, embeddings (`all-MiniLM-L6-v2`), and local/in-browser LLM polishing are intentionally omitted in this static build to ensure zero-key reliability and are documented in `METHODOLOGY.md`.
