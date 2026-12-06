@@ -17,7 +17,7 @@ The workflow mirrors five clear steps:
 
 I curated **30 Indian startups and 39 founders** from public, Terms-of-Service-safe pages (mostly Wikipedia — 25 of 39 founder entries — plus the public Y Combinator company directory and official company/founder pages):
 - **Public encyclopedic & accelerator directories:** Wikipedia company/founder pages and the public Y Combinator company directory (`ycombinator.com/companies/...`).
-- **Company & founder pages:** Official company About/Team pages (`groww.in/about`, `browserstack.com/company`, `gupshup.io/about-us`, `innovaccer.com/about-us`, `chargebee.com/company/about/`, `smallcase.com/about/`, `sprinto.com/about-us/`) and founder personal sites (`amodm.com`).
+- **Company & founder pages:** Official company About/Team pages (`acr.iitbombay.org` alumni profile, `innovaccer.com/about`, `chargebee.com/company/`, `smallcase.com/about/`, `sprinto.com/about-us/`), founder personal sites (`amodm.com`), and alumni pages (SASTRA alumni network).
 
 No LinkedIn scraping, Crunchbase, or gated databases were used. Every startup and founder entry stores an explicit public `source` URL, with `SOURCE_CHECK.csv` generated to track manual spot-checking of each founder's role and college. Note that public roles and college affiliations can occasionally be ambiguous or out of date.
 
@@ -48,7 +48,7 @@ To respect the rule against contacting real founders while still demonstrating r
 - **0 founder mailboxes** were probed or emailed.
 
 **Important caveats:**
-- A `550` response on a fake address is a useful **signal**, not proof: some servers reject based on `MAIL FROM:<test@example.com>` policy or sender IP reputation, and `email_check.py` only probes the first MX host.
+- A `550` response on a fake address is a useful **signal**, not proof: some servers reject based on `MAIL FROM:<test@example.com>` policy or sender IP reputation, and `email_check.py` tries only up to 3 MX hosts (`MAX_MX=3`) with limited retries.
 - Catch-all domains require alternative signals (published addresses on press/blog/GitHub pages) rather than SMTP guessing.
 
 ---
