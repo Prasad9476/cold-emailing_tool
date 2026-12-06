@@ -6,6 +6,8 @@ This server never accepts a founder address and never exposes credentials.
 It uses only Python's standard library.
 """
 import json
+import base64
+import binascii
 import os
 import smtplib
 import ssl
@@ -14,6 +16,9 @@ from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
+
+from resume_extract import ExtractError, MAX_BYTES, extract_text
+from resume_parser import parse_resume
 
 ROOT = Path(__file__).resolve().parent
 ATTEMPTS = ROOT / "test_email_attempts.json"
@@ -62,7 +67,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "Not found"})
 
     def do_POST(self):
-        if urlparse(self.path).path != "/api/test-email":
+        path = urlparse(self.path).path
+        if path == "/api/parse-resume":
+            self.parse_resume_request()
+            return
+        if path != "/api/test-email":
             self.send_json(404, {"error": "Not found"})
             return
         try:
@@ -91,6 +100,35 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, *_):
         pass
+
+    def parse_resume_request(self):
+        """Decode a bounded base64 upload and return text plus structured fields."""
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if size <= 0 or size > MAX_BYTES * 2:
+                raise ValueError("Resume upload is empty or larger than 8 MB.")
+            data = json.loads(self.rfile.read(size))
+            filename = str(data.get("filename", ""))[:255]
+            mime = str(data.get("mime", "")).lower().strip()
+            ext = os.path.splitext(filename)[1].lower()
+            allowed = {
+                ".pdf": {"application/pdf"},
+                ".docx": {"application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+                ".txt": {"text/plain", "text/markdown"},
+            }
+            if ext not in allowed:
+                raise ExtractError("Unsupported file type. Upload a PDF, DOCX or TXT resume.")
+            if mime and mime not in allowed[ext] and mime != "application/octet-stream":
+                raise ExtractError("The file extension and MIME type do not match.")
+            try:
+                raw = base64.b64decode(str(data.get("content", "")), validate=True)
+            except (ValueError, binascii.Error) as exc:
+                raise ExtractError("The uploaded file could not be decoded.") from exc
+            result = extract_text(raw, filename)
+            result["profile"] = parse_resume(result["text"])
+            self.send_json(200, result)
+        except (ExtractError, ValueError, json.JSONDecodeError) as exc:
+            self.send_json(400, {"ok": False, "error": str(exc)})
 
 if __name__ == "__main__":
     port = int(os.getenv("REACHOUT_PORT", "8000"))

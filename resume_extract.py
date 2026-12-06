@@ -63,8 +63,10 @@ def detect_format(data: bytes, filename: str = "") -> str:
             raise ExtractError("This file is not plain text. Upload a PDF, DOCX or TXT resume.")
         return "txt"
 
-    # No usable extension: fall back to magic bytes, but never guess DOCX from
-    # an arbitrary zip archive.
+    if ext:
+        raise ExtractError("Unsupported file type. Upload a PDF, DOCX or TXT resume.")
+    # A missing extension is accepted only when the content signature is
+    # unambiguous; the HTTP endpoint still requires an approved extension.
     if is_pdf:
         return "pdf"
     if is_zip:

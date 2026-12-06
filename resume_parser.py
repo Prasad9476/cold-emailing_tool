@@ -527,6 +527,37 @@ def parse_experience(lines: list[str], forced_type: str = "") -> list[dict]:
     return results
 
 
+def parse_projects(lines: list[str]) -> list[dict]:
+    """Keep academic/personal projects separate from employment records."""
+    records: list[dict] = []
+    current_name = ""
+    current_body: list[str] = []
+
+    def flush() -> None:
+        nonlocal current_name, current_body
+        if not current_name and not current_body:
+            return
+        text = " ".join(current_body).strip()
+        source = f"{current_name} {text}".strip()
+        block_norm = " " + norm(source) + " "
+        technologies = [skill for skill in SKILL_VOCAB if re.search(rf"(?<![a-z0-9]){re.escape(norm(skill))}(?![a-z0-9])", block_norm)]
+        records.append({"name": current_name, "description": text, "technologies": _dedupe(technologies)})
+        current_name, current_body = "", []
+
+    for raw in lines:
+        line = clean_line(raw)
+        if not line:
+            continue
+        if not BULLET_RE.match(line) and (not current_name or current_body):
+            if current_name and current_body:
+                flush()
+            current_name = line.rstrip(":")
+        else:
+            current_body.append(BULLET_RE.sub("", line).strip())
+    flush()
+    return [record for record in records if record["name"] or record["description"]]
+
+
 def _split_list(value: str) -> list[str]:
     parts = re.split(r"[,;|/•●▪◦‣·\n]|\s{2,}", value or "")
     return [clean_line(p).strip(" .-") for p in parts if clean_line(p).strip(" .-")]
@@ -618,6 +649,7 @@ def parse_resume(text: str) -> dict:
     experience = parse_experience(sections["experience"])
     experience.extend(parse_experience(sections["internships"], forced_type="Internship"))
     experience = [x for x in experience if x["company"] or x["designation"]]
+    projects = parse_projects(sections["projects"])
 
     if sections["skills"]:
         skill_values = []
@@ -650,6 +682,7 @@ def parse_resume(text: str) -> dict:
         **personal,
         "education": education,
         "experience": experience,
+        "projects": projects,
         "skills": skills,
         "interests": interests,
     }

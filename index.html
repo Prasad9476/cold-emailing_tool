@@ -242,7 +242,7 @@ const csvCell = v => {
 };
 
 const defaultState = () => ({
-  p: {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:""},
+  p: {name:"",email:"",phone:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:"",resumeData:null},
   sel: null,
   draft: null,
   angle: "auto",
@@ -259,6 +259,7 @@ try {
       if (parsed.p && typeof parsed.p === "object" && !Array.isArray(parsed.p)) {
         for (const k of Object.keys(st.p)) {
           if (typeof parsed.p[k] === "string") st.p[k] = parsed.p[k];
+          if (k === "resumeData" && parsed.p[k] && typeof parsed.p[k] === "object" && !Array.isArray(parsed.p[k])) st.p[k] = parsed.p[k];
         }
       }
       if (parsed.sel && typeof parsed.sel === "object" && typeof parsed.sel.id === "number" && typeof parsed.sel.name === "string") {
@@ -271,12 +272,37 @@ try {
       if (typeof parsed.query === "string") st.query = parsed.query;
       if (typeof parsed.browseAll === "boolean") st.browseAll = parsed.browseAll;
       if (Array.isArray(parsed.log)) {
-        st.log = parsed.log.filter(x => x && typeof x === "object" && typeof x.founder === "string" && typeof x.company === "string");
+        const statusMap = {"drafted":"Draft", "sent (test)":"Test Sent"};
+        st.log = parsed.log.filter(x => x && typeof x === "object" && typeof x.founder === "string" && typeof x.company === "string").map(x => ({...x, status: statusMap[x.status] || x.status}));
       }
     }
   }
 } catch (e) {}
 const save = () => { try { localStorage.setItem("rch_v2", JSON.stringify(st)); } catch (e) {} };
+const API = () => window.REACHOUT_API || "http://localhost:8000";
+
+function applyStructuredResume(profile) {
+  const p = st.p;
+  p.resumeData = profile && typeof profile === "object" ? profile : null;
+  if (!profile || typeof profile !== "object") return;
+  if (profile.name) p.name = profile.name;
+  if (profile.email) p.email = profile.email;
+  if (profile.phone) p.phone = profile.phone;
+  if (profile.location) p.city = profile.location;
+  if (Array.isArray(profile.education) && profile.education[0]) {
+    const education = profile.education[0];
+    if (education.institution) p.college = education.institution;
+  }
+  if (Array.isArray(profile.skills)) p.skills = profile.skills.join(", ");
+  if (Array.isArray(profile.interests)) p.interests = profile.interests.join(", ");
+}
+
+function structuredResumeSummary(profile) {
+  if (!profile) return "No structured resume uploaded yet.";
+  const education = Array.isArray(profile.education) ? profile.education.length : 0;
+  const experience = Array.isArray(profile.experience) ? profile.experience.length : 0;
+  return `${education} education record${education === 1 ? "" : "s"} · ${experience} work/internship record${experience === 1 ? "" : "s"} · ${Array.isArray(profile.skills) ? profile.skills.length : 0} skills. Review the editable JSON below before ranking.`;
+}
 
 const tabs = ["Background", "Startups", "People", "Profile", "Email", "Tracker"];
 let tab = 0;
@@ -398,15 +424,22 @@ function bg() {
   $("#v").innerHTML = `
   <div class="card">
     <b>Add your background</b>
-    <div class="mut">Paste CV text, upload a <code>.txt</code> resume, or load a sample CV to test the full flow in one click.</div>
+    <div class="mut">Paste CV text, upload a PDF, DOCX, or TXT resume, or load a sample CV. Uploaded files are checked for type, size, corruption, and selectable text.</div>
     <label for="cv">CV text</label>
     <textarea id="cv" rows="7" placeholder="Paste your resume or short bio here...">${esc(p.cv)}</textarea>
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <input type="file" id="fl" accept=".txt" aria-label="Upload plain text resume" style="max-width:240px">
+      <input type="file" id="fl" accept=".pdf,.docx,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Upload PDF, DOCX or TXT resume" style="max-width:300px">
       <button class="btn" id="ex">Extract facts</button>
       <button class="btn" id="sample">Load sample CV</button>
       <button class="btn" id="reset">Reset profile</button>
     </div>
+  </div>
+  <div class="card">
+    <b>Structured resume review</b>
+    <div class="mut" id="resumeSummary">${esc(structuredResumeSummary(p.resumeData))}</div>
+    <label for="resumeJson">Extracted details (editable JSON; missing values remain empty)</label>
+    <textarea id="resumeJson" rows="10" spellcheck="false">${esc(p.resumeData ? JSON.stringify(p.resumeData, null, 2) : "")}</textarea>
+    <div class="mut">Only the editable profile fields above affect ranking. The structured data is retained for review and future matching improvements.</div>
   </div>
   <div class="card">
     <b>What was read (editable)</b>
@@ -415,6 +448,7 @@ function bg() {
       ${[
         ["name","Your name"],
         ["email","Your email (test send goes here only)"],
+        ["phone","Phone (optional)"],
         ["college","College (e.g. IIT Bombay, BITS Pilani)"],
         ["city","City (e.g. Bengaluru, Mumbai)"],
         ["skills","Skills (comma separated)"],
@@ -427,32 +461,63 @@ function bg() {
   $("#fl").onchange = e => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    if (file.size > 512 * 1024) {
-      alert("Please choose a plain-text file under 512 KB.");
+    const ext = "." + String(file.name || "").split(".").pop().toLowerCase();
+    const allowed = {".pdf":"application/pdf", ".docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".txt":"text/plain"};
+    if (!allowed[ext]) {
+      alert("Unsupported file type. Choose a PDF, DOCX, or TXT resume.");
+      e.target.value = "";
+      return;
+    }
+    if (file.size === 0) { alert("This resume is empty."); e.target.value = ""; return; }
+    if (file.size > 8 * 1024 * 1024) {
+      alert("Please choose a resume under 8 MB.");
       e.target.value = "";
       return;
     }
     const r = new FileReader();
-    r.onload = () => {
-      const text = String(r.result || "");
-      if (text.startsWith("%PDF-") || text.includes("\u0000")) {
-        alert("Binary or PDF files cannot be parsed in this demo. Please upload a .txt file or paste CV text.");
-        e.target.value = "";
-        return;
+    r.onerror = () => { alert("The resume could not be read. Try saving it again or paste the text manually."); e.target.value = ""; };
+    r.onload = async () => {
+      try {
+        const dataUrl = String(r.result || "");
+        const content = dataUrl.includes(",") ? dataUrl.split(",", 2)[1] : "";
+        const response = await fetch(API() + "/api/parse-resume", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({filename:file.name, mime:file.type || allowed[ext], content})});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Resume parsing failed.");
+        $("#cv").value = result.text || "";
+        applyStructuredResume(result.profile);
+        st.p.cv = result.text || "";
+        save();
+        bg();
+      } catch (error) {
+        if (ext === ".txt") {
+          const text = await file.text();
+          $("#cv").value = text;
+          st.p.cv = text;
+          extract(text);
+          save();
+          alert("The resume backend was unavailable, so TXT text was loaded locally. Structured PDF/DOCX parsing requires server.py.");
+          bg();
+        } else {
+          alert(error.message || "Resume parsing failed. You can paste the resume text manually.");
+        }
       }
-      $("#cv").value = text;
     };
-    r.readAsText(file);
+    r.readAsDataURL(file);
   };
-  $("#ex").onclick = () => { st.p.cv = $("#cv").value; extract(st.p.cv); save(); bg(); };
+  $("#ex").onclick = () => {
+    st.p.cv = $("#cv").value;
+    extract(st.p.cv);
+    try { st.p.resumeData = JSON.parse($("#resumeJson").value || "null"); } catch (error) { alert("Structured resume details must be valid JSON before saving."); return; }
+    save(); bg();
+  };
   $("#sample").onclick = () => {
-    st.p = {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:SAMPLE_CV};
+    st.p = {name:"",email:"",phone:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:SAMPLE_CV,resumeData:null};
     extract(SAMPLE_CV);
     save();
     bg();
   };
   $("#reset").onclick = () => {
-    st.p = {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:""};
+    st.p = {name:"",email:"",phone:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:"",resumeData:null};
     st.sel = null;
     st.draft = null;
     st.browseAll = false;
@@ -460,8 +525,9 @@ function bg() {
     bg();
   };
   $("#saveNext").onclick = () => {
-    ["name","email","college","city","skills","interests"].forEach(k => st.p[k] = $("#f_" + k).value.trim());
+    ["name","email","phone","college","city","skills","interests"].forEach(k => st.p[k] = $("#f_" + k).value.trim());
     st.p.cv = $("#cv").value;
+    try { st.p.resumeData = JSON.parse($("#resumeJson").value || "null"); } catch (error) { alert("Structured resume details must be valid JSON before saving."); return; }
     st.browseAll = false;
     save();
     go(2);
@@ -665,7 +731,8 @@ function mail() {
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn" id="regen">Regenerate</button>
       <button class="btn" id="reval">Re-check</button>
-      <button class="btn" id="saveDraft">Save as drafted</button>
+      <button class="btn" id="saveDraft">Save as Draft</button>
+      <button class="btn" id="readyTest">Ready for Test</button>
       <button class="btn p" id="sendTest">Test send to myself</button>
     </div>
   </div>`;
@@ -679,6 +746,11 @@ function mail() {
     logEntry(o, "Draft");
     go(5);
   };
+  $("#readyTest").onclick = () => {
+    st.draft = {sub:$("#sb").value, body:$("#bd").value};
+    logEntry(o, "Ready for Test");
+    go(5);
+  };
   $("#sendTest").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); sendTest(o); };
 }
 
@@ -688,7 +760,9 @@ function logEntry(o, status) {
     founder: o.f.n,
     company: o.s.n,
     status,
-    sent: status === "Draft" ? "" : new Date().toISOString().slice(0, 10),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    sent: status === "Test Sent" || status === "Sent" ? new Date().toISOString().slice(0, 10) : "",
     followup: new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10),
     note: ""
   };
@@ -721,7 +795,7 @@ async function sendTest(o) {
 }
 
 function trk() {
-  const statuses = ["Draft", "Test Sent", "Sent", "Failed", "Follow-up"];
+  const statuses = ["Draft", "Ready for Test", "Test Sent", "Sent", "Failed", "Follow-up"];
   const counts = Object.fromEntries(statuses.map(s => [s, st.log.filter(l => l.status === s).length]));
 
   $("#v").innerHTML = `
@@ -732,16 +806,17 @@ function trk() {
     </div>
     <div style="overflow:auto">
       <table>
-        <tr><th>Founder</th><th>Startup</th><th>Status</th><th>Sent</th><th>Follow up</th><th>Notes</th></tr>
+        <tr><th>Founder</th><th>Startup</th><th>Status</th><th>Created</th><th>Sent</th><th>Follow up</th><th>Notes</th></tr>
         ${st.log.map((l, i) => `
         <tr>
           <td>${esc(l.founder)}</td>
           <td>${esc(l.company)}</td>
-          <td><select data-i="${i}">${statuses.map(s => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+          <td><select data-i="${i}">${statuses.map(s => `<option ${s === l.status ? "selected" : ""} ${s === "Sent" && l.status !== "Sent" ? "disabled" : ""}>${s}</option>`).join("")}</select>${l.status !== "Sent" ? '<div class="mut">Sent requires provider confirmation.</div>' : ""}</td>
+          <td>${esc((l.createdAt || l.sent || "").slice(0, 19).replace("T", " "))}</td>
           <td>${esc(l.sent || "")}</td>
           <td>${esc(l.followup || "")}</td>
           <td><input data-note="${i}" value="${esc(l.note || "")}" placeholder="Add note..."></td>
-        </tr>`).join("") || '<tr><td colspan="6" class="mut">No outreach logged yet. Open a founder in Step 2, draft an email in Step 4, and click "Test send to myself".</td></tr>'}
+        </tr>`).join("") || '<tr><td colspan="7" class="mut">No outreach logged yet. Open a founder in Step 2, draft an email in Step 4, and click "Test send to myself".</td></tr>'}
       </table>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
@@ -750,10 +825,10 @@ function trk() {
     </div>
   </div>`;
 
-  $("#v").querySelectorAll("select[data-i]").forEach(sel => sel.onchange = e => { st.log[+sel.dataset.i].status = e.target.value; save(); trk(); });
+  $("#v").querySelectorAll("select[data-i]").forEach(sel => sel.onchange = e => { const entry = st.log[+sel.dataset.i]; entry.status = e.target.value; entry.updatedAt = new Date().toISOString(); save(); trk(); });
   $("#v").querySelectorAll("input[data-note]").forEach(inp => inp.oninput = e => { st.log[+inp.dataset.note].note = e.target.value; save(); });
   $("#csv").onclick = () => {
-    const rows = [["founder","startup","status","sent","followup","note"]].concat(st.log.map(l => [l.founder, l.company, l.status, l.sent, l.followup, l.note]));
+    const rows = [["founder","startup","status","created","sent","followup","note"]].concat(st.log.map(l => [l.founder, l.company, l.status, l.createdAt || "", l.sent, l.followup, l.note]));
     const csv = rows.map(r => r.map(csvCell).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);

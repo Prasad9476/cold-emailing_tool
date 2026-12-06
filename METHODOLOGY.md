@@ -2,12 +2,12 @@
 
 ## Approach
 
-This tool is built around two constraints: **end-to-end reliability with zero paid APIs** and **fact-grounded personalization**. Instead of building a fragile backend or calling paid LLM APIs that fail without keys, the entire application runs client-side in a single static `index.html` file using browser `localStorage`.
+This tool is built around two constraints: **end-to-end reliability with zero paid APIs** and **fact-grounded personalization**. The discovery and matching UI remains a static `index.html` application using browser `localStorage`; an optional small Python backend handles PDF/DOCX parsing and test-only SMTP delivery without exposing credentials.
 
 The workflow mirrors five clear steps:
-1. **Background ingestion:** The user pastes CV text, uploads a `.txt` resume, or loads a sample CV. Rule-based extractors pull name, email, college, city, skills, and interests into an editable "What was read" panel so the user controls every fact entering the matcher.
+1. **Background ingestion:** The user pastes CV text, uploads a PDF/DOCX/TXT resume, or loads a sample CV. The backend extractor and rule-based parser pull available personal, education, employment/internship, project, skill, and interest fields into editable review controls so the user controls every fact entering the matcher.
 2. **Founder ranking:** Linked founders across 50 Indian startups are scored deterministically against the user's profile and ranked with explicit "why relevant" chips.
-3. **Profile inspection:** Displays the startup summary, founder background, exact public source links, shared points, unverified email pattern guesses, and real domain-level MX/catch-all signals.
+3. **Profile inspection:** Displays the startup summary, founder background, exact public source links, shared points, email status, and real domain-level MX/catch-all signals.
 4. **Fact-constrained drafting:** Generates concise drafts from stored shared facts, validates drafts with a heuristic proper-noun/number checker, and routes test sending through the backend safety lock.
 5. **Outreach tracking:** Tracks statuses (`Draft`, `Test Sent`, `Sent`, `Failed`, `Follow-up`), timestamps, notes, and CSV export.
 
@@ -96,22 +96,22 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 ## Limitations and trade-offs
 
-1. **Curated dataset & partial verification (50 startups, 50 linked founder records):** Records use public source links and official company domains. Founder fields remain public-source or source-checked as labelled; absence of a checked badge is not a claim of verification. Scaling requires the same manual verification workflow (`SOURCE_CHECK.csv` + `tools/apply_source_check.py`).
-2. **No PDF parsing or semantic embeddings in the live app:** Intentionally omitted `pdf.js` and `all-MiniLM-L6-v2` (via `transformers.js`) to keep the app zero-dependency, fast, and free of CDN/WebGPU failures. Users paste CV text, upload `.txt`, or test with a sample CV.
+1. **Curated dataset & partial verification (50 startups, 59 linked founder records):** Records use public source links and official company domains. Founder fields remain public-source or source-checked as labelled; absence of a checked badge is not a claim of verification. Scaling requires the same manual verification workflow (`SOURCE_CHECK.csv` + `tools/apply_source_check.py`).
+2. **Rule-based resume parsing:** PDF, DOCX, and TXT extraction is available through the optional Python backend using PyMuPDF and python-docx. Scanned PDFs without a text layer are rejected with a manual-upload message; semantic embeddings remain out of scope.
 3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified. The app stores founder email as `Not Available` unless legitimately sourced.
 4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.
 5. **Test-only outreach tracking:** `server.py` sends only to `REACHOUT_TEST_RECIPIENT`; successful provider confirmation is recorded as `Test Sent`, failures as `Failed`, and drafts as `Draft`. Real founder sending is intentionally not implemented.
 
 ## Test-email deployment and cost
 
-The local backend is Python standard library only. Set SMTP host, port, username, app password/token, sender, and the user's own test recipient as environment variables. Estimated discovery/verification cost for 1,000 founders is $0 for DNS MX checks plus approximately $1–3 of low-cost self-hosted compute for throttled domain-level checks; this is an estimate and not mailbox proof. Paid enrichment APIs are optional and not required.
+The local backend uses Python standard library components for HTTP and SMTP plus PyMuPDF and python-docx for resume parsing. Set SMTP host, port, username, app password/token, sender, and the user's own test recipient as environment variables. Estimated discovery/verification cost for 1,000 founders is $0 for DNS MX checks plus approximately $1–3 of low-cost self-hosted compute for throttled domain-level checks; this is an estimate and not mailbox proof. Paid enrichment APIs are optional and not required.
 
 ---
 
 ## Beyond the product
 
 If taking this from an assignment demo to a production founder-outreach product:
-1. **PDF parsing & local/WebGPU LLM polish:** Add `pdf.js` for client-side PDF resume parsing, `transformers.js` (`all-MiniLM-L6-v2`) for semantic similarity when keyword overlap is sparse, and optional WebLLM/Ollama rewriting constrained by a strict fact-diff validator.
+1. **Semantic matching polish:** Add optional local/WebGPU semantic similarity when keyword overlap is sparse, only after privacy, performance, and fact-grounding validation.
 2. **Reply-rate feedback loop:** Track which shared hooks (alumni vs. skill overlap vs. project) earn replies and adjust ranking weights dynamically using simple multi-armed bandit / logistic weighting.
 3. **Warm-intro path discovery:** Surface second-degree connections (e.g., shared college clubs, alumni networks, open-source repo contributors, or mutual mentors) before resorting to cold email.
 4. **Deliverability & follow-up sequencing:** Add automated SPF/DKIM/DMARC domain health checks, per-inbox daily send caps, jittered sending windows, and automated +5/+10 day follow-up bumps that cancel immediately when an IMAP/Gmail API reply is detected.

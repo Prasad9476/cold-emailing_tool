@@ -23,7 +23,7 @@ Reachout is an explainable outreach-assistance tool, not an automated mass-maili
 
 The workflow is:
 
-1. The user enters or pastes background information. Rule-based extraction identifies name, email, college, city, skills, and interests; extracted values remain editable.
+1. The user enters or pastes background information, or uploads a PDF, DOCX, or TXT resume. The optional Python backend validates the extension/MIME, size, file signature, corruption, and selectable text, then applies rule-based extraction for personal details, education, work/internship history, projects, skills, and interests. Extracted values remain editable.
 2. The user searches startups or browses linked founders. The recommendation engine scores each founder using the selected startup record and the user's profile.
 3. The profile view shows role, associated startup, public source links, confidence label, startup details, relevance reasons, and email-status explanation.
 4. The email screen generates a short draft from stored facts. A heuristic checker flags unexpected capitalised terms and numbers for review.
@@ -35,7 +35,7 @@ The application does not send outreach to founders. A successful provider respon
 
 The current catalogue contains **50 Indian startup records and 59 linked founder records**. Each startup includes a name, domain, description, industry, city, stage label, tags, public source URL, and rubric score. Founder records include name, role, associated startup, education field where available, source URL, source-confidence label, and email-status metadata.
 
-The catalogue is embedded in `index.html`. User profile data, drafts, selections, and outreach records persist in browser `localStorage` under `rch_v2`.
+The catalogue is embedded in `index.html`. User profile data, structured resume review data, drafts, selections, and outreach records persist in browser `localStorage` under `rch_v2`.
 
 ### Source policy
 
@@ -77,7 +77,7 @@ The recorded sample checked 30 domains: 30 returned MX records, 15 accepted the 
 
 ### Test email workflow
 
-The browser sends a test request to `server.py` with the edited subject and body. The backend reads SMTP credentials only from environment variables, compares the requested recipient with `REACHOUT_TEST_RECIPIENT`, and rejects every other recipient. It records test-attempt metadata without storing the SMTP password. No founder record can be used as the recipient.
+The browser sends a test request to `server.py` with the edited subject and body. The backend reads SMTP credentials only from environment variables, compares the requested recipient with `REACHOUT_TEST_RECIPIENT`, and rejects every other recipient. It records test-attempt metadata without storing the SMTP password. No founder record can be used as the recipient. Tracker states are `Draft`, `Ready for Test`, `Test Sent`, `Sent`, `Failed`, and `Follow-up`; `Sent` is not selectable for a new record because only provider confirmation may create it.
 
 ## Matching and personalisation
 
@@ -112,6 +112,8 @@ Draft personalisation uses values already present in the user's profile and sele
 | Startup/founder data | Curated JavaScript records with public source URLs and linked founder arrays |
 | User persistence | Browser `localStorage`, key `rch_v2` |
 | Domain verification | Python 3 standard-library script in `email_check.py` |
+| Resume extraction | PyMuPDF, python-docx, and Python standard-library TXT decoding |
+| Structured resume parsing | Rule-based `resume_parser.py` |
 | Safe test email | Python standard-library SMTP backend in `server.py` |
 | Test-attempt persistence | Ignored `test_email_attempts.json` metadata file on the backend host |
 | Automated tests | `tests/smoke.test.js` and `tests/test_email_check.py` |
@@ -141,11 +143,12 @@ This estimate assumes rate-limited checks, no paid enrichment API, no LinkedIn s
 1. The dataset is curated rather than continuously synchronised. Public roles, stages, and affiliations can change.
 2. Public links and source-checked labels do not guarantee that every field is current.
 3. The current sample has no verified founder email records; all 59 linked founders are `Not Available` for email.
-4. MX and fake-recipient SMTP responses are domain signals, not individual mailbox verification.
-5. The heuristic draft checker can miss unsupported lowercase claims and flag legitimate capitalised words.
-6. User data persists in browser `localStorage`; it is not a multi-user database or authenticated account system.
-7. The backend is test-only. It does not implement real founder outreach, reply ingestion, unsubscribe handling, scheduling, or production queueing.
-8. Google Docs publication could not be completed automatically because no connected Google Drive/Docs session was available.
+4. Resume parsing is rule-based. Empty, corrupted, unsupported, or scanned/no-text documents are rejected or left for manual entry; extraction must be reviewed before matching.
+5. MX and fake-recipient SMTP responses are domain signals, not individual mailbox verification.
+6. The heuristic draft checker can miss unsupported lowercase claims and flag legitimate capitalised words.
+7. User data persists in browser `localStorage`; it is not a multi-user database or authenticated account system.
+8. The backend is test-only. It does not implement real founder outreach, reply ingestion, unsubscribe handling, scheduling, or production queueing.
+9. Google Docs publication could not be completed automatically because no connected Google Drive/Docs session was available.
 
 ## Beyond the product
 
