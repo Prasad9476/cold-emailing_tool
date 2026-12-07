@@ -27,14 +27,14 @@ Zomato,Deepinder Goyal,Founder & CEO,IIT Delhi,https://en.wikipedia.org/wiki/Dee
 Swiggy,Sriharsha Majety,Co-founder & CEO,BITS Pilani,https://en.wikipedia.org/wiki/Swiggy,Y,N,N,Wikipedia lists Sriharsha Majety as founder; Co-founder & CEO title and BITS Pilani not confirmed on cited page.
 Ather Energy,Tarun Mehta,CEO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,Y,N,N,Wikipedia lists Tarun Mehta as co-founder; CEO title and IIT Madras not confirmed on cited page.
 Ather Energy,Swapnil Jain,CTO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,Y,N,N,Wikipedia lists Swapnil Jain as co-founder; CTO title and IIT Madras not confirmed on cited page.
-PhonePe,Sameer Nigam,CEO,University of Mumbai,https://en.wikipedia.org/wiki/PhonePe,,,,
+PhonePe,Sameer Nigam,CEO,University of Mumbai,https://en.wikipedia.org/wiki/PhonePe,Y,N,Y,"Wikipedia PhonePe: lists Sameer Nigam as Co-Founder & CEO. Page does not mention his college, so college unverified."
 Sarvam AI,Vivek Raghavan,Co-founder,IIT Delhi,https://en.wikipedia.org/wiki/Sarvam_AI,Y,N,Y,Wikipedia lists Vivek Raghavan as co-founder of Sarvam AI; IIT Delhi not confirmed on cited page.
 Sarvam AI,Pratyush Kumar,Co-founder,IIT Bombay,https://en.wikipedia.org/wiki/Sarvam_AI,Y,N,Y,Wikipedia lists Pratyush Kumar as co-founder of Sarvam AI; IIT Bombay not confirmed on cited page.
 Khatabook,Ravish Naresh,CEO,IIT Bombay,https://www.ycombinator.com/companies/khatabook,Y,N,Y,YC company page names Ravish Naresh as Co-Founder; IIT Bombay not confirmed on cited page.
-Clear,Archit Gupta,CEO,IIT Guwahati,https://www.ycombinator.com/companies/clear,,,,
-Smallcase,Vasanth Kamath,CEO,IIT Kharagpur,https://www.smallcase.com/about/,,,,
+Clear,Archit Gupta,CEO,IIT Guwahati,https://www.ycombinator.com/companies/clear,Y,N,N,"WRONG SOURCE: YC 'Clear' page is a different company (skincare app, London, Ahana Banerjee). Need a clear.in / ClearTax source for Archit Gupta."
+Smallcase,Vasanth Kamath,CEO,IIT Kharagpur,https://www.smallcase.com/about/,Y,N,N,smallcase /about says founded by three IIT Kharagpur graduates but does not name Vasanth Kamath or any role. Need a page naming him.
 Urban Company,Abhiraj Singh Bhal,CEO,IIT Kanpur,https://en.wikipedia.org/wiki/Urban_Company,Y,N,N,Wikipedia lists Abhiraj Singh Bhal as co-founder; CEO title and IIT Kanpur not confirmed on cited page.
-Urban Company,Varun Khaitan,COO,IIT Kanpur,https://en.wikipedia.org/wiki/Urban_Company,,,,
-Sprinto,Girish Redekar,CEO,IIT Madras,https://www.sprinto.com/about-us/,,,,Automated fetch blocked (403) for sprinto.com/about-us; needs manual source verification.
-Sprinto,Raghuveer Kancherla,COO,IIT Madras,https://www.sprinto.com/about-us/,,,,Automated fetch blocked (403) for sprinto.com/about-us; needs manual source verification.
+Urban Company,Varun Khaitan,COO,IIT Kanpur,https://en.wikipedia.org/wiki/Urban_Company,Y,N,N,Wikipedia Urban Company: names him as a co-founder; no college and no COO title on the page.
+Sprinto,Girish Redekar,CEO,IIT Madras,https://www.sprinto.com/about-us/,Y,N,Y,Sprinto /about-us: Co-Founder - CEO. No college on the page.
+Sprinto,Raghuveer Kancherla,COO,IIT Madras,https://www.sprinto.com/about-us/,Y,N,N,Sprinto /about-us text says Co-Founder - CEO (image filename says COO); no college. Role conflicts with app (COO) so not confirmed.
 Zoho,Sridhar Vembu,Co-founder & Chief Scientist,IIT Madras,https://en.wikipedia.org/wiki/Sridhar_Vembu,Y,Y,Y,Wikipedia: Education 'IIT Madras (BTech)'; Title 'Co-founder and chief scientist of Zoho Corporation'. Checked 2026-12-06.
