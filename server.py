@@ -11,6 +11,7 @@ import binascii
 import os
 import smtplib
 import ssl
+import time
 from datetime import datetime, timezone
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -43,18 +44,42 @@ def record(payload):
     ATTEMPTS.write_text(json.dumps(rows[:500], indent=2), encoding="utf-8")
 
 class Handler(BaseHTTPRequestHandler):
+    _hits = {}
+
+    def _cors_origin(self):
+        configured = os.getenv("REACHOUT_ALLOWED_ORIGIN", "").strip()
+        if configured:
+            return configured
+        origin = (self.headers.get("Origin") or "").strip()
+        if origin.startswith("http://localhost:") or origin.startswith("http://127.0.0.1:"):
+            return origin
+        return "http://localhost:8000"
+
+    def _rate_limited(self, bucket, limit, window):
+        now = time.time()
+        key = (self.client_address[0], bucket)
+        hits = [t for t in self._hits.get(key, []) if now - t < window]
+        if len(hits) >= limit:
+            self._hits[key] = hits
+            return True
+        hits.append(now)
+        self._hits[key] = hits
+        return False
+
     def send_json(self, code, body):
         raw = json.dumps(body).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(raw)))
-        self.send_header("Access-Control-Allow-Origin", os.getenv("REACHOUT_ALLOWED_ORIGIN", "http://localhost:8000"))
+        self.send_header("Access-Control-Allow-Origin", self._cors_origin())
+        self.send_header("Vary", "Origin")
         self.end_headers()
         self.wfile.write(raw)
 
     def do_OPTIONS(self):
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", os.getenv("REACHOUT_ALLOWED_ORIGIN", "http://localhost:8000"))
+        self.send_header("Access-Control-Allow-Origin", self._cors_origin())
+        self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.end_headers()
@@ -69,10 +94,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
         if path == "/api/parse-resume":
+            if self._rate_limited("parse", limit=30, window=60):
+                self.send_json(429, {"ok": False, "error": "Too many requests. Please wait a minute and try again."})
+                return
             self.parse_resume_request()
             return
         if path != "/api/test-email":
             self.send_json(404, {"error": "Not found"})
+            return
+        if self._rate_limited("email", limit=5, window=60):
+            self.send_json(429, {"ok": False, "status": "Failed", "error": "Too many test-send attempts. Please wait a minute."})
             return
         try:
             size = min(int(self.headers.get("Content-Length", "0")), 100000)

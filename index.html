@@ -791,7 +791,9 @@ async function sendTest(o) {
     const offline = e instanceof TypeError;   // fetch could not reach the backend (e.g. hosted static page)
     if (offline && confirm("The SMTP test backend is not reachable (it only runs locally with server.py). Open your mail app with this draft addressed to YOUR OWN email instead?")) {
       logEntry(o, "Draft");
+      if (button) { button.disabled = false; button.textContent = "Test send to myself"; }
       location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
+      return;
     } else {
       logEntry(o, "Failed");
       if (!offline) alert("Test email was not sent: " + e.message);

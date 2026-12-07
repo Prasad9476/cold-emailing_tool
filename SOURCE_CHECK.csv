@@ -5,36 +5,36 @@ Meesho,Vidit Aatrey,CEO,IIT Delhi,https://en.wikipedia.org/wiki/Meesho,Y,Y,Y,Wik
 Meesho,Sanjeev Barnwal,CTO,IIT Delhi,https://en.wikipedia.org/wiki/Meesho,Y,Y,Y,Wikipedia Meesho: 'established by IIT Delhi graduates Vidit Aatrey and Sanjeev Barnwal'; infobox lists 'Sanjeev Barnwal (CTO)'. Checked 2026-12-06.
 Groww,Lalit Keshre,CEO,IIT Bombay,https://acr.iitbombay.org/awards/mr-lalit-keshre/,Y,Y,Y,"IIT Bombay alumni award page: 'B.Tech. + M.Tech. - (Dual Degree) Electrical Engineering, 2004' and 'Co-Founder and CEO of Groww'. Checked 2026-12-06."
 BrowserStack,Ritesh Arora,CEO,IIT Bombay,https://en.wikipedia.org/wiki/Ritesh_Arora,Y,Y,Y,"Wikipedia: Education 'Indian Institute of Technology Bombay (B.Tech, 2006)'; Title 'Co-Founder and CEO', BrowserStack. Checked 2026-12-06."
-BrowserStack,Nakul Aggarwal,CTO,IIT Bombay,https://www.browserstack.com/company,,,,
-Postman,Abhinav Asthana,CEO,BITS Pilani,https://en.wikipedia.org/wiki/Postman_(software),,,,
+BrowserStack,Nakul Aggarwal,CTO,IIT Bombay,https://www.browserstack.com/company,Y,Y,,Opened browserstack.com/company: co-founder story names Ritesh Arora and Nakul Aggarwal; page mentions IIT Bombay pledge tied to co-founder alma mater but not explicit per-person role/college line for Nakul. Needs manual confirmation.
+Postman,Abhinav Asthana,CEO,BITS Pilani,https://en.wikipedia.org/wiki/Postman_(software),Y,,Y,Wikipedia/Postman sources identify Abhinav Asthana as CEO/co-founder; BITS Pilani not confirmed on cited source page.
 Zepto,Aadit Palicha,CEO,Stanford University,https://en.wikipedia.org/wiki/Zepto_(company),Y,Y,Y,Wikipedia Zepto: founded by 'Aadit Palicha and Kaivalya Vohra'; key people 'Aadit Palicha (CEO)'; both attended Stanford (dropped out). Checked 2026-12-06.
 Zepto,Kaivalya Vohra,Co-founder,Stanford University,https://en.wikipedia.org/wiki/Zepto_(company),Y,Y,Y,Wikipedia Zepto: co-founder; 'Palicha and Vohra ... dropped out of Stanford University'. Role changed from CTO to Co-founder because the page lists Nikhil Mittal as CTO. Checked 2026-12-06.
 Zerodha,Nithin Kamath,Founder & CEO,Bangalore Institute of Technology,https://en.wikipedia.org/wiki/Nithin_Kamath,Y,Y,Y,Wikipedia: Education 'Bangalore Institute of Technology'; 'the founder and chief executive officer (CEO) of Zerodha'. Checked 2026-12-06.
-ShareChat,Ankush Sachdeva,CEO,IIT Kanpur,https://en.wikipedia.org/wiki/ShareChat,,,,
-ShareChat,Bhanu Pratap Singh,CTO,IIT Kanpur,https://en.wikipedia.org/wiki/ShareChat,,,,
+ShareChat,Ankush Sachdeva,CEO,IIT Kanpur,https://en.wikipedia.org/wiki/ShareChat,Y,N,N,Wikipedia confirms Ankush Sachdeva as co-founder of ShareChat; CEO title and IIT Kanpur not confirmed on cited page.
+ShareChat,Bhanu Pratap Singh,CTO,IIT Kanpur,https://en.wikipedia.org/wiki/ShareChat,Y,N,N,Wikipedia confirms Bhanu Pratap Singh as co-founder of ShareChat; CTO title and IIT Kanpur not confirmed on cited page.
 Nykaa,Falguni Nayar,Founder & CEO,IIM Ahmedabad,https://en.wikipedia.org/wiki/Falguni_Nayar,Y,Y,Y,Wikipedia: Education includes 'Indian Institute of Management Ahmedabad'; 'the founder and CEO of ... Nykaa'. Checked 2026-12-06.
-Druva,Jaspreet Singh,CEO,IIT Guwahati,https://en.wikipedia.org/wiki/Druva,,,,
-Freshworks,Girish Mathrubootham,Co-founder & Executive Chairman,SASTRA University,https://alumni.sastra.edu/newsroom/news/Congratulations-Girish-Mathrubootham.dz,,,,
+Druva,Jaspreet Singh,CEO,IIT Guwahati,https://en.wikipedia.org/wiki/Druva,Y,N,N,Wikipedia confirms Jaspreet Singh as founder of Druva; CEO title and IIT Guwahati not confirmed on cited page.
+Freshworks,Girish Mathrubootham,Co-founder & Executive Chairman,SASTRA University,https://alumni.sastra.edu/newsroom/news/Congratulations-Girish-Mathrubootham.dz,Y,Y,N,SASTRA alumni newsroom confirms Girish Mathrubootham attended SASTRA; source does not state Co-founder & Executive Chairman role.
 Udaan,Amod Malviya,Co-founder,IIT Kharagpur,https://amodm.com/,Y,Y,Y,amodm.com: 'I'm also the co-founder of udaan'. College confirmed on https://amodm.com/about/ ('B.Tech ... from IIT Kharagpur'). Checked 2026-12-06.
 HealthifyMe,Tushar Vashisht,CEO,University of Pennsylvania,https://en.wikipedia.org/wiki/Tushar_Vashisht,Y,Y,Y,Wikipedia: Education 'University of Pennsylvania'; 'the co-founder and CEO of ... HealthifyMe'. Checked 2026-12-06.
 Ola Electric,Bhavish Aggarwal,Founder & CEO,IIT Bombay,https://en.wikipedia.org/wiki/Bhavish_Aggarwal,Y,Y,Y,Wikipedia: Education 'IIT Bombay (B.Tech)'; 'Founder and CEO of Ola Electric'. Checked 2026-12-06.
-Gupshup,Beerud Sheth,CEO,IIT Bombay,https://www.gupshup.io/about-us,,,,
-Innovaccer,Abhinav Shashank,CEO,IIT Kharagpur,https://innovaccer.com/about,,,,
-Chargebee,Krish Subramanian,CEO,Bharathidasan University,https://www.chargebee.com/company/,,,,
-Unacademy,Gaurav Munjal,CEO,NMIMS Mumbai,https://en.wikipedia.org/wiki/Unacademy,,,,
+Gupshup,Beerud Sheth,CEO,IIT Bombay,https://www.gupshup.io/about-us,Y,N,N,Gupshup about page names Beerud Sheth as co-founder/leadership; CEO title and IIT Bombay not explicitly confirmed on fetched page text.
+Innovaccer,Abhinav Shashank,CEO,IIT Kharagpur,https://innovaccer.com/about,Y,N,Y,Innovaccer about page names Abhinav Shashank as CEO & Co-Founder; IIT Kharagpur not confirmed on cited page.
+Chargebee,Krish Subramanian,CEO,Bharathidasan University,https://www.chargebee.com/company/,Y,N,Y,Chargebee company/about page names Krish Subramanian as CEO & Co-Founder; Bharathidasan University not confirmed on cited page.
+Unacademy,Gaurav Munjal,CEO,NMIMS Mumbai,https://en.wikipedia.org/wiki/Unacademy,Y,N,Y,Wikipedia states Gaurav Munjal is co-founder and CEO of Unacademy; NMIMS Mumbai not confirmed on cited page.
 CRED,Kunal Shah,Founder,"Wilson College, Mumbai",https://en.wikipedia.org/wiki/Kunal_Shah,Y,Y,Y,"Wikipedia: Education 'Wilson College, Mumbai (BA)'; 'founding CRED' and 'co-founding Freecharge'. Checked 2026-12-06."
 Zomato,Deepinder Goyal,Founder & CEO,IIT Delhi,https://en.wikipedia.org/wiki/Deepinder_Goyal,Y,Y,Y,"Zomato page: Founders include Deepinder Goyal, key people 'Deepinder Goyal (CEO & MD)'. College confirmed separately on https://en.wikipedia.org/wiki/IIT_Delhi ('Deepinder Goyal, co-founder, Zomato'). Checked 2026-12-06."
-Swiggy,Sriharsha Majety,Co-founder & CEO,BITS Pilani,https://en.wikipedia.org/wiki/Swiggy,,,,
-Ather Energy,Tarun Mehta,CEO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,,,,
-Ather Energy,Swapnil Jain,CTO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,,,,
+Swiggy,Sriharsha Majety,Co-founder & CEO,BITS Pilani,https://en.wikipedia.org/wiki/Swiggy,Y,N,N,Wikipedia lists Sriharsha Majety as founder; Co-founder & CEO title and BITS Pilani not confirmed on cited page.
+Ather Energy,Tarun Mehta,CEO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,Y,N,N,Wikipedia lists Tarun Mehta as co-founder; CEO title and IIT Madras not confirmed on cited page.
+Ather Energy,Swapnil Jain,CTO,IIT Madras,https://en.wikipedia.org/wiki/Ather_Energy,Y,N,N,Wikipedia lists Swapnil Jain as co-founder; CTO title and IIT Madras not confirmed on cited page.
 PhonePe,Sameer Nigam,CEO,University of Mumbai,https://en.wikipedia.org/wiki/PhonePe,,,,
-Sarvam AI,Vivek Raghavan,Co-founder,IIT Delhi,https://en.wikipedia.org/wiki/Sarvam_AI,,,,
-Sarvam AI,Pratyush Kumar,Co-founder,IIT Bombay,https://en.wikipedia.org/wiki/Sarvam_AI,,,,
-Khatabook,Ravish Naresh,CEO,IIT Bombay,https://www.ycombinator.com/companies/khatabook,,,,
+Sarvam AI,Vivek Raghavan,Co-founder,IIT Delhi,https://en.wikipedia.org/wiki/Sarvam_AI,Y,N,Y,Wikipedia lists Vivek Raghavan as co-founder of Sarvam AI; IIT Delhi not confirmed on cited page.
+Sarvam AI,Pratyush Kumar,Co-founder,IIT Bombay,https://en.wikipedia.org/wiki/Sarvam_AI,Y,N,Y,Wikipedia lists Pratyush Kumar as co-founder of Sarvam AI; IIT Bombay not confirmed on cited page.
+Khatabook,Ravish Naresh,CEO,IIT Bombay,https://www.ycombinator.com/companies/khatabook,Y,N,Y,YC company page names Ravish Naresh as Co-Founder; IIT Bombay not confirmed on cited page.
 Clear,Archit Gupta,CEO,IIT Guwahati,https://www.ycombinator.com/companies/clear,,,,
 Smallcase,Vasanth Kamath,CEO,IIT Kharagpur,https://www.smallcase.com/about/,,,,
-Urban Company,Abhiraj Singh Bhal,CEO,IIT Kanpur,https://en.wikipedia.org/wiki/Urban_Company,,,,
+Urban Company,Abhiraj Singh Bhal,CEO,IIT Kanpur,https://en.wikipedia.org/wiki/Urban_Company,Y,N,N,Wikipedia lists Abhiraj Singh Bhal as co-founder; CEO title and IIT Kanpur not confirmed on cited page.
 Urban Company,Varun Khaitan,COO,IIT Kanpur,https://en.wikipedia.org/wiki/Urban_Company,,,,
-Sprinto,Girish Redekar,CEO,IIT Madras,https://www.sprinto.com/about-us/,,,,
-Sprinto,Raghuveer Kancherla,COO,IIT Madras,https://www.sprinto.com/about-us/,,,,
+Sprinto,Girish Redekar,CEO,IIT Madras,https://www.sprinto.com/about-us/,,,,Automated fetch blocked (403) for sprinto.com/about-us; needs manual source verification.
+Sprinto,Raghuveer Kancherla,COO,IIT Madras,https://www.sprinto.com/about-us/,,,,Automated fetch blocked (403) for sprinto.com/about-us; needs manual source verification.
 Zoho,Sridhar Vembu,Co-founder & Chief Scientist,IIT Madras,https://en.wikipedia.org/wiki/Sridhar_Vembu,Y,Y,Y,Wikipedia: Education 'IIT Madras (BTech)'; Title 'Co-founder and chief scientist of Zoho Corporation'. Checked 2026-12-06.
