@@ -10,7 +10,7 @@ from http.server import ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from reachout_backend import Handler  # noqa: E402
+from lib.reachout_backend import Handler  # noqa: E402
 
 
 class ServerResumeTests(unittest.TestCase):
