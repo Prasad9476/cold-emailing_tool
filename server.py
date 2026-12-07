@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path.replace("//", "/")
-        if path == "/api/email-config":
+        if path in ("/api/email-config", "/api/email_config"):
             c = config()
             self.send_json(200, {"testMode": True, "configured": bool(c["host"] and c["user"] and c["password"] and c["sender"] and c["recipient"]), "recipient": c["recipient"]})
         elif path == "/":
@@ -102,13 +102,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path.replace("//", "/")
-        if path == "/api/parse-resume":
+        if path in ("/api/parse-resume", "/api/parse_resume"):
             if self._rate_limited("parse", limit=30, window=60):
                 self.send_json(429, {"ok": False, "error": "Too many requests. Please wait a minute and try again."})
                 return
             self.parse_resume_request()
             return
-        if path != "/api/test-email":
+        if path not in ("/api/test-email", "/api/test_email"):
             self.send_json(404, {"error": "Not found"})
             return
         if self._rate_limited("email", limit=5, window=60):

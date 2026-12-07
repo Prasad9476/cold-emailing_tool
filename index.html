@@ -469,7 +469,7 @@ function bg() {
       try {
         const dataUrl = String(r.result || "");
         const content = dataUrl.includes(",") ? dataUrl.split(",", 2)[1] : "";
-        const response = await fetch(API() + "/api/parse-resume", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({filename:file.name, mime:file.type || allowed[ext], content})});
+        const response = await fetch(API() + "/api/parse_resume", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({filename:file.name, mime:file.type || allowed[ext], content})});
         let result = {};
         try { result = await response.json(); } catch (error) {}
         if (!response.ok) {
@@ -738,7 +738,7 @@ function mail() {
   </div>`;
 
   $("#ang").onchange = e => { st.angle = e.target.value; st.draft = buildDraft(o, st.angle); save(); mail(); };
-  fetch(API() + "/api/email-config").then(r => r.json()).then(c => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = c.configured ? `<span class="badge ok">Configured</span> Test recipient: ${esc(c.recipient)}` : `<span class="badge">Not configured</span> Start server.py with SMTP environment variables to enable sending.`; }).catch(() => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = `<span class="badge">Backend unavailable</span> Start server.py locally, or use the mail-app fallback on a static host.`; });
+  fetch(API() + "/api/email_config").then(r => r.json()).then(c => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = c.configured ? `<span class="badge ok">Configured</span> Test recipient: ${esc(c.recipient)}` : `<span class="badge">Not configured</span> Start server.py with SMTP environment variables to enable sending.`; }).catch(() => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = `<span class="badge">Backend unavailable</span> Start server.py locally, or use the mail-app fallback on a static host.`; });
   $("#regen").onclick = () => { st.draft = buildDraft(o, st.angle); save(); mail(); };
   $("#reval").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); mail(); };
   $("#saveDraft").onclick = () => {
@@ -782,7 +782,7 @@ async function sendTest(o) {
   const button = $("#sendTest");
   if (button) { button.disabled = true; button.textContent = "Sending test..."; }
   try {
-    const r = await fetch(API() + "/api/test-email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
+    const r = await fetch(API() + "/api/test_email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
     let result = {};
     try { result = await r.json(); } catch (error) {}
     if (!r.ok) {
