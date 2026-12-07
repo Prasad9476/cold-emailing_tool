@@ -404,7 +404,7 @@ function bg() {
   $("#v").innerHTML = `
   <div class="card">
     <b>Add your background</b>
-    <div class="mut">Paste CV text, upload a PDF, DOCX, or TXT resume, or load a sample CV. Uploaded files are checked for type, size, corruption, and selectable text.</div>
+    <div class="mut">Paste CV text, upload a PDF, DOCX, or TXT resume, or load a sample CV. Uploaded files are checked for type, size, corruption, and selectable text. PDF/DOCX parsing needs the local backend (<code>python server.py</code>); TXT/paste works on the hosted demo.</div>
     <label for="cv">CV text</label>
     <textarea id="cv" rows="7" placeholder="Paste your resume or short bio here...">${esc(p.cv)}</textarea>
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -478,7 +478,12 @@ function bg() {
           alert("The resume backend was unavailable, so TXT text was loaded locally. Structured PDF/DOCX parsing requires server.py.");
           bg();
         } else {
-          alert(error.message || "Resume parsing failed. You can paste the resume text manually.");
+          const unreachable = error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(error && error.message || ""));
+          if (unreachable) {
+            alert("Could not reach the resume backend at " + API() + ". PDF/DOCX parsing needs server.py running locally (python server.py). On the hosted demo, paste your CV text or upload a .txt file instead.");
+          } else {
+            alert(error.message || "Resume parsing failed. You can paste the resume text manually.");
+          }
         }
       }
     };
