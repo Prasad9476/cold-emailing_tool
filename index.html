@@ -494,7 +494,8 @@ function bg() {
         } else {
           const unreachable = error.backendUnavailable || error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(error && error.message || ""));
           if (unreachable) {
-            alert("Could not reach the resume backend at " + API() + ". PDF/DOCX parsing needs server.py running locally (python server.py). On the hosted demo, paste your CV text or upload a .txt file instead.");
+            const backendAddress = API() || "the hosted demo";
+            alert("Could not reach the resume backend at " + backendAddress + ". PDF/DOCX parsing needs the Vercel API deployment or server.py running locally (python server.py). On the hosted demo, paste your CV text or upload a .txt file instead.");
           } else {
             alert(error.message || "Resume parsing failed. You can paste the resume text manually.");
           }
