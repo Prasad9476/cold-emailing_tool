@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "Not found"})
 
     def do_POST(self):
-        path = urlparse(self.path).path
+        path = urlparse(self.path).path.replace("//", "/")
         if path == "/api/parse-resume":
             if self._rate_limited("parse", limit=30, window=60):
                 self.send_json(429, {"ok": False, "error": "Too many requests. Please wait a minute and try again."})

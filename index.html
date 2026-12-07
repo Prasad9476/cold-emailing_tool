@@ -259,7 +259,7 @@ try {
   }
 } catch (e) {}
 const save = () => { try { localStorage.setItem("rch_v2", JSON.stringify(st)); } catch (e) {} };
-const API = () => window.REACHOUT_API || "http://localhost:8000";
+const API = () => (window.REACHOUT_API || "http://localhost:8000").replace(/\/+$/, "");
 
 function applyStructuredResume(profile) {
   const p = st.p;
