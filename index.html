@@ -259,7 +259,16 @@ try {
   }
 } catch (e) {}
 const save = () => { try { localStorage.setItem("rch_v2", JSON.stringify(st)); } catch (e) {} };
-const API = () => (window.REACHOUT_API || "http://localhost:8000").replace(/\/+$/, "");
+// The Vercel deployment is a static frontend. Only use the Python backend by
+// default during local development; otherwise an omitted REACHOUT_API must
+// stay same-origin instead of trying to fetch localhost from the visitor's PC.
+const API = () => {
+  if (window.REACHOUT_API) return String(window.REACHOUT_API).replace(/\/+$/, "");
+  const host = window.location.hostname;
+  return window.location.protocol === "file:" || host === "localhost" || host === "127.0.0.1"
+    ? "http://localhost:8000"
+    : "";
+};
 
 function applyStructuredResume(profile) {
   const p = st.p;
@@ -461,8 +470,13 @@ function bg() {
         const dataUrl = String(r.result || "");
         const content = dataUrl.includes(",") ? dataUrl.split(",", 2)[1] : "";
         const response = await fetch(API() + "/api/parse-resume", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({filename:file.name, mime:file.type || allowed[ext], content})});
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Resume parsing failed.");
+        let result = {};
+        try { result = await response.json(); } catch (error) {}
+        if (!response.ok) {
+          const backendError = new Error(result.error || `Resume backend returned HTTP ${response.status}.`);
+          backendError.backendUnavailable = true;
+          throw backendError;
+        }
         $("#cv").value = result.text || "";
         applyStructuredResume(result.profile);
         st.p.cv = result.text || "";
@@ -478,7 +492,7 @@ function bg() {
           alert("The resume backend was unavailable, so TXT text was loaded locally. Structured PDF/DOCX parsing requires server.py.");
           bg();
         } else {
-          const unreachable = error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(error && error.message || ""));
+          const unreachable = error.backendUnavailable || error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(error && error.message || ""));
           if (unreachable) {
             alert("Could not reach the resume backend at " + API() + ". PDF/DOCX parsing needs server.py running locally (python server.py). On the hosted demo, paste your CV text or upload a .txt file instead.");
           } else {
@@ -768,12 +782,18 @@ async function sendTest(o) {
   if (button) { button.disabled = true; button.textContent = "Sending test..."; }
   try {
     const r = await fetch(API() + "/api/test-email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
-    const result = await r.json();
+    let result = {};
+    try { result = await r.json(); } catch (error) {}
+    if (!r.ok) {
+      const backendError = new Error(result.error || `Email backend returned HTTP ${r.status}.`);
+      backendError.backendUnavailable = true;
+      throw backendError;
+    }
     if (!r.ok || !result.ok) throw new Error(result.error || "SMTP send failed");
     logEntry(o, "Test Sent");
     alert("Test email sent successfully to your configured test recipient.");
   } catch (e) {
-    const offline = e instanceof TypeError;   // fetch could not reach the backend (e.g. hosted static page)
+    const offline = e.backendUnavailable || e instanceof TypeError;   // backend is optional on the hosted static page
     if (offline && confirm("The SMTP test backend is not reachable (it only runs locally with server.py). Open your mail app with this draft addressed to YOUR OWN email instead?")) {
       logEntry(o, "Draft");
       if (button) { button.disabled = false; button.textContent = "Test send to myself"; }
