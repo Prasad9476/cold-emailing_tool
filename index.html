@@ -469,7 +469,7 @@ function bg() {
       try {
         const dataUrl = String(r.result || "");
         const content = dataUrl.includes(",") ? dataUrl.split(",", 2)[1] : "";
-        const response = await fetch(API() + "/api/parse_resume", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({filename:file.name, mime:file.type || allowed[ext], content})});
+        const response = await fetch(API() + "/api/parse-resume", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({filename:file.name, mime:file.type || allowed[ext], content})});
         let result = {};
         try { result = await response.json(); } catch (error) {}
         if (!response.ok) {
