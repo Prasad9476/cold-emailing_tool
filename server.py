@@ -85,11 +85,14 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        if urlparse(self.path).path == "/api/email-config":
+        path = urlparse(self.path).path.replace("//", "/")
+        if path == "/api/email-config":
             c = config()
             self.send_json(200, {"testMode": True, "configured": bool(c["host"] and c["user"] and c["password"] and c["sender"] and c["recipient"]), "recipient": c["recipient"]})
+        elif path == "/":
+            self.send_json(200, {"ok": True, "service": "reachout-backend", "endpoints": ["/api/email-config", "POST /api/parse-resume", "POST /api/test-email"]})
         else:
-            self.send_json(404, {"error": "Not found"})
+            self.send_json(404, {"error": "Not found", "path": path})
 
     def do_POST(self):
         path = urlparse(self.path).path.replace("//", "/")
