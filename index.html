@@ -439,7 +439,7 @@ function bg() {
   $("#v").innerHTML = `
   <div class="card">
     <b>Add your background</b>
-    <div class="mut">Paste CV text, upload a PDF, DOCX, or TXT resume, or load a sample CV. Uploaded files are checked for type, size, corruption, and selectable text. PDF/DOCX parsing needs the local backend (<code>python server.py</code>); TXT/paste works on the hosted demo.</div>
+    <div class="mut">Paste CV text, upload a PDF, DOCX, or TXT resume, or load a sample CV. Uploaded files are checked for type, size, corruption, and selectable text. PDF/DOCX files are parsed in your browser; the optional backend adds server-side parsing and SMTP test delivery.</div>
     <label for="cv">CV text</label>
     <textarea id="cv" rows="7" placeholder="Paste your resume or short bio here...">${esc(p.cv)}</textarea>
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -515,7 +515,7 @@ function bg() {
           st.p.cv = text;
           extract(text);
           save();
-          alert("The resume backend was unavailable, so TXT text was loaded locally. Structured PDF/DOCX parsing requires server.py.");
+          alert("The resume backend was unavailable, so TXT text was loaded locally. PDF/DOCX files can still be processed in your browser.");
           bg();
         } else {
           try {
@@ -774,7 +774,7 @@ function mail() {
   </div>`;
 
   $("#ang").onchange = e => { st.angle = e.target.value; st.draft = buildDraft(o, st.angle); save(); mail(); };
-  fetch(API() + "/api/email_config").then(r => r.json()).then(c => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = c.configured ? `<span class="badge ok">Configured</span> Test recipient: ${esc(c.recipient)}` : `<span class="badge">Not configured</span> Start server.py with SMTP environment variables to enable sending.`; }).catch(() => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = `<span class="badge">Backend unavailable</span> Start server.py locally, or use the mail-app fallback on a static host.`; });
+  fetch(API() + "/api/email-config").then(r => r.json()).then(c => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = c.configured ? `<span class="badge ok">Configured</span> Test recipient: ${esc(c.recipient)}` : `<span class="badge">Not configured</span> Configure the backend SMTP environment variables to enable sending.`; }).catch(() => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = `<span class="badge">Backend unavailable</span> Browser fallback and mail-app fallback remain available.`; });
   $("#regen").onclick = () => { st.draft = buildDraft(o, st.angle); save(); mail(); };
   $("#reval").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); mail(); };
   $("#saveDraft").onclick = () => {
@@ -818,7 +818,7 @@ async function sendTest(o) {
   const button = $("#sendTest");
   if (button) { button.disabled = true; button.textContent = "Sending test..."; }
   try {
-    const r = await fetch(API() + "/api/test_email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
+    const r = await fetch(API() + "/api/test-email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
     let result = {};
     try { result = await r.json(); } catch (error) {}
     if (!r.ok) {
@@ -831,7 +831,7 @@ async function sendTest(o) {
     alert("Test email sent successfully to your configured test recipient.");
   } catch (e) {
     const offline = e.backendUnavailable || e instanceof TypeError;   // backend is optional on the hosted static page
-    if (offline && confirm("The SMTP test backend is not reachable (it only runs locally with server.py). Open your mail app with this draft addressed to YOUR OWN email instead?")) {
+    if (offline && confirm("The SMTP test backend is not reachable. Open your mail app with this draft addressed to YOUR OWN email instead?")) {
       logEntry(o, "Draft");
       if (button) { button.disabled = false; button.textContent = "Test send to myself"; }
       location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);

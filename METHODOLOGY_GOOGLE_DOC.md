@@ -73,17 +73,17 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 ## Tools and AI used
 
 - **AI Coding Assistants:** Gemini 4 (Antigravity) for the initial single-file app scaffold, compiling the startup/founder dataset, and a QA/security/performance audit pass; OpenCode for independent verification of the dataset, founder source URLs, the automated tests, and the documentation. All AI output was reviewed, corrected, and re-tested locally; the shipped app contains no AI-generated runtime code paths and makes no model calls.
-- **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services so discovery, matching and drafting work on static hosting without credentials. PDF/DOCX parsing and SMTP test delivery are optional and need the local `server.py` backend; without it the hosted page falls back to pasted/TXT CVs and a `mailto:` test draft addressed to the user's own email.
+- **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services. PDF/DOCX parsing runs in the browser with PDF.js/Mammoth and can use the optional `lib/reachout_backend.py` API; SMTP test delivery uses the backend or a `mailto:` fallback.
 
 ---
 
 ## Tech stack and architecture
 
 - **Frontend:** Single-file static web application (`index.html`) using semantic HTML, CSS custom properties (with automatic dark mode), and vanilla JavaScript.
-- **Persistence:** Browser `localStorage` (`rch_v2` key) — no database. CV text stays in the browser unless the user uploads a PDF/DOCX, in which case the file is sent to the user's own `server.py` backend (localhost by default) for parsing and is not stored.
+- **Persistence:** Browser `localStorage` (`rch_v2` key) — no database. CV text and browser-parsed PDF/DOCX content stay in the browser; when the optional backend is used, the upload is parsed and not stored.
 - **Verification Script:** Python 3 standard library (`subprocess`, `smtplib`, `socket`, `datetime`) in `email_check.py`.
-- **Hosting:** The UI is a single static `index.html` (GitHub Pages at zero cost). `server.py` (resume parsing and SMTP test send) is optional and runs locally; GitHub Pages cannot run it, so the hosted demo uses the TXT/paste and `mailto:` fallbacks.
-- **Safety Architecture:** Test sending uses `server.py`; the backend allows only `REACHOUT_TEST_RECIPIENT` and never accepts a founder address.
+- **Hosting:** The UI is a single static `index.html`; the optional `lib/reachout_backend.py` provides resume parsing and SMTP test sending. Browser PDF/DOCX parsing works on static hosting, while SMTP requires a backend or `mailto:` fallback.
+- **Safety Architecture:** Test sending uses `lib/reachout_backend.py`; the backend allows only `REACHOUT_TEST_RECIPIENT` and never accepts a founder address.
 
 ---
 
@@ -102,7 +102,7 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 2. **Rule-based resume parsing:** PDF, DOCX, and TXT extraction is available through the optional Python backend using PyMuPDF and python-docx. Scanned PDFs without a text layer are rejected with a manual-upload message; semantic embeddings remain out of scope.
 3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified. The app stores founder email as `Not Available` unless legitimately sourced.
 4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.
-5. **Test-only outreach tracking:** `server.py` sends only to `REACHOUT_TEST_RECIPIENT`; successful provider confirmation is recorded as `Test Sent`, failures as `Failed`, and drafts as `Draft`. Real founder sending is intentionally not implemented.
+5. **Test-only outreach tracking:** `lib/reachout_backend.py` sends only to `REACHOUT_TEST_RECIPIENT`; successful provider confirmation is recorded as `Test Sent`, failures as `Failed`, and drafts as `Draft`. Real founder sending is intentionally not implemented.
 
 ## Test-email deployment and cost
 

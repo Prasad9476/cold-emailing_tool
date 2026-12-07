@@ -18,18 +18,29 @@ A lightweight cold-outreach tool for Indian startup founders. Discovery remains 
 
 The static UI needs no API keys. PDF/DOCX parsing and SMTP test delivery use the optional Python backend and environment variables.
 
+### Deployment API
+
+The repository contains the deployed API under `api/`:
+
+- `api/parse_resume.py` — `POST /api/parse-resume`
+- `api/email_config.py` — `GET /api/email-config`
+- `api/test_email.py` — `POST /api/test-email`
+- `lib/reachout_backend.py` — shared request handling and parsing logic
+
+Vercel uses `vercel.json` to build these Python functions alongside the static `index.html` frontend. If the API is unavailable, PDF/DOCX parsing falls back to browser-based parsing; SMTP falls back to a personal `mailto:` draft.
+
 1. Clone this repository
 2. Install backend dependencies: `python -m pip install -r requirements.txt`
 3. Start the backend (default port 8000): `python lib/reachout_backend.py`.
 4. In a second terminal, serve the frontend on a different port: `python -m http.server 5500`, then open `http://localhost:5500/`.
-5. Enter your background or upload a PDF/DOCX/TXT resume, review the extracted fields, rank founders, inspect a profile, and test-send only to yourself. If you serve the frontend from a different origin, set `REACHOUT_ALLOWED_ORIGIN` before starting `server.py`.
+5. Enter your background or upload a PDF/DOCX/TXT resume, review the extracted fields, rank founders, inspect a profile, and test-send only to yourself. PDF/DOCX files are parsed in the browser when the API is unavailable; set `REACHOUT_ALLOWED_ORIGIN` before starting `lib/reachout_backend.py` when using the backend.
 
 ### Static hosting (discovery only)
 
 1. Create a new **public** repository on GitHub (leave it empty).
 2. From this folder: `git remote add origin https://github.com/<you>/<repo>.git` then `git push -u origin main`.
 3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → **Save**.
-4. The app goes live at `https://<you>.github.io/<repo>/`. GitHub Pages cannot run `server.py`; test sending requires a separate backend host.
+4. The app goes live at `https://<you>.github.io/<repo>/`. GitHub Pages cannot run `lib/reachout_backend.py`; browser parsing works, while SMTP test sending requires a separate backend host.
 
 ### Safe SMTP test mode
 
@@ -42,7 +53,7 @@ $env:REACHOUT_SMTP_USER="your-account@example.com"
 $env:REACHOUT_SMTP_PASSWORD="your-app-password"
 $env:REACHOUT_SMTP_FROM="your-account@example.com"
 $env:REACHOUT_TEST_RECIPIENT="your-account@example.com"
-python server.py
+python lib/reachout_backend.py
 ```
 
 Use an app password/provider token, never a normal account password. Credentials stay server-side. The endpoint rejects every recipient other than the configured test recipient and never sends to founder records.
@@ -82,7 +93,7 @@ Set `REACHOUT_API` in the frontend deployment configuration when the backend is 
 
 ```bash
 npm install            # only needed for the browser-less smoke tests (jsdom)
-npm test                # 13 app checks + 7 mocked script tests
+npm test                # 13 JavaScript checks + 14 Python tests = 27 tests
 python -m unittest tests.test_resume tests.test_server -v  # upload API, PDF/DOCX/TXT extraction, and parser tests
 python tools/make_source_checklist.py   # regenerate SOURCE_CHECK.csv from index.html
 python tools/apply_source_check.py      # flags the checked (all-Y) founders; re-run after you verify more

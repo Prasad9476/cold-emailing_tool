@@ -4,7 +4,7 @@
   "private": true,
   "description": "Browser-only cold-outreach tool for Indian startup founders",
   "scripts": {
-    "test": "node tests/smoke.test.js && python tests/test_email_check.py -v"
+    "test": "node tests/smoke.test.js && python -m unittest discover -s tests -p \"test_*.py\" -v"
   },
   "devDependencies": {
     "jsdom": "^25.0.0",
