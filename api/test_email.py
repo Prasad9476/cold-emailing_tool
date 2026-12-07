@@ -1,6 +1,6 @@
 """Vercel entry point for the test email endpoint."""
 
-from server import Handler
+from reachout_backend import Handler
 
 
 class handler(Handler):

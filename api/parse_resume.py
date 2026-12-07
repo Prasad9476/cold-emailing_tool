@@ -1,6 +1,6 @@
 """Vercel entry point for the resume parsing endpoint."""
 
-from server import Handler
+from reachout_backend import Handler
 
 
 class handler(Handler):

@@ -1,6 +1,6 @@
 """Vercel entry point for the email configuration endpoint."""
 
-from server import Handler
+from reachout_backend import Handler
 
 
 class handler(Handler):

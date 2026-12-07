@@ -1,6 +1,6 @@
 # Reachout — Cold-Emailing Tool (Proofr Assignment)
 
-A lightweight cold-outreach tool for Indian startup founders. Discovery remains static and uses `localStorage`; safe test sending is handled by the optional Python stdlib backend in `server.py`.
+A lightweight cold-outreach tool for Indian startup founders. Discovery remains static and uses `localStorage`; safe test sending is handled by the optional Python stdlib backend in `reachout_backend.py`.
 
 **Live app:** [cold-emailingtool.vercel.app](https://cold-emailingtool.vercel.app)<br>
 **Repository:** [github.com/Prasad9476/cold-emailing_tool](https://github.com/Prasad9476/cold-emailing_tool)<br>
@@ -20,7 +20,7 @@ The static UI needs no API keys. PDF/DOCX parsing and SMTP test delivery use the
 
 1. Clone this repository
 2. Install backend dependencies: `python -m pip install -r requirements.txt`
-3. Start the backend (default port 8000): `python server.py`.
+3. Start the backend (default port 8000): `python reachout_backend.py`.
 4. In a second terminal, serve the frontend on a different port: `python -m http.server 5500`, then open `http://localhost:5500/`.
 5. Enter your background or upload a PDF/DOCX/TXT resume, review the extracted fields, rank founders, inspect a profile, and test-send only to yourself. If you serve the frontend from a different origin, set `REACHOUT_ALLOWED_ORIGIN` before starting `server.py`.
 
@@ -52,7 +52,7 @@ Set `REACHOUT_API` in the frontend deployment configuration when the backend is 
 ## Files
 
 - `index.html` — Single-file discovery, ranking, drafting and tracker web application
-- `server.py` — Test-only SMTP backend; environment variables are required
+- `reachout_backend.py` — Test-only SMTP backend; environment variables are required
 - `resume_extract.py` — Bounded PDF/DOCX/TXT extraction with MIME, extension, size, corruption, and empty-file checks
 - `resume_parser.py` — Rule-based structured extraction for personal details, education, experience, skills, and interests
 - `requirements.txt` — PyMuPDF and python-docx backend dependencies
