@@ -566,7 +566,7 @@ function ppl() {
     </div>`;
     $("#goBg").onclick = () => go(0);
     $("#sampleRank").onclick = () => {
-      st.p = {name:"",email:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:SAMPLE_CV};
+      st.p = {name:"",email:"",phone:"",college:"",city:"",skills:"",interests:"",target:"software intern",cv:SAMPLE_CV,resumeData:null};
       extract(SAMPLE_CV);
       save();
       ppl();
@@ -609,7 +609,7 @@ function pick(id, name) {
   st.sel = {id, name};
   st.draft = null;
   save();
-  go(2);
+  go(3);
 }
 
 function cur() {
@@ -738,7 +738,7 @@ function mail() {
   </div>`;
 
   $("#ang").onchange = e => { st.angle = e.target.value; st.draft = buildDraft(o, st.angle); save(); mail(); };
-  fetch((window.REACHOUT_API || "http://localhost:8000") + "/api/email-config").then(r => r.json()).then(c => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = c.configured ? `<span class="badge ok">Configured</span> Test recipient: ${esc(c.recipient)}` : `<span class="badge">Not configured</span> Start server.py with SMTP environment variables to enable sending.`; }).catch(() => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = `<span class="badge">Backend unavailable</span> No email was sent.`; });
+  fetch(API() + "/api/email-config").then(r => r.json()).then(c => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = c.configured ? `<span class="badge ok">Configured</span> Test recipient: ${esc(c.recipient)}` : `<span class="badge">Not configured</span> Start server.py with SMTP environment variables to enable sending.`; }).catch(() => { if ($("#smtpStatus")) $("#smtpStatus").innerHTML = `<span class="badge">Backend unavailable</span> Start server.py locally, or use the mail-app fallback on a static host.`; });
   $("#regen").onclick = () => { st.draft = buildDraft(o, st.angle); save(); mail(); };
   $("#reval").onclick = () => { st.draft = {sub:$("#sb").value, body:$("#bd").value}; save(); mail(); };
   $("#saveDraft").onclick = () => {
@@ -780,9 +780,9 @@ async function sendTest(o) {
   const sub = String(st.draft.sub || "").replace(/[\r\n]+/g, " ").trim();
   const body = String(st.draft.body || "");
   const button = $("#sendTest");
-  if (button) { button.disabled = true; button.textContent = "Sending test…"; }
+  if (button) { button.disabled = true; button.textContent = "Sending test..."; }
   try {
-    const r = await fetch((window.REACHOUT_API || "http://localhost:8000") + "/api/test-email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
+    const r = await fetch(API() + "/api/test-email", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({to:email, subject:sub, body, founder:o.f.n, startup:o.s.n})});
     const result = await r.json();
     if (!r.ok || !result.ok) throw new Error(result.error || "SMTP send failed");
     logEntry(o, "Test Sent");
@@ -790,7 +790,7 @@ async function sendTest(o) {
   } catch (e) {
     const offline = e instanceof TypeError;   // fetch could not reach the backend (e.g. hosted static page)
     if (offline && confirm("The SMTP test backend is not reachable (it only runs locally with server.py). Open your mail app with this draft addressed to YOUR OWN email instead?")) {
-      logEntry(o, "Test Sent");
+      logEntry(o, "Draft");
       location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
     } else {
       logEntry(o, "Failed");

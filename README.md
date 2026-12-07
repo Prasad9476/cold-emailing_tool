@@ -8,7 +8,7 @@ A lightweight cold-outreach tool for Indian startup founders. Discovery remains 
 
 ## What It Does
 
-1. **Background** — Paste CV text, upload a `.txt` resume, or click **Load sample CV**. Rule-based extraction pulls name, email, college (with alias normalization like `IITB` -> `IIT Bombay`), city, skills, and interests into an editable panel.
+1. **Background** — Paste CV text, upload a PDF/DOCX/TXT resume, or click **Load sample CV**. Extraction pulls name, email, college (with alias normalization like `IITB` -> `IIT Bombay`), city, skills, and interests into an editable panel.
 2. **Startups / People** — Searches, filters and sorts **50 Indian startups with 59 linked founder records** using public source links, official domains, industry, location and stage. Ranking uses deterministic overlap weights plus a startup rubric score.
 3. **Profile** — Displays founder background, startup description, public source links, shared points, email status, and real MX / catch-all domain signals from `email_check.py`.
 4. **Email** — Generates a short draft from stored facts, labels founder email as **Not Available** unless legitimately sourced, and sends test mail only through the backend SMTP endpoint to `REACHOUT_TEST_RECIPIENT`.
@@ -20,9 +20,9 @@ The static UI needs no API keys. PDF/DOCX parsing and SMTP test delivery use the
 
 1. Clone this repository
 2. Install backend dependencies: `python -m pip install -r requirements.txt`
-3. Start the backend: `python server.py`.
-4. In a second terminal, serve the frontend: `python -m http.server 8000`, then open `http://localhost:8000/`.
-5. Enter your background or upload a PDF/DOCX/TXT resume, review the extracted fields, rank founders, inspect a profile, and test-send only to yourself.
+3. Start the backend (default port 8000): `python server.py`.
+4. In a second terminal, serve the frontend on a different port: `python -m http.server 5500`, then open `http://localhost:5500/`.
+5. Enter your background or upload a PDF/DOCX/TXT resume, review the extracted fields, rank founders, inspect a profile, and test-send only to yourself. If you serve the frontend from a different origin, set `REACHOUT_ALLOWED_ORIGIN` before starting `server.py`.
 
 ### Static hosting (discovery only)
 

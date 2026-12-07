@@ -29,7 +29,7 @@ Each startup was evaluated on five criteria (0–2 points each):
 4. **Founder track record (0–2):** Technical depth or repeat execution.
 5. **Early-career & intern learning value (0–2):** High ownership, fast-shipping teams, or strong mentorship density.
 
-All 30 kept startups scored **7–9 / 10**, with a concise one-line rationale stored per startup.
+All 50 curated startups scored **7–9 / 10**, with a concise one-line rationale stored per startup.
 
 ---
 
