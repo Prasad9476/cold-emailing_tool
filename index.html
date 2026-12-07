@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reachout: Cold Outreach to Indian Startup Founders</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <style>
 :root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#e3e3dc;--ac:#1f6f5c;--ac2:#e6f3ef;--wr:#b45309;--wrbg:#fef3c7;--ok:#166534;--okbg:#dcfce7}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecece6;--mut:#9a9a92;--card:#1d1d1b;--bd:#33332f;--ac:#4fc3a1;--ac2:#163029;--wr:#f0a04b;--wrbg:#3a2710;--ok:#6ee7b7;--okbg:#132f22}}
@@ -270,6 +272,30 @@ const API = () => {
     : "";
 };
 
+async function readResumeLocally(file, ext) {
+  const buffer = await file.arrayBuffer();
+  if (ext === ".docx" && window.mammoth) {
+    const result = await window.mammoth.extractRawText({arrayBuffer: buffer});
+    const text = String(result.value || "").trim();
+    if (!text) throw new Error("No selectable text was found in this Word document.");
+    return text;
+  }
+  if (ext === ".pdf" && window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf = await window.pdfjsLib.getDocument({data: new Uint8Array(buffer)}).promise;
+    const pages = [];
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const content = await page.getTextContent();
+      pages.push(content.items.map(item => item.str || "").join(" "));
+    }
+    const text = pages.join("\n\n").trim();
+    if (!text) throw new Error("No selectable text was found in this PDF. Scanned PDFs need OCR.");
+    return text;
+  }
+  throw new Error("Browser document parsing is unavailable.");
+}
+
 function applyStructuredResume(profile) {
   const p = st.p;
   p.resumeData = profile && typeof profile === "object" ? profile : null;
@@ -492,6 +518,16 @@ function bg() {
           alert("The resume backend was unavailable, so TXT text was loaded locally. Structured PDF/DOCX parsing requires server.py.");
           bg();
         } else {
+          try {
+            const localText = await readResumeLocally(file, ext);
+            $("#cv").value = localText;
+            st.p.cv = localText;
+            extract(localText);
+            save();
+            alert("The backend was unavailable, so the document was read securely in your browser.");
+            bg();
+            return;
+          } catch (localError) {}
           const unreachable = error.backendUnavailable || error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(error && error.message || ""));
           if (unreachable) {
             const backendAddress = API() || "the hosted demo";
