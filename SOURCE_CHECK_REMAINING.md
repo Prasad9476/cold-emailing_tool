@@ -1,4 +1,4 @@
-# Founders still to verify (23 of 39)
+# Founders still to verify (22 of 39)
 
 Open the source, confirm college and role, then set Y/N in SOURCE_CHECK.csv and run `python tools/apply_source_check.py`.
 
@@ -19,7 +19,6 @@ Open the source, confirm college and role, then set Y/N in SOURCE_CHECK.csv and 
 - **Vivek Raghavan** (Sarvam AI): IIT Delhi | https://en.wikipedia.org/wiki/Sarvam_AI
 - **Pratyush Kumar** (Sarvam AI): IIT Bombay | https://en.wikipedia.org/wiki/Sarvam_AI
 - **Ravish Naresh** (Khatabook): IIT Bombay | https://www.ycombinator.com/companies/khatabook
-- **Archit Gupta** (Clear): IIT Guwahati | https://www.ycombinator.com/companies/clear
 - **Vasanth Kamath** (Smallcase): IIT Kharagpur | https://www.smallcase.com/about/
 - **Abhiraj Singh Bhal** (Urban Company): IIT Kanpur | https://en.wikipedia.org/wiki/Urban_Company
 - **Varun Khaitan** (Urban Company): IIT Kanpur | https://en.wikipedia.org/wiki/Urban_Company
