@@ -788,8 +788,14 @@ async function sendTest(o) {
     logEntry(o, "Test Sent");
     alert("Test email sent successfully to your configured test recipient.");
   } catch (e) {
-    logEntry(o, "Failed");
-    alert("Test email was not sent: " + e.message);
+    const offline = e instanceof TypeError;   // fetch could not reach the backend (e.g. hosted static page)
+    if (offline && confirm("The SMTP test backend is not reachable (it only runs locally with server.py). Open your mail app with this draft addressed to YOUR OWN email instead?")) {
+      logEntry(o, "Test Sent");
+      location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
+    } else {
+      logEntry(o, "Failed");
+      if (!offline) alert("Test email was not sent: " + e.message);
+    }
   }
   go(5);
 }

@@ -1,4 +1,4 @@
-# Reachout — Methodology Document
+﻿# Reachout — Methodology Document
 
 ## Approach
 
@@ -71,16 +71,16 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 ## Tools and AI used
 
 - **AI Coding Assistants:** Gemini 4 (Antigravity) for the initial single-file app scaffold, compiling the startup/founder dataset, and a QA/security/performance audit pass; OpenCode for independent verification of the dataset, founder source URLs, the automated tests, and the documentation. All AI output was reviewed, corrected, and re-tested locally; the shipped app contains no AI-generated runtime code paths and makes no model calls.
-- **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services so it works reliably offline or on static hosting without credentials.
+- **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services so discovery, matching and drafting work on static hosting without credentials. PDF/DOCX parsing and SMTP test delivery are optional and need the local `server.py` backend; without it the hosted page falls back to pasted/TXT CVs and a `mailto:` test draft addressed to the user's own email.
 
 ---
 
 ## Tech stack and architecture
 
 - **Frontend:** Single-file static web application (`index.html`) using semantic HTML, CSS custom properties (with automatic dark mode), and vanilla JavaScript.
-- **Persistence:** Browser `localStorage` (`rch_v2` key) — no backend database, ensuring user CV text (PII) never leaves the user's device.
+- **Persistence:** Browser `localStorage` (`rch_v2` key) — no database. CV text stays in the browser unless the user uploads a PDF/DOCX, in which case the file is sent to the user's own `server.py` backend (localhost by default) for parsing and is not stored.
 - **Verification Script:** Python 3 standard library (`subprocess`, `smtplib`, `socket`, `datetime`) in `email_check.py`.
-- **Hosting:** None required — the app runs from a single local `index.html`; it is equally deployable to GitHub Pages or any static host at zero server cost.
+- **Hosting:** The UI is a single static `index.html` (GitHub Pages at zero cost). `server.py` (resume parsing and SMTP test send) is optional and runs locally; GitHub Pages cannot run it, so the hosted demo uses the TXT/paste and `mailto:` fallbacks.
 - **Safety Architecture:** Test sending uses `server.py`; the backend allows only `REACHOUT_TEST_RECIPIENT` and never accepts a founder address.
 
 ---
