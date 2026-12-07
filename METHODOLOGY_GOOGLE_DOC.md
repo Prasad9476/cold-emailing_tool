@@ -72,8 +72,8 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 ## Tools and AI used
 
-- **AI Coding Assistants:** Gemini 4 (Antigravity) for the initial single-file app scaffold, compiling the startup/founder dataset, and a QA/security/performance audit pass; OpenCode for independent verification of the dataset, founder source URLs, the automated tests, and the documentation. All AI output was reviewed, corrected, and re-tested locally; the shipped app contains no AI-generated runtime code paths and makes no model calls.
-- **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services. PDF/DOCX parsing runs in the browser with PDF.js/Mammoth and can use the optional `lib/reachout_backend.py` API; SMTP test delivery uses the backend or a `mailto:` fallback.
+- **AI Coding Assistants:** Gemini 4 (Antigravity) for the initial single-file app scaffold, compiling the startup/founder dataset, and a QA/security/performance audit pass; OpenCode for independent verification of the dataset, founder source URLs, the automated tests, and the documentation. All AI output was reviewed, corrected, and re-tested locally; the shipped app contains no model calls at runtime.
+- **Runtime AI / Paid APIs:** **None.** The live web app uses zero external LLM APIs, zero embeddings servers, and zero paid services. PDF/DOCX parsing runs in the browser with PDF.js/Mammoth (loaded from a public CDN) and can use the optional `lib/reachout_backend.py` API; SMTP test delivery uses the backend or a `mailto:` fallback.
 
 ---
 
@@ -91,8 +91,10 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 - **Current build & hosting cost:** **$0** (static file or free GitHub Pages + Python stdlib script run locally).
 - **Estimated cost to verify 1,000 founders (extrapolated):** **~$1–3 per 1,000 founders** (estimate).
-  - *Assumptions:* Open-source SMTP verification software (e.g., self-hosted Reacher) is free. Testing 5–8 email patterns per non-catch-all founder across 1,000 founders requires ~5,000–8,000 throttled SMTP probes, which takes a few hours on a basic ~$5/month VPS with outbound port 25 open (a small fraction of one month's compute, plus ~$0 for DNS MX lookups).
+  - *Assumptions:* Open-source SMTP verification software (e.g., self-hosted Reacher) is free. Testing 5–8 email patterns per non-catch-all founder across 1,000 founders requires ~5,000–8,000 throttled SMTP probes, which takes a few hours on a basic ~$5/month VPS with outbound port 25 open (a small fraction of one month's compute, plus ~$0 for DNS MX lookups). Port 25 must be permitted by the hosting provider; many cloud providers block it by default, in which case a paid verifier at roughly $30–100 per 1,000 lookups is the practical alternative.
   - *Comparison:* Commercial enrichment/verification APIs (e.g., Hunter, Apollo, ZeroBounce) typically cost $30–100+ per 1,000 verified lookups. Self-hosted MX + catch-all filtering before probing drops probe volume by ~40–50% (since catch-all domains can be skipped immediately).
+
+- **Backend deployment:** The test-email backend uses only Python standard library components for HTTP/SMTP plus PyMuPDF and python-docx for resume parsing. SMTP host, port, username, app password/token, sender, and the user's own test recipient are supplied as environment variables. Estimated discovery/verification cost for 1,000 founders is $0 for DNS MX checks plus approximately $1–3 of low-cost self-hosted compute for throttled domain-level checks; this is an estimate and not mailbox proof. Paid enrichment APIs are optional and not required.
 
 ---
 
@@ -103,10 +105,6 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified. The app stores founder email as `Not Available` unless legitimately sourced.
 4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.
 5. **Test-only outreach tracking:** `lib/reachout_backend.py` sends only to `REACHOUT_TEST_RECIPIENT`; successful provider confirmation is recorded as `Test Sent`, failures as `Failed`, and drafts as `Draft`. Real founder sending is intentionally not implemented.
-
-## Test-email deployment and cost
-
-The local backend uses Python standard library components for HTTP and SMTP plus PyMuPDF and python-docx for resume parsing. Set SMTP host, port, username, app password/token, sender, and the user's own test recipient as environment variables. Estimated discovery/verification cost for 1,000 founders is $0 for DNS MX checks plus approximately $1–3 of low-cost self-hosted compute for throttled domain-level checks; this is an estimate and not mailbox proof. Paid enrichment APIs are optional and not required.
 
 ---
 

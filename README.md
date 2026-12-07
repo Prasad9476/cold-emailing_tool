@@ -2,7 +2,7 @@
 
 A lightweight cold-outreach tool for Indian startup founders. Discovery remains static and uses `localStorage`; safe test sending is handled by the optional Python stdlib backend in `lib/reachout_backend.py`.
 
-**Live app:** [cold-emailingtool.vercel.app](https://cold-emailingtool.vercel.app)<br>
+**Live app:** [cold-emailing-tool-p3zi.vercel.app](https://cold-emailing-tool-p3zi.vercel.app/)<br>
 **Repository:** [github.com/Prasad9476/cold-emailing_tool](https://github.com/Prasad9476/cold-emailing_tool)<br>
 **Project methodology:** [Google-Docs-ready methodology source](./METHODOLOGY_GOOGLE_DOC.md)
 
@@ -76,8 +76,7 @@ Set `REACHOUT_API` in the frontend deployment configuration when the backend is 
 - `tests/smoke.test.js` — 13 automated app/dataset checks using `jsdom`
 - `tests/test_email_check.py` — 7 mocked Python unit tests for `email_check.py`
 - `package.json` — Test script configuration (`npm test`)
-- `METHODOLOGY.md` — Repository methodology document
-- `METHODOLOGY_GOOGLE_DOC.md` — Polished Google-Docs-ready methodology source; Google Drive integration is unavailable in this workspace
+- `METHODOLOGY_GOOGLE_DOC.md` — Repository methodology document (Google-Docs-ready source; Google Drive integration is unavailable in this workspace)
 - `Tally_Answers.md` — Local template for submission answers (gitignored so personal info is not pushed)
 
 ## Email Domain Check (Real Sample)
@@ -116,7 +115,7 @@ The original manually source-checked founder rows (now 17/39) retain the `source
 - Curated dataset of 30 startups and linked founders. Source confidence is shown per founder; public-source records are not presented as independently verified.
 - No mailbox-level SMTP verification or email sending to founders; founder emails are not guessed.
 - Heuristic fact-checker catches capitalized unknown words and unverified numbers, not lowercase hallucinations.
-- `pdf.js`, embeddings (`all-MiniLM-L6-v2`), and local/in-browser LLM polishing are intentionally omitted in this static build to ensure zero-key reliability and are documented in `METHODOLOGY.md`.
+- `pdf.js` and `mammoth` are loaded from a public CDN for in-browser PDF/DOCX text extraction; embeddings (`all-MiniLM-L6-v2`) and local/in-browser LLM polishing are intentionally omitted in this static build to ensure zero-key reliability and are documented in `METHODOLOGY_GOOGLE_DOC.md`.
 
 ## Tech Stack
 

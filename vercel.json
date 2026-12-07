@@ -5,6 +5,9 @@
     { "src": "index.html", "use": "@vercel/static" }
   ],
   "routes": [
+    { "src": "/api/email[-_]config", "dest": "/api/email_config.py" },
+    { "src": "/api/parse[-_]resume", "dest": "/api/parse_resume.py" },
+    { "src": "/api/test[-_]email",   "dest": "/api/test_email.py" },
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]

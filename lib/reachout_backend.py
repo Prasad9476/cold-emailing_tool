@@ -92,6 +92,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path.replace("//", "/")
+        if path.endswith(".py"): path = path[:-3]
         if path in ("/api/email-config", "/api/email_config"):
             c = config()
             self.send_json(200, {"testMode": True, "configured": bool(c["host"] and c["user"] and c["password"] and c["sender"] and c["recipient"]), "recipient": c["recipient"]})
@@ -102,6 +103,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path.replace("//", "/")
+        if path.endswith(".py"): path = path[:-3]
         if path in ("/api/parse-resume", "/api/parse_resume"):
             if self._rate_limited("parse", limit=30, window=60):
                 self.send_json(429, {"ok": False, "error": "Too many requests. Please wait a minute and try again."})
