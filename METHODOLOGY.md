@@ -21,6 +21,8 @@ I curated **30 Indian startups with linked founder records** from public, Terms-
 
 No LinkedIn scraping, Crunchbase, or gated databases were used. Every startup and founder entry stores an explicit public `source` URL. Source-checked records are labelled separately from public-source records; public roles and affiliations can be out of date and must be reviewed before production use.
 
+I opened the cited page for each founder and confirmed the college and role myself for 17 of the 39 founders (labelled 'source-checked' in the app, with the evidence in SOURCE_CHECK.csv). The other 22 are labelled 'public source': the page names the founder, but I did not find their college or exact title on it.
+
 ### "Startups I'd want to work at" rubric (scored 0–10)
 Each startup was evaluated on five criteria (0–2 points each):
 1. **Stage & durability (0–2):** Bootstrapped profitability, public maturity, or strong institutional backing.
