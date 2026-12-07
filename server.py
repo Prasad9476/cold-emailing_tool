@@ -41,7 +41,13 @@ def record(payload):
     except (FileNotFoundError, ValueError):
         pass
     rows.insert(0, payload)
-    ATTEMPTS.write_text(json.dumps(rows[:500], indent=2), encoding="utf-8")
+    try:
+        ATTEMPTS.write_text(json.dumps(rows[:500], indent=2), encoding="utf-8")
+    except OSError:
+        # Vercel functions have an ephemeral/read-only filesystem. Sending
+        # the test email must not fail just because audit persistence is not
+        # available there.
+        pass
 
 class Handler(BaseHTTPRequestHandler):
     _hits = {}
