@@ -1,4 +1,4 @@
-﻿# Reachout — Methodology Document
+# Reachout — Methodology Document
 
 ## Approach
 
@@ -6,7 +6,7 @@ This tool is built around two constraints: **end-to-end reliability with zero pa
 
 The workflow mirrors five clear steps:
 1. **Background ingestion:** The user pastes CV text, uploads a PDF/DOCX/TXT resume, or loads a sample CV. The backend extractor and rule-based parser pull available personal, education, employment/internship, project, skill, and interest fields into editable review controls so the user controls every fact entering the matcher.
-2. **Founder ranking:** Linked founders across 50 Indian startups are scored deterministically against the user's profile and ranked with explicit "why relevant" chips.
+2. **Founder ranking:** Linked founders across 30 Indian startups are scored deterministically against the user's profile and ranked with explicit "why relevant" chips.
 3. **Profile inspection:** Displays the startup summary, founder background, exact public source links, shared points, email status, and real domain-level MX/catch-all signals.
 4. **Fact-constrained drafting:** Generates concise drafts from stored shared facts, validates drafts with a heuristic proper-noun/number checker, and routes test sending through the backend safety lock.
 5. **Outreach tracking:** Tracks statuses (`Draft`, `Test Sent`, `Sent`, `Failed`, `Follow-up`), timestamps, notes, and CSV export.
@@ -15,7 +15,7 @@ The workflow mirrors five clear steps:
 
 ## Data sourcing
 
-I curated **50 Indian startups with linked founder records** from public, Terms-of-Service-safe pages and official company/founder pages:
+I curated **30 Indian startups with linked founder records** from public, Terms-of-Service-safe pages and official company/founder pages:
 - **Public encyclopedic & accelerator directories:** Wikipedia company/founder pages and the public Y Combinator company directory (`ycombinator.com/companies/...`).
 - **Company & founder pages:** Official company About/Team pages (`acr.iitbombay.org` alumni profile, `innovaccer.com/about`, `chargebee.com/company/`, `smallcase.com/about/`, `sprinto.com/about-us/`), founder personal sites (`amodm.com`), and alumni pages (SASTRA alumni network).
 
@@ -29,7 +29,7 @@ Each startup was evaluated on five criteria (0–2 points each):
 4. **Founder track record (0–2):** Technical depth or repeat execution.
 5. **Early-career & intern learning value (0–2):** High ownership, fast-shipping teams, or strong mentorship density.
 
-All 50 curated startups scored **7–9 / 10**, with a concise one-line rationale stored per startup.
+All 30 curated startups scored **7–9 / 10**, with a concise one-line rationale stored per startup.
 
 ---
 
@@ -87,16 +87,16 @@ Drafts are assembled strictly from stored facts in `st.p` and the selected start
 
 ## Costs
 
-- **Current build & hosting cost:** **\$0** (static file or free GitHub Pages + Python stdlib script run locally).
-- **Estimated cost to verify 1,000 founders (extrapolated):** **~\$1–3 per 1,000 founders** (estimate).
-  - *Assumptions:* Open-source SMTP verification software (e.g., self-hosted Reacher) is free. Testing 5–8 email patterns per non-catch-all founder across 1,000 founders requires ~5,000–8,000 throttled SMTP probes, which takes a few hours on a basic ~\$5/month VPS with outbound port 25 open (a small fraction of one month's compute, plus ~\$0 for DNS MX lookups).
-  - *Comparison:* Commercial enrichment/verification APIs (e.g., Hunter, Apollo, ZeroBounce) typically cost \$30–100+ per 1,000 verified lookups. Self-hosted MX + catch-all filtering before probing drops probe volume by ~40–50% (since catch-all domains can be skipped immediately).
+- **Current build & hosting cost:** **$0** (static file or free GitHub Pages + Python stdlib script run locally).
+- **Estimated cost to verify 1,000 founders (extrapolated):** **~$1–3 per 1,000 founders** (estimate).
+  - *Assumptions:* Open-source SMTP verification software (e.g., self-hosted Reacher) is free. Testing 5–8 email patterns per non-catch-all founder across 1,000 founders requires ~5,000–8,000 throttled SMTP probes, which takes a few hours on a basic ~$5/month VPS with outbound port 25 open (a small fraction of one month's compute, plus ~$0 for DNS MX lookups).
+  - *Comparison:* Commercial enrichment/verification APIs (e.g., Hunter, Apollo, ZeroBounce) typically cost $30–100+ per 1,000 verified lookups. Self-hosted MX + catch-all filtering before probing drops probe volume by ~40–50% (since catch-all domains can be skipped immediately).
 
 ---
 
 ## Limitations and trade-offs
 
-1. **Curated dataset & partial verification (50 startups, 59 linked founder records):** Records use public source links and official company domains. Founder fields remain public-source or source-checked as labelled; absence of a checked badge is not a claim of verification. Scaling requires the same manual verification workflow (`SOURCE_CHECK.csv` + `tools/apply_source_check.py`).
+1. **Curated dataset & partial verification (30 startups, 39 linked founder records):** Records use public source links and official company domains. Founder fields remain public-source or source-checked as labelled; absence of a checked badge is not a claim of verification. Scaling requires the same manual verification workflow (`SOURCE_CHECK.csv` + `tools/apply_source_check.py`).
 2. **Rule-based resume parsing:** PDF, DOCX, and TXT extraction is available through the optional Python backend using PyMuPDF and python-docx. Scanned PDFs without a text layer are rejected with a manual-upload message; semantic embeddings remain out of scope.
 3. **No mailbox-level SMTP verification:** `email_check.py` stops at domain MX + fake-address catch-all probing. Individual founder emails are never probed or verified. The app stores founder email as `Not Available` unless legitimately sourced.
 4. **Heuristic validator:** `checkDraft()` flags unexpected capitalized words and numbers, which means it can miss lowercase unsupported claims or flag legitimate capitalized sentence-starter words outside its common-word allowlist.

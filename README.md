@@ -9,7 +9,7 @@ A lightweight cold-outreach tool for Indian startup founders. Discovery remains 
 ## What It Does
 
 1. **Background** — Paste CV text, upload a PDF/DOCX/TXT resume, or click **Load sample CV**. Extraction pulls name, email, college (with alias normalization like `IITB` -> `IIT Bombay`), city, skills, and interests into an editable panel.
-2. **Startups / People** — Searches, filters and sorts **50 Indian startups with 59 linked founder records** using public source links, official domains, industry, location and stage. Ranking uses deterministic overlap weights plus a startup rubric score.
+2. **Startups / People** — Searches, filters and sorts **30 Indian startups with 39 linked founder records** using public source links, official domains, industry, location and stage. Ranking uses deterministic overlap weights plus a startup rubric score.
 3. **Profile** — Displays founder background, startup description, public source links, shared points, email status, and real MX / catch-all domain signals from `email_check.py`.
 4. **Email** — Generates a short draft from stored facts, labels founder email as **Not Available** unless legitimately sourced, and sends test mail only through the backend SMTP endpoint to `REACHOUT_TEST_RECIPIENT`.
 5. **Tracker** — Tracks `Draft`, `Ready for Test`, `Test Sent`, `Sent`, `Failed`, and `Follow-up` with timestamps, +5 day follow-up dates, editable notes, and formula-safe CSV export. `Sent` is provider-confirmation-only.
@@ -102,7 +102,7 @@ The original 16 manually source-checked founder rows retain the `source-checked`
 
 ## Honest Limitations
 
-- Curated dataset of 50 startups and linked founders. Source confidence is shown per founder; public-source records are not presented as independently verified.
+- Curated dataset of 30 startups and linked founders. Source confidence is shown per founder; public-source records are not presented as independently verified.
 - No mailbox-level SMTP verification or email sending to founders; founder emails are not guessed.
 - Heuristic fact-checker catches capitalized unknown words and unverified numbers, not lowercase hallucinations.
 - `pdf.js`, embeddings (`all-MiniLM-L6-v2`), and local/in-browser LLM polishing are intentionally omitted in this static build to ensure zero-key reliability and are documented in `METHODOLOGY.md`.
